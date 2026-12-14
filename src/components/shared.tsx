@@ -83,7 +83,7 @@ export function TituloSeccion({ children, id }: { children: React.ReactNode; id?
 /** Marca visible de lo que no sale del insumo. */
 export function SupuestoTag({ className }: { className?: string }) {
   return (
-    <span className={cn('badge-compact bg-promesa-light text-promesa-dark border border-promesa/30 font-semibold', className)} title="No sale del insumo: es una decisión de diseño del simulador">
+    <span className={cn('chip-supuesto badge-compact bg-promesa-light text-promesa-dark border border-promesa/30 font-semibold', className)} title="No sale del insumo: es una decisión de diseño del simulador">
       supuesto de diseño
     </span>
   )
