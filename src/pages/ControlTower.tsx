@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { motion } from 'framer-motion'
 import {
@@ -40,6 +40,10 @@ import {
 } from 'recharts'
 import { useSimulation } from '@/hooks/useSimulation'
 import { cn, formatDuracion, formatNumber } from '@/lib/utils'
+import CifraViva from '@/components/CifraViva'
+import PreguntaNegocio from '@/ux-base/PreguntaNegocio'
+import { MontajeEscena, Ref } from '@/ux-base/vista'
+import { useModoVista } from '@/ux-base/contextos'
 import { CanalBadge, CategoriaBadge, EtapaBadge, SupuestoTag } from '@/components/shared'
 import {
   CANALES,
@@ -138,10 +142,22 @@ interface ItemLista {
   der?: string
 }
 
+/** C6 · el detalle (lista de operaciones) está abierto en modo analista y plegado en presentación; «Ver de dónde sale» lo alterna. */
+function useDetalle() {
+  const { esAnalista } = useModoVista()
+  const [abierto, setAbierto] = useState(esAnalista)
+  const [previo, setPrevio] = useState(esAnalista)
+  if (previo !== esAnalista) {
+    setPrevio(esAnalista)
+    setAbierto(esAnalista)
+  }
+  return { abierto, alternar: () => setAbierto((a) => !a) }
+}
+
 function PreguntaCard({
   indice,
   texto,
-  icono: Icono,
+  icono,
   total,
   etiquetaTotal,
   color,
@@ -159,31 +175,72 @@ function PreguntaCard({
   vacio: string
   pie?: React.ReactNode
 }) {
+  const { abierto, alternar } = useDetalle()
   return (
-    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: indice * 0.04 }} className="glass-panel rounded-xl p-4 flex flex-col min-h-[210px]">
-      <div className="flex items-start gap-2 mb-2">
-        <span className="w-5 h-5 rounded-full bg-aion-ink text-white text-etiqueta font-bold flex items-center justify-center shrink-0">{indice + 1}</span>
-        <p className="text-etiqueta font-semibold text-aion-ink leading-snug flex-1">{texto}</p>
-        <Icono className="w-4 h-4 shrink-0" style={{ color }} />
-      </div>
-      <div className="flex items-baseline gap-2 mb-2">
-        <span className="text-titulo font-bold" style={{ color }}>{total}</span>
-        <span className="text-etiqueta text-aion-muted">{etiquetaTotal}</span>
-      </div>
-      <div className="space-y-1 flex-1">
-        {items.map((it) => (
-          <div key={it.key} className="flex items-center gap-2 text-etiqueta">
-            {it.id ? (
-              <Link to={`/operacion/${it.id}`} className="font-mono text-captura hover:underline shrink-0">{it.id}</Link>
-            ) : null}
-            <span className="text-aion-ink flex-1 truncate">{it.izq}</span>
-            {it.der && <span className="font-mono text-etiqueta text-aion-muted shrink-0">{it.der}</span>}
+    <PreguntaNegocio
+      n={indice + 1}
+      pregunta={texto}
+      icono={icono}
+      heroe={
+        <span style={{ color }}>
+          <CifraViva texto={String(total)} valor={Number(total)} className="text-heroe font-bold" />
+        </span>
+      }
+      contexto={etiquetaTotal}
+      onDetalle={alternar}
+    >
+      {abierto && (
+        <div className="space-y-1.5 border-t border-aion-line pt-2">
+          {items.map((it) => (
+            <div key={it.key} className="flex items-center gap-2 text-etiqueta">
+              {it.id ? (
+                <Link to={`/operacion/${it.id}`} className="font-mono text-captura hover:underline shrink-0">{it.id}</Link>
+              ) : null}
+              <span className="text-aion-ink flex-1 truncate" title={it.izq}>{it.izq}</span>
+              {it.der && <span className="cifra text-aion-muted shrink-0">{it.der}</span>}
+            </div>
+          ))}
+          {items.length === 0 && <p className="text-etiqueta text-aion-muted">{vacio}</p>}
+          {pie && <div className="pt-1 text-etiqueta text-aion-muted">{pie}</div>}
+        </div>
+      )}
+    </PreguntaNegocio>
+  )
+}
+
+function Pregunta9({ q }: { q: { enManosSistema: number; escaladas: Operacion[]; porAgente: number; porCoordinador: number } }) {
+  const { abierto, alternar } = useDetalle()
+  return (
+    <PreguntaNegocio
+      n={9}
+      pregunta={PREGUNTAS_NEGOCIO[8].texto}
+      icono={UserCheck}
+      heroe={
+        <div className="grid grid-cols-2 gap-2">
+          <div className="rounded-lg bg-validacion-light px-3 py-2">
+            <p className="text-etiqueta text-validacion-dark">Lo ejecuta el sistema</p>
+            <p className="text-titulo font-bold text-validacion"><CifraViva texto={String(q.enManosSistema)} valor={q.enManosSistema} /></p>
+            <p className="text-etiqueta text-validacion-dark">operaciones activas con los agentes</p>
           </div>
-        ))}
-        {items.length === 0 && <p className="text-etiqueta text-aion-muted">{vacio}</p>}
-      </div>
-      {pie && <div className="pt-2 mt-auto text-etiqueta text-aion-muted">{pie}</div>}
-    </motion.div>
+          <div className="rounded-lg bg-catC-light px-3 py-2">
+            <p className="text-etiqueta text-catC-dark">Requiere al coordinador</p>
+            <p className="text-titulo font-bold text-catC-dark"><CifraViva texto={String(q.escaladas.length)} valor={q.escaladas.length} /></p>
+            <p className="text-etiqueta text-catC-dark">en la Mesa del coordinador</p>
+          </div>
+        </div>
+      }
+      onDetalle={alternar}
+    >
+      {abierto && (
+        <div className="space-y-1.5 border-t border-aion-line pt-2 text-etiqueta">
+          <div className="flex justify-between gap-2"><span className="text-aion-muted">Novedades resueltas por el agente</span><span className="cifra font-semibold">{q.porAgente}</span></div>
+          <div className="flex justify-between gap-2"><span className="text-aion-muted">Novedades decididas por el coordinador</span><span className="cifra font-semibold">{q.porCoordinador}</span></div>
+          <p className="pt-1 text-aion-muted">
+            Informar y confirmar se automatiza; tarifas, sobrecostos y cancelaciones requieren al responsable<Ref> (R28)</Ref>.
+          </p>
+        </div>
+      )}
+    </PreguntaNegocio>
   )
 }
 
@@ -311,6 +368,7 @@ export default function ControlTower() {
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-[1440px] mx-auto px-6 pb-12 space-y-6">
+      <MontajeEscena />
       {/* Encabezado */}
       <div>
         <h1 className="text-titulo font-bold text-aion-ink flex items-center gap-2">
@@ -318,9 +376,112 @@ export default function ControlTower() {
           Control Tower
         </h1>
         <p className="text-etiqueta-fuerte text-aion-muted mt-0.5 max-w-4xl">
-          Visión centralizada de las operaciones y las comunicaciones: responde las preguntas de negocio del insumo (P45–P46) y mide con los nueve indicadores que el documento pide para evaluar la efectividad de la IA (P{KPIS_P}). Todo se calcula en vivo sobre la operación simulada.
+          Visión centralizada de las operaciones y las comunicaciones: responde las preguntas de negocio del insumo<Ref> (P45–P46)</Ref> y mide con los nueve indicadores que el documento pide para evaluar la efectividad de la IA<Ref> (P{KPIS_P})</Ref>. Todo se calcula en vivo sobre la operación simulada.
         </p>
       </div>
+
+      {/* Preguntas de negocio */}
+      <section>
+        <h2 className="section-title mb-3">
+          <Layers className="w-4 h-4 text-captura" />
+          Preguntas de negocio de la visión centralizada
+          <span className="text-etiqueta font-normal text-aion-muted"><Ref>P45–P46 · </Ref>respondidas en vivo</span>
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+          <PreguntaCard
+            indice={0}
+            texto={PREGUNTAS_NEGOCIO[0].texto}
+            icono={Clock}
+            color="rgb(var(--c-captura))"
+            total={q.pendientesAsignacion.length}
+            etiquetaTotal="entre Solicitud y Selección"
+            items={q.pendientesAsignacion.slice(0, 4).map((o) => ({ key: o.id, id: o.id, izq: o.cliente.nombre, der: ETAPA_LABEL_CORTO[o.etapa] }))}
+            vacio="Nada pendiente de asignar"
+          />
+          <PreguntaCard
+            indice={1}
+            texto={PREGUNTAS_NEGOCIO[1].texto}
+            icono={Handshake}
+            color="rgb(var(--c-validacion))"
+            total={q.enNegociacion.length}
+            etiquetaTotal="en negociación"
+            items={q.enNegociacion.slice(0, 4).map((o) => ({ key: o.id, id: o.id, izq: o.cliente.nombre, der: `${o.ofertas.length} candidatos` }))}
+            vacio="Ninguna negociación en curso"
+          />
+          <PreguntaCard
+            indice={2}
+            texto={PREGUNTAS_NEGOCIO[2].texto}
+            icono={Truck}
+            color="rgb(var(--c-promesa))"
+            total={q.transportadoresConfirmados.size}
+            etiquetaTotal={`transportadores · ${q.confirmados.length} operaciones`}
+            items={q.confirmados.slice(0, 4).map((o) => ({ key: o.id, id: o.id, izq: o.transportador?.nombre ?? '', der: o.transportador?.placa }))}
+            vacio="Ningún transportador confirmado"
+          />
+          <PreguntaCard
+            indice={3}
+            texto={PREGUNTAS_NEGOCIO[3].texto}
+            icono={Users}
+            color="rgb(var(--c-excepcion))"
+            total={q.clientesInfoPendiente.size}
+            etiquetaTotal={`clientes · ${q.infoPendiente.length} operaciones`}
+            items={q.infoPendiente.slice(0, 4).map((o) => ({ key: o.id, id: o.id, izq: o.cliente.nombre, der: o.datosPendientes.length > 0 ? `${o.datosPendientes.length} datos` : 'espera datos' }))}
+            vacio="Ningún cliente con información pendiente"
+            pie={
+              <>
+                Espera de datos o datos que el cliente no tenía al llamar<Ref> (R02)</Ref>
+              </>
+            }
+          />
+          <PreguntaCard
+            indice={4}
+            texto={PREGUNTAS_NEGOCIO[4].texto}
+            icono={Route}
+            color="rgb(var(--c-liberacion))"
+            total={q.enTransito.length}
+            etiquetaTotal="en tránsito, destino o descargue"
+            items={q.enTransito.slice(0, 4).map((o) => ({ key: o.id, id: o.id, izq: `${o.nodoOrigen.ciudad} → ${o.nodoDestino.ciudad}`, der: ETAPA_LABEL_CORTO[o.etapa] }))}
+            vacio="Ninguna operación en tránsito"
+          />
+          <PreguntaCard
+            indice={5}
+            texto={PREGUNTAS_NEGOCIO[5].texto}
+            icono={AlertTriangle}
+            color="rgb(var(--c-catd))"
+            total={q.novedades.length}
+            etiquetaTotal={`novedades · ${q.escaladas.length} en el coordinador`}
+            items={q.novedades.slice(0, 4).map((o) => ({ key: o.id, id: o.id, izq: o.excepcion?.titulo ?? 'Escalada al coordinador', der: o.etapa === 'Escalada' ? 'coordinador' : 'agente' }))}
+            vacio="Sin novedades que atender"
+            pie={
+              <Link to="/coordinador" className="text-captura underline underline-offset-2">
+                Abrir la Mesa del coordinador
+              </Link>
+            }
+          />
+          <PreguntaCard
+            indice={6}
+            texto={PREGUNTAS_NEGOCIO[6].texto}
+            icono={MessageSquare}
+            color="rgb(var(--c-comunicacion))"
+            total={q.ultimasLista.length}
+            etiquetaTotal="participantes con contacto registrado"
+            items={q.ultimasLista.slice(0, 5).map((u) => ({ key: `${u.rol}-${u.nombre}`, id: u.opId, izq: `${u.nombre} · ${u.rol}`, der: relativo(u.ts) }))}
+            vacio="Sin comunicaciones todavía"
+            pie="Se muestran los cinco contactos más recientes"
+          />
+          <PreguntaCard
+            indice={7}
+            texto={PREGUNTAS_NEGOCIO[7].texto}
+            icono={CalendarCheck}
+            color="rgb(var(--c-promesa))"
+            total={q.pendientes.length}
+            etiquetaTotal={`pendientes · ${q.incumplidos.length} incumplidos · ${q.cumplidos.length} cumplidos`}
+            items={[...q.incumplidos, ...q.pendientes].slice(0, 4).map(({ c, o }) => ({ key: c.id, id: o.id, izq: c.texto, der: c.estado === 'incumplido' ? 'incumplido' : 'pendiente' }))}
+            vacio="Sin compromisos pendientes"
+          />
+          <Pregunta9 q={q} />
+        </div>
+      </section>
 
       {/* Conteos operativos */}
       <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-3">
@@ -336,7 +497,7 @@ export default function ControlTower() {
         ].map((c, i) => (
           <motion.div key={c.l} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }} className="kpi-card !p-3">
             <p className="text-etiqueta text-aion-muted leading-tight">{c.l}</p>
-            <p className={cn('text-subtitulo font-bold font-mono mt-0.5', c.l === 'En riesgo de SLA' && c.v > 0 ? 'text-error' : 'text-aion-ink')}>{formatNumber(c.v)}</p>
+            <p className={cn('text-subtitulo font-bold mt-0.5', c.l === 'En riesgo de SLA' && c.v > 0 ? 'text-error' : 'text-aion-ink')}><CifraViva texto={formatNumber(c.v)} valor={c.v} /></p>
           </motion.div>
         ))}
       </div>
@@ -346,7 +507,7 @@ export default function ControlTower() {
         <h2 className="section-title mb-3">
           <TrendingUp className="w-4 h-4 text-captura" />
           Los nueve indicadores del insumo
-          <span className="text-etiqueta font-normal text-aion-muted">P{KPIS_P} · calculados en vivo</span>
+          <span className="text-etiqueta font-normal text-aion-muted"><Ref>P{KPIS_P} · </Ref>calculados en vivo</span>
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {KPIS_INSUMO.map((k, i) => {
@@ -367,135 +528,13 @@ export default function ControlTower() {
                     mejor {k.mejor}
                   </span>
                 </div>
-                <p className="text-titulo font-bold font-mono text-aion-ink mt-3">{v.texto}</p>
+                <p className="text-titulo font-bold text-aion-ink mt-3"><CifraViva texto={v.texto} /></p>
                 {v.detalle && <p className="text-etiqueta text-aion-muted">{v.detalle}</p>}
                 <p className="text-etiqueta text-aion-muted leading-snug mt-2">{k.definicion}</p>
-                <p className="text-etiqueta font-mono text-slate-400 mt-auto pt-2">unidad: {k.unidad}</p>
+                <p className="text-etiqueta font-mono text-aion-muted mt-auto pt-2">unidad: {k.unidad}</p>
               </motion.div>
             )
           })}
-        </div>
-      </section>
-
-      {/* Preguntas de negocio */}
-      <section>
-        <h2 className="section-title mb-3">
-          <Layers className="w-4 h-4 text-captura" />
-          Preguntas de negocio de la visión centralizada
-          <span className="text-etiqueta font-normal text-aion-muted">P45–P46 · respondidas en vivo</span>
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-          <PreguntaCard
-            indice={0}
-            texto={PREGUNTAS_NEGOCIO[0].texto}
-            icono={Clock}
-            color="#2563eb"
-            total={q.pendientesAsignacion.length}
-            etiquetaTotal="entre Solicitud y Selección"
-            items={q.pendientesAsignacion.slice(0, 4).map((o) => ({ key: o.id, id: o.id, izq: o.cliente.nombre, der: ETAPA_LABEL_CORTO[o.etapa] }))}
-            vacio="Nada pendiente de asignar"
-          />
-          <PreguntaCard
-            indice={1}
-            texto={PREGUNTAS_NEGOCIO[1].texto}
-            icono={Handshake}
-            color="#0d9488"
-            total={q.enNegociacion.length}
-            etiquetaTotal="en negociación"
-            items={q.enNegociacion.slice(0, 4).map((o) => ({ key: o.id, id: o.id, izq: o.cliente.nombre, der: `${o.ofertas.length} candidatos` }))}
-            vacio="Ninguna negociación en curso"
-          />
-          <PreguntaCard
-            indice={2}
-            texto={PREGUNTAS_NEGOCIO[2].texto}
-            icono={Truck}
-            color="#d97706"
-            total={q.transportadoresConfirmados.size}
-            etiquetaTotal={`transportadores · ${q.confirmados.length} operaciones`}
-            items={q.confirmados.slice(0, 4).map((o) => ({ key: o.id, id: o.id, izq: o.transportador?.nombre ?? '', der: o.transportador?.placa }))}
-            vacio="Ningún transportador confirmado"
-          />
-          <PreguntaCard
-            indice={3}
-            texto={PREGUNTAS_NEGOCIO[3].texto}
-            icono={Users}
-            color="#e11d48"
-            total={q.clientesInfoPendiente.size}
-            etiquetaTotal={`clientes · ${q.infoPendiente.length} operaciones`}
-            items={q.infoPendiente.slice(0, 4).map((o) => ({ key: o.id, id: o.id, izq: o.cliente.nombre, der: o.datosPendientes.length > 0 ? `${o.datosPendientes.length} datos` : 'espera datos' }))}
-            vacio="Ningún cliente con información pendiente"
-            pie="Espera de datos o datos que el cliente no tenía al llamar (R02)"
-          />
-          <PreguntaCard
-            indice={4}
-            texto={PREGUNTAS_NEGOCIO[4].texto}
-            icono={Route}
-            color="#7c3aed"
-            total={q.enTransito.length}
-            etiquetaTotal="en tránsito, destino o descargue"
-            items={q.enTransito.slice(0, 4).map((o) => ({ key: o.id, id: o.id, izq: `${o.nodoOrigen.ciudad} → ${o.nodoDestino.ciudad}`, der: ETAPA_LABEL_CORTO[o.etapa] }))}
-            vacio="Ninguna operación en tránsito"
-          />
-          <PreguntaCard
-            indice={5}
-            texto={PREGUNTAS_NEGOCIO[5].texto}
-            icono={AlertTriangle}
-            color="#be123c"
-            total={q.novedades.length}
-            etiquetaTotal={`novedades · ${q.escaladas.length} en el coordinador`}
-            items={q.novedades.slice(0, 4).map((o) => ({ key: o.id, id: o.id, izq: o.excepcion?.titulo ?? 'Escalada al coordinador', der: o.etapa === 'Escalada' ? 'coordinador' : 'agente' }))}
-            vacio="Sin novedades que atender"
-            pie={
-              <Link to="/coordinador" className="text-captura underline underline-offset-2">
-                Abrir la Mesa del coordinador
-              </Link>
-            }
-          />
-          <PreguntaCard
-            indice={6}
-            texto={PREGUNTAS_NEGOCIO[6].texto}
-            icono={MessageSquare}
-            color="#0891b2"
-            total={q.ultimasLista.length}
-            etiquetaTotal="participantes con contacto registrado"
-            items={q.ultimasLista.slice(0, 5).map((u) => ({ key: `${u.rol}-${u.nombre}`, id: u.opId, izq: `${u.nombre} · ${u.rol}`, der: relativo(u.ts) }))}
-            vacio="Sin comunicaciones todavía"
-            pie="Se muestran los cinco contactos más recientes"
-          />
-          <PreguntaCard
-            indice={7}
-            texto={PREGUNTAS_NEGOCIO[7].texto}
-            icono={CalendarCheck}
-            color="#d97706"
-            total={q.pendientes.length}
-            etiquetaTotal={`pendientes · ${q.incumplidos.length} incumplidos · ${q.cumplidos.length} cumplidos`}
-            items={[...q.incumplidos, ...q.pendientes].slice(0, 4).map(({ c, o }) => ({ key: c.id, id: o.id, izq: c.texto, der: c.estado === 'incumplido' ? 'incumplido' : 'pendiente' }))}
-            vacio="Sin compromisos pendientes"
-          />
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 8 * 0.04 }} className="glass-panel rounded-xl p-4 flex flex-col min-h-[210px]">
-            <div className="flex items-start gap-2 mb-2">
-              <span className="w-5 h-5 rounded-full bg-aion-ink text-white text-etiqueta font-bold flex items-center justify-center shrink-0">9</span>
-              <p className="text-etiqueta font-semibold text-aion-ink leading-snug flex-1">{PREGUNTAS_NEGOCIO[8].texto}</p>
-              <UserCheck className="w-4 h-4 shrink-0 text-liberacion" />
-            </div>
-            <div className="grid grid-cols-2 gap-2 mb-2">
-              <div className="rounded-lg bg-validacion-light px-3 py-2">
-                <p className="text-etiqueta text-validacion-dark">Lo ejecuta el sistema</p>
-                <p className="text-titulo font-bold text-validacion">{q.enManosSistema}</p>
-                <p className="text-etiqueta text-validacion-dark">operaciones activas con los agentes</p>
-              </div>
-              <div className="rounded-lg bg-catC-light px-3 py-2">
-                <p className="text-etiqueta text-catC-dark">Requiere al coordinador</p>
-                <p className="text-titulo font-bold text-catC-dark">{q.escaladas.length}</p>
-                <p className="text-etiqueta text-catC-dark">en la Mesa del coordinador</p>
-              </div>
-            </div>
-            <div className="space-y-1 text-etiqueta">
-              <div className="flex justify-between"><span className="text-aion-muted">Novedades resueltas por el agente</span><span className="font-mono font-semibold">{q.porAgente}</span></div>
-              <div className="flex justify-between"><span className="text-aion-muted">Novedades decididas por el coordinador</span><span className="font-mono font-semibold">{q.porCoordinador}</span></div>
-            </div>
-            <p className="pt-2 mt-auto text-etiqueta text-aion-muted">Informar y confirmar se automatiza; tarifas, sobrecostos y cancelaciones requieren al responsable (R28).</p>
-          </motion.div>
         </div>
       </section>
 
@@ -530,7 +569,7 @@ export default function ControlTower() {
           </div>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.28 }} className="glass-panel rounded-xl p-5">
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.28 }} className="glass-panel rounded-xl p-5 lg:col-span-2">
           <div className="flex items-center gap-2 mb-1">
             <BarChart3 className="w-5 h-5 text-excepcion" />
             <h3 className="font-semibold text-aion-ink">Novedades por tipo</h3>
@@ -541,7 +580,7 @@ export default function ControlTower() {
               <CategoriaBadge key={c} categoria={c} />
             ))}
           </p>
-          <div className="h-80">
+          <div className="min-h-80" style={{ height: Math.max(320, porTipo.length * 36) }}>
             {porTipo.length === 0 ? (
               <div className="h-full flex items-center justify-center text-etiqueta text-aion-muted">Sin novedades registradas</div>
             ) : (
@@ -549,7 +588,7 @@ export default function ControlTower() {
                 <BarChart data={porTipo} layout="vertical" margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={GRILLA_GRAFICO} horizontal={false} />
                   <XAxis type="number" tick={EJE_GRAFICO} allowDecimals={false} />
-                  <YAxis type="category" dataKey="name" tick={EJE_GRAFICO} width={210} interval={0} />
+                  <YAxis type="category" dataKey="name" tick={EJE_GRAFICO} width={430} interval={0} />
                   <Tooltip {...TOOLTIP_GRAFICO} />
                   <Bar dataKey="cantidad" name="Novedades" radius={[0, 4, 4, 0]} barSize={12}>
                     {porTipo.map((d) => (
