@@ -454,7 +454,7 @@ function Detalle({ o, ahora, onAvanzar, onVolver }: { o: Operacion; ahora: numbe
         {/* -------------------------------------------------------------- */}
         <Panel icon={ListChecks} titulo="Recorrido por el flujo" extra={<span className="badge-compact bg-slate-100 text-aion-muted ml-1">{nHechas} de {ETAPAS_FLUJO.length} etapas completadas</span>}>
           <div className="overflow-x-auto pb-2">
-            <ol className="flex items-start min-w-[1280px]">
+            <ol className="flex items-start min-w-[1560px]">
               {FLUJO_ETAPAS.map((def, i) => {
                 const hecha = i < nHechas
                 const actual = !terminal && ref === def.id

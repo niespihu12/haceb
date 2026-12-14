@@ -333,8 +333,8 @@ export default function Sistemas() {
 
           <div className="space-y-1">
             {/* Capa 0: canales de entrada */}
-            <div className="grid grid-cols-[110px_1fr] gap-3 items-center">
-              <span className="text-etiqueta font-bold tracking-[0.12em] uppercase text-right text-aion-muted">Canales de entrada</span>
+            <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-3 items-center">
+              <span className="text-etiqueta font-bold tracking-wider uppercase text-right text-aion-muted">Canales de entrada</span>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                 {CANALES.map((c) => {
                   const info = CANAL_INFO[c]
@@ -364,8 +364,8 @@ export default function Sistemas() {
                 <div className="flex justify-center py-0.5">
                   <ArrowDown className="w-4 h-4 text-slate-300" />
                 </div>
-                <div className="grid grid-cols-[110px_1fr] gap-3 items-center">
-                  <span className="text-etiqueta font-bold tracking-[0.12em] uppercase text-right text-aion-muted">{capa.nombre}</span>
+                <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-3 items-center">
+                  <span className="text-etiqueta font-bold tracking-wider uppercase text-right text-aion-muted">{capa.nombre}</span>
                   <div className={cn('grid gap-2', capa.nodos.length === 3 ? 'grid-cols-1 md:grid-cols-3' : capa.nodos.length === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1')}>
                     {capa.nodos.map((id) => {
                       const col = SISTEMA_COLOR[id]

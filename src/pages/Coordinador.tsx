@@ -203,7 +203,7 @@ export default function Coordinador() {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] gap-5 items-start">
         {/* Lista de gestiones */}
         <div className="glass-panel rounded-xl overflow-hidden">
           <div className="px-4 py-3 border-b border-aion-line flex items-center justify-between">

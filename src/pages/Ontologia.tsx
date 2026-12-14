@@ -384,10 +384,10 @@ function TabEntidades() {
             </div>
             <ul className={cn('gap-x-4 gap-y-1.5', e.name === 'Operación' ? 'grid grid-cols-1 lg:grid-cols-2' : 'space-y-1.5')}>
               {e.campos.map((c) => (
-                <li key={c.n} className="flex items-start gap-1.5 text-etiqueta">
+                <li key={c.n} className="flex min-w-0 items-start gap-1.5 text-etiqueta">
                   <span className={cn('w-1.5 h-1.5 rounded-full shrink-0 mt-1.5', ORIGEN_INFO[c.o].dot)} title={ORIGEN_INFO[c.o].label} />
-                  <code className="text-etiqueta bg-slate-50 px-1.5 py-0.5 rounded font-mono text-slate-700 shrink-0">{c.n}</code>
-                  <span className="text-etiqueta text-aion-muted leading-snug pt-0.5">{c.t}</span>
+                  <code className="text-etiqueta bg-slate-50 px-1.5 py-0.5 rounded font-mono text-slate-700 min-w-0 [overflow-wrap:anywhere]">{c.n}</code>
+                  <span className="min-w-0 text-etiqueta text-aion-muted leading-snug pt-0.5 [overflow-wrap:anywhere]">{c.t}</span>
                 </li>
               ))}
             </ul>
