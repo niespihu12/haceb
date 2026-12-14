@@ -157,7 +157,7 @@ export default function Estacion({ snap, teatro = false }: Props) {
           <button
             onClick={() => navigate(`/operacion/${op.id}`)}
             className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-blue-600 hover:underline"
-            title="Abrir la operación en el pipeline"
+            title="Abrir la operación en el pipeline" aria-label="Abrir la operación en el pipeline"
           >
             {op.id} <ExternalLink className="w-3 h-3" />
           </button>

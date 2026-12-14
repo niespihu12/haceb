@@ -659,6 +659,8 @@ function PanelFase({
                     onClick={() => onActividad(a.id)}
                     className={cn('w-4 h-4 mt-0.5 rounded border flex items-center justify-center shrink-0 transition-colors', incluida ? 'bg-comunicacion border-comunicacion text-white' : 'bg-white border-slate-300')}
                     title={incluida ? 'Sacar del alcance del piloto' : 'Incluir en el alcance del piloto'}
+                    aria-label={incluida ? 'Sacar del alcance del piloto' : 'Incluir en el alcance del piloto'}
+                    aria-pressed={incluida}
                   >
                     {incluida && <CheckCircle2 className="w-3 h-3" />}
                   </button>
@@ -1258,11 +1260,11 @@ export default function RutaImplementacion({ proceso }: { proceso: ProcesoImplem
             </button>
           </div>
           <div className="flex items-center bg-white rounded-lg border border-aion-line p-0.5">
-            <button onClick={exportar} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-etiqueta font-medium text-slate-500 hover:text-captura transition-colors" title="Descargar el levantamiento como JSON">
+            <button onClick={exportar} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-etiqueta font-medium text-slate-500 hover:text-captura transition-colors" title="Descargar el levantamiento como JSON" aria-label="Descargar el levantamiento como JSON">
               <Download className="w-3.5 h-3.5" />
               Exportar
             </button>
-            <button onClick={() => archivoRef.current?.click()} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-etiqueta font-medium text-slate-500 hover:text-captura transition-colors" title="Cargar un levantamiento exportado">
+            <button onClick={() => archivoRef.current?.click()} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-etiqueta font-medium text-slate-500 hover:text-captura transition-colors" title="Cargar un levantamiento exportado" aria-label="Cargar un levantamiento exportado">
               <Upload className="w-3.5 h-3.5" />
               Importar
             </button>

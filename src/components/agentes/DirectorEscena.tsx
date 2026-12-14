@@ -60,7 +60,7 @@ export default function DirectorEscena({ compacto = false }: { compacto?: boolea
       <button
         onClick={() => setAbierto(v => !v)}
         className="flex items-center gap-1 px-2 py-1.5 rounded-md border text-[11px] font-medium bg-violet-50 text-violet-700 border-violet-200 hover:bg-violet-100 transition-colors"
-        title="Elegir qué solicitud entra ahora (canal y escenario)"
+        title="Elegir qué solicitud entra ahora (canal y escenario)" aria-label="Elegir qué solicitud entra ahora (canal y escenario)"
       >
         <Clapperboard className="w-3.5 h-3.5" />
         {!compacto && 'Escena…'}

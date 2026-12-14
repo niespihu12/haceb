@@ -65,7 +65,7 @@ export default function Bitacora({ snap, maximizada, onToggle }: Props) {
           <button onClick={() => setSoloFoco(true)} className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${soloFoco ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-200'}`}>Esta operación</button>
           <button onClick={() => setSoloFoco(false)} className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${!soloFoco ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-200'}`}>Todos</button>
         </div>
-        <button onClick={onToggle} className="text-slate-500 hover:text-slate-200 transition-colors" title={maximizada ? 'Restaurar' : 'Ampliar'}>
+        <button onClick={onToggle} className="text-slate-500 hover:text-slate-200 transition-colors" title={maximizada ? 'Restaurar' : 'Ampliar'} aria-label={maximizada ? 'Restaurar el panel' : 'Ampliar el panel'}>
           {maximizada ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
         </button>
       </div>

@@ -158,7 +158,7 @@ export default function Expediente({ snap, maximizada, onToggle }: Props) {
         <FilePen className="w-3.5 h-3.5 text-slate-500" />
         <span className="text-[11px] font-semibold text-slate-700 uppercase tracking-wider">Expediente de la operación</span>
         {caso && caso.estado !== 'terminada' && <span className="text-[10px] text-slate-400 italic">escribiéndose…</span>}
-        <button onClick={onToggle} className="ml-auto text-slate-400 hover:text-slate-700 transition-colors" title={maximizada ? 'Restaurar' : 'Ampliar'}>
+        <button onClick={onToggle} className="ml-auto text-slate-400 hover:text-slate-700 transition-colors" title={maximizada ? 'Restaurar' : 'Ampliar'} aria-label={maximizada ? 'Restaurar el panel' : 'Ampliar el panel'}>
           {maximizada ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
         </button>
       </div>

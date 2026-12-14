@@ -296,7 +296,7 @@ export default function Home() {
               const color = BLOQUE_COLOR[ETAPA_BLOQUE[e]].color
               return (
                 <div key={e} className="flex items-center gap-3">
-                  <span className="w-7 text-etiqueta font-mono text-aion-muted text-right shrink-0">[{ETAPA_NUMERO[e]}]</span>
+                  <span className="w-9 text-etiqueta font-mono text-aion-muted text-right shrink-0">[{ETAPA_NUMERO[e]}]</span>
                   <span className="w-28 text-etiqueta text-aion-muted text-right shrink-0 truncate" title={ETAPA_LABEL[e]}>
                     {ETAPA_LABEL_CORTO[e]}
                   </span>
@@ -546,14 +546,14 @@ export default function Home() {
                             </div>
                           ) : (
                             <div className="flex items-center justify-center gap-1">
-                              <button onClick={() => navigate(`/operacion/${o.id}`)} className="p-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors" title="Ver el detalle de la operación">
+                              <button onClick={() => navigate(`/operacion/${o.id}`)} className="p-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors" title="Ver el detalle de la operación" aria-label="Ver el detalle de la operación">
                                 <Eye className="w-3 h-3" />
                               </button>
                               {o.etapa === 'Escalada' ? (
                                 <button
                                   onClick={() => navigate('/coordinador')}
                                   className="flex items-center gap-1 px-2 py-1 rounded-md bg-catC text-white hover:bg-catC-dark transition-colors text-etiqueta font-medium"
-                                  title="Decidir en la Mesa del coordinador"
+                                  title="Decidir en la Mesa del coordinador" aria-label="Decidir en la Mesa del coordinador"
                                 >
                                   <UserCheck className="w-3 h-3" />
                                   Mesa
@@ -564,6 +564,7 @@ export default function Home() {
                                   disabled={delAgente}
                                   className="p-1 rounded-md bg-captura-light text-captura hover:bg-captura hover:text-white transition-colors disabled:opacity-40 disabled:hover:bg-captura-light disabled:hover:text-captura disabled:cursor-not-allowed"
                                   title={delAgente ? 'La mueve el equipo de agentes' : 'Avanzar una etapa del flujo'}
+                                  aria-label={delAgente ? 'La mueve el equipo de agentes' : 'Avanzar una etapa del flujo'}
                                 >
                                   <ChevronRight className="w-3 h-3" />
                                 </button>
@@ -573,6 +574,7 @@ export default function Home() {
                                 disabled={delAgente}
                                 className="p-1 rounded-md bg-slate-100 text-slate-500 hover:bg-slate-300 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                                 title={delAgente ? 'La mueve el equipo de agentes' : 'Cancelar la operación (requiere al responsable, R28)'}
+                                aria-label={delAgente ? 'La mueve el equipo de agentes' : 'Cancelar la operación (requiere al responsable, R28)'}
                               >
                                 <XCircle className="w-3 h-3" />
                               </button>

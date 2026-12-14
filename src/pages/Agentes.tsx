@@ -129,7 +129,7 @@ export default function Agentes() {
           <button
             onClick={alternarTeatro}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[12px] font-semibold transition-colors ${teatro ? 'bg-aion-ink text-white border-aion-ink hover:bg-slate-700' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}`}
-            title="Modo teatro (T): oculta la bandeja y la columna derecha para el proyector"
+            title="Modo teatro (T): oculta la bandeja y la columna derecha para el proyector" aria-label="Modo teatro (T): oculta la bandeja y la columna derecha para el proyector"
           >
             <Projector className="w-3.5 h-3.5" /> {teatro ? 'Salir del teatro' : 'Modo teatro'}
           </button>
