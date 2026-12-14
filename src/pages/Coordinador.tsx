@@ -61,7 +61,7 @@ const DECISION_LABEL: Record<DecisionHumana, string> = {
 function Seccion({ titulo, children, className }: { titulo: string; children: React.ReactNode; className?: string }) {
   return (
     <div className={cn('px-5 py-4 border-t border-aion-line first:border-t-0', className)}>
-      <p className="text-[10.5px] font-extrabold tracking-[0.14em] uppercase text-aion-muted mb-2">{titulo}</p>
+      <p className="text-etiqueta font-extrabold tracking-[0.14em] uppercase text-aion-muted mb-2">{titulo}</p>
       {children}
     </div>
   )
@@ -160,15 +160,15 @@ export default function Coordinador() {
       {/* Encabezado */}
       <div className="flex items-end justify-between gap-4 flex-wrap">
         <div>
-          <h2 className="text-2xl font-bold text-aion-ink flex items-center gap-2">
+          <h2 className="text-titulo font-bold text-aion-ink flex items-center gap-2">
             <UserCheck className="w-6 h-6 text-catC-dark" />
             Mesa del coordinador
           </h2>
-          <p className="text-sm text-aion-muted mt-0.5">
+          <p className="text-etiqueta-fuerte text-aion-muted mt-0.5">
             Aquí llegan las gestiones que el agente no decide solo. La persona no recibe un aviso suelto: recibe un <b className="text-aion-ink">paquete de decisión</b> con causa, impacto, evidencia y alternativas.
           </p>
         </div>
-        <div className="flex items-center gap-4 text-[11px] text-aion-muted">
+        <div className="flex items-center gap-4 text-etiqueta text-aion-muted">
           <span className="flex items-center gap-1.5 bg-white border border-aion-line rounded-lg px-3 py-1.5">
             <Inbox className="w-3.5 h-3.5 text-catC-dark" />
             <b className="text-aion-ink">{bandeja.length}</b> pendientes
@@ -183,9 +183,9 @@ export default function Coordinador() {
       {/* Interruptor de selección automática (R09) */}
       <div className={cn('rounded-xl border px-4 py-3 flex items-start gap-3', seleccionAutomatica ? 'bg-white border-aion-line' : 'bg-catC-light/50 border-catC/40')}>
         <Scale className={cn('w-5 h-5 shrink-0 mt-0.5', seleccionAutomatica ? 'text-validacion' : 'text-catC-dark')} />
-        <div className="flex-1 min-w-0 text-[12.5px] leading-relaxed text-aion-ink">
+        <div className="flex-1 min-w-0 text-etiqueta leading-relaxed text-aion-ink">
           <p className="font-semibold">
-            Selección automática: {seleccionAutomatica ? 'activada' : 'desactivada'} <span className="font-mono text-[11px] text-aion-muted">· R09 · POL-SEL-01</span>
+            Selección automática: {seleccionAutomatica ? 'activada' : 'desactivada'} <span className="font-mono text-etiqueta text-aion-muted">· R09 · POL-SEL-01</span>
           </p>
           <p className="text-aion-muted">
             {seleccionAutomatica
@@ -196,7 +196,7 @@ export default function Coordinador() {
         </div>
         <button
           onClick={() => setSeleccionAutomatica(!seleccionAutomatica)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-aion-line bg-white hover:bg-slate-50 text-[11px] font-medium text-aion-ink shrink-0"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-aion-line bg-white hover:bg-slate-50 text-etiqueta font-medium text-aion-ink shrink-0"
         >
           {seleccionAutomatica ? <ToggleRight className="w-4 h-4 text-validacion" /> : <ToggleLeft className="w-4 h-4 text-slate-400" />}
           {seleccionAutomatica ? 'Desactivar' : 'Activar'}
@@ -215,7 +215,7 @@ export default function Coordinador() {
           </div>
           <div className="max-h-[640px] overflow-y-auto">
             {bandeja.length === 0 ? (
-              <p className="text-sm text-aion-muted text-center py-10 px-4">Sin gestiones pendientes.</p>
+              <p className="text-etiqueta-fuerte text-aion-muted text-center py-10 px-4">Sin gestiones pendientes.</p>
             ) : (
               bandeja.map((o) => {
                 const e = o.excepcion!
@@ -232,12 +232,12 @@ export default function Coordinador() {
                     )}
                   >
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="font-mono text-[11px] font-semibold text-captura">{o.id}</span>
+                      <span className="font-mono text-etiqueta font-semibold text-captura">{o.id}</span>
                       <CanalBadge canal={o.canal} />
                       <CategoriaBadge categoria={e.categoria} className="ml-auto" />
                     </div>
-                    <p className="text-xs font-medium text-aion-ink leading-snug line-clamp-2">{e.titulo}</p>
-                    <div className="flex items-center justify-between mt-1.5 text-[10.5px] text-aion-muted gap-2">
+                    <p className="text-etiqueta font-medium text-aion-ink leading-snug line-clamp-2">{e.titulo}</p>
+                    <div className="flex items-center justify-between mt-1.5 text-etiqueta text-aion-muted gap-2">
                       <span className="truncate">{o.cliente.nombre}</span>
                       <span className={cn('font-mono shrink-0', espera > 120 && 'text-error font-semibold')}>
                         <Clock className="w-3 h-3 inline mr-0.5 -mt-px" />
@@ -267,13 +267,13 @@ export default function Coordinador() {
               <Seccion titulo="Gestión" className="bg-catC-light/40">
                 <div className="flex items-start justify-between gap-3 flex-wrap">
                   <div className="min-w-0">
-                    <p className="font-mono text-[13px] font-bold text-aion-ink">
+                    <p className="font-mono text-etiqueta font-bold text-aion-ink">
                       {actual.id}
-                      <span className="ml-2 text-[11px] font-normal text-aion-muted">
+                      <span className="ml-2 text-etiqueta font-normal text-aion-muted">
                         {actual.cliente.nombre} · {CANAL_INFO[actual.canal].label}
                       </span>
                     </p>
-                    <p className="text-[15px] font-semibold text-aion-ink mt-1 leading-snug">{exc.titulo}</p>
+                    <p className="text-etiqueta-fuerte font-semibold text-aion-ink mt-1 leading-snug">{exc.titulo}</p>
                     <div className="flex items-center gap-2 mt-2 flex-wrap">
                       <CategoriaBadge categoria={exc.categoria} />
                       <span className="badge-compact bg-slate-100 text-aion-muted">{EXCEPCION_LABEL[exc.tipo]}</span>
@@ -283,26 +283,26 @@ export default function Coordinador() {
                       <span className="badge-compact bg-slate-100 text-aion-muted">{actual.mercancia.descripcion}</span>
                     </div>
                   </div>
-                  <button onClick={() => navigate(`/operacion/${actual.id}`)} className="flex items-center gap-1 text-[11px] text-captura hover:text-captura-dark shrink-0">
+                  <button onClick={() => navigate(`/operacion/${actual.id}`)} className="flex items-center gap-1 text-etiqueta text-captura hover:text-captura-dark shrink-0">
                     Ver operación completa <ExternalLink className="w-3 h-3" />
                   </button>
                 </div>
-                <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 text-[11px]">
+                <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 text-etiqueta">
                   <div className="rounded-lg bg-white border border-aion-line px-3 py-2">
-                    <p className="text-[9.5px] uppercase tracking-wide text-aion-muted">Levantada por</p>
+                    <p className="text-etiqueta uppercase tracking-wide text-aion-muted">Levantada por</p>
                     <p className="font-medium text-aion-ink flex items-center gap-1">
                       <Bot className="w-3.5 h-3.5 text-catB" />
                       {plantilla.agente}
                     </p>
                   </div>
                   <div className="rounded-lg bg-white border border-aion-line px-3 py-2">
-                    <p className="text-[9.5px] uppercase tracking-wide text-aion-muted">Etapa de origen</p>
+                    <p className="text-etiqueta uppercase tracking-wide text-aion-muted">Etapa de origen</p>
                     <p className="font-medium text-aion-ink">
                       <EtapaBadge etapa={exc.etapaOrigen} /> <span className="text-aion-muted">{ETAPA_LABEL[exc.etapaOrigen]}</span>
                     </p>
                   </div>
                   <div className="rounded-lg bg-white border border-aion-line px-3 py-2">
-                    <p className="text-[9.5px] uppercase tracking-wide text-aion-muted">Regla aplicada</p>
+                    <p className="text-etiqueta uppercase tracking-wide text-aion-muted">Regla aplicada</p>
                     <p className="font-medium text-aion-ink flex items-center gap-1">
                       <ShieldCheck className="w-3.5 h-3.5 text-catC-dark shrink-0" />
                       <span className="font-mono">{plantilla.regla}</span>
@@ -310,25 +310,25 @@ export default function Coordinador() {
                     </p>
                   </div>
                   <div className="rounded-lg bg-white border border-aion-line px-3 py-2">
-                    <p className="text-[9.5px] uppercase tracking-wide text-aion-muted">Política</p>
+                    <p className="text-etiqueta uppercase tracking-wide text-aion-muted">Política</p>
                     <p className="font-medium text-aion-ink font-mono">{exc.politica}</p>
                   </div>
                 </div>
-                {regla && <p className="text-[11.5px] text-aion-muted mt-2 leading-snug">{regla.texto}</p>}
+                {regla && <p className="text-etiqueta text-aion-muted mt-2 leading-snug">{regla.texto}</p>}
               </Seccion>
 
               <Seccion titulo="Causa">
-                <p className="text-[13.5px] text-aion-ink leading-relaxed">{exc.causa}</p>
+                <p className="text-etiqueta text-aion-ink leading-relaxed">{exc.causa}</p>
               </Seccion>
 
               <Seccion titulo="Impacto">
-                <p className="text-[13.5px] text-aion-ink leading-relaxed">{exc.impacto}</p>
+                <p className="text-etiqueta text-aion-ink leading-relaxed">{exc.impacto}</p>
               </Seccion>
 
               <Seccion titulo="Evidencia">
                 <ul className="space-y-1">
                   {exc.evidencia.map((ev, i) => (
-                    <li key={i} className="flex items-start gap-2 text-[12px] font-mono text-slate-700">
+                    <li key={i} className="flex items-start gap-2 text-etiqueta font-mono text-slate-700">
                       <Database className="w-3.5 h-3.5 text-aion-muted shrink-0 mt-0.5" />
                       {ev}
                     </li>
@@ -343,18 +343,18 @@ export default function Coordinador() {
                       <Bot className="w-5 h-5 text-white" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[14px] font-bold text-aion-ink">
+                      <p className="text-etiqueta-fuerte font-bold text-aion-ink">
                         Alternativa {recomendada.id} · {recomendada.titulo}
                       </p>
-                      <p className="text-[12.5px] text-aion-ink leading-relaxed mt-0.5">{recomendada.descripcion}</p>
-                      <p className="text-[11px] text-aion-muted mt-1">
+                      <p className="text-etiqueta text-aion-ink leading-relaxed mt-0.5">{recomendada.descripcion}</p>
+                      <p className="text-etiqueta text-aion-muted mt-1">
                         {costoTexto(recomendada.impactoCosto)} · {horasTexto(recomendada.impactoHoras)} · {SLA_LABEL[recomendada.impactoSLA]}. Clase de decisión:{' '}
                         <b className="text-aion-ink">{CATEGORIA_DEF[exc.categoria].nombre}</b>
                       </p>
                     </div>
                   </div>
                 ) : (
-                  <p className="text-[12.5px] text-aion-muted">El agente no emitió recomendación.</p>
+                  <p className="text-etiqueta text-aion-muted">El agente no emitió recomendación.</p>
                 )}
               </Seccion>
 
@@ -369,32 +369,32 @@ export default function Coordinador() {
                         className={cn('rounded-xl border p-3.5 flex flex-col', esRec ? 'border-catB/50 bg-catB-light/30' : 'border-aion-line bg-white')}
                       >
                         <div className="flex items-start gap-2.5">
-                          <span className={cn('w-7 h-7 rounded-lg font-extrabold text-[13px] flex items-center justify-center shrink-0', esRec ? 'bg-catB text-white' : 'bg-slate-100 text-aion-ink')}>
+                          <span className={cn('w-7 h-7 rounded-lg font-extrabold text-etiqueta flex items-center justify-center shrink-0', esRec ? 'bg-catB text-white' : 'bg-slate-100 text-aion-ink')}>
                             {a.id}
                           </span>
                           <div className="min-w-0 flex-1">
-                            <p className="text-[13px] font-semibold text-aion-ink leading-snug">{a.titulo}</p>
-                            <p className="text-[11.5px] text-aion-muted mt-0.5 leading-snug">{a.descripcion}</p>
+                            <p className="text-etiqueta font-semibold text-aion-ink leading-snug">{a.titulo}</p>
+                            <p className="text-etiqueta text-aion-muted mt-0.5 leading-snug">{a.descripcion}</p>
                           </div>
                         </div>
-                        <div className="grid grid-cols-3 gap-1.5 mt-2.5 text-[10.5px]">
+                        <div className="grid grid-cols-3 gap-1.5 mt-2.5 text-etiqueta">
                           <div className="rounded-md bg-slate-50 px-2 py-1">
-                            <p className="text-aion-muted uppercase tracking-wide text-[9px]">Costo</p>
+                            <p className="text-aion-muted uppercase tracking-wide text-etiqueta">Costo</p>
                             <p className="text-aion-ink font-medium leading-tight">{costoTexto(a.impactoCosto)}</p>
                           </div>
                           <div className="rounded-md bg-slate-50 px-2 py-1">
-                            <p className="text-aion-muted uppercase tracking-wide text-[9px]">Horas</p>
+                            <p className="text-aion-muted uppercase tracking-wide text-etiqueta">Horas</p>
                             <p className="text-aion-ink font-medium leading-tight">{horasTexto(a.impactoHoras)}</p>
                           </div>
                           <div className="rounded-md bg-slate-50 px-2 py-1">
-                            <p className="text-aion-muted uppercase tracking-wide text-[9px]">SLA</p>
+                            <p className="text-aion-muted uppercase tracking-wide text-etiqueta">SLA</p>
                             <span className={cn('badge-compact', SLA_CLASE[a.impactoSLA])}>{SLA_LABEL[a.impactoSLA]}</span>
                           </div>
                         </div>
-                        {a.reglas.length > 0 && <p className="text-[10px] text-aion-muted mt-2 font-mono truncate">Reglas: {a.reglas.join(' · ')}</p>}
+                        {a.reglas.length > 0 && <p className="text-etiqueta text-aion-muted mt-2 font-mono truncate">Reglas: {a.reglas.join(' · ')}</p>}
                         <div className="flex items-center gap-2 mt-auto pt-2.5 flex-wrap">
                           {esRec && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-catB uppercase tracking-wide">
+                            <span className="inline-flex items-center gap-1 text-etiqueta font-bold text-catB uppercase tracking-wide">
                               <Lightbulb className="w-3 h-3" /> recomendada por el agente
                             </span>
                           )}
@@ -402,7 +402,7 @@ export default function Coordinador() {
                             onClick={() => decidirOperacion(actual.id, 'ALTERNATIVA', a.id)}
                             disabled={delAgente}
                             className={cn(
-                              'ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-bold transition-colors disabled:opacity-40 disabled:cursor-not-allowed',
+                              'ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-etiqueta font-bold transition-colors disabled:opacity-40 disabled:cursor-not-allowed',
                               cancela ? 'bg-catD text-white hover:bg-catD-dark' : 'bg-catC text-white hover:bg-catC-dark',
                             )}
                           >
@@ -418,7 +418,7 @@ export default function Coordinador() {
 
               <Seccion titulo="Decisión" className="bg-slate-50/70">
                 {delAgente && (
-                  <p className="mb-2.5 text-[11.5px] text-catC-dark bg-catC-light border border-catC/30 rounded-lg px-3 py-2">
+                  <p className="mb-2.5 text-etiqueta text-catC-dark bg-catC-light border border-catC/30 rounded-lg px-3 py-2">
                     Esta operación la atiende el equipo de agentes: la decisión se toma en la pestaña <b>Agentes</b> y llega aquí como evento estructurado.
                   </p>
                 )}
@@ -426,7 +426,7 @@ export default function Coordinador() {
                   <button
                     onClick={() => decidirOperacion(actual.id, 'AUTORIZAR')}
                     disabled={delAgente}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-success text-white hover:bg-emerald-700 transition-colors text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-success text-white hover:bg-emerald-700 transition-colors text-etiqueta-fuerte font-bold disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     Autorizar propuesta del agente
@@ -434,7 +434,7 @@ export default function Coordinador() {
                   <button
                     onClick={() => decidirOperacion(actual.id, 'RECHAZAR')}
                     disabled={delAgente}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white border border-aion-line text-aion-ink hover:bg-slate-100 transition-colors text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white border border-aion-line text-aion-ink hover:bg-slate-100 transition-colors text-etiqueta-fuerte font-bold disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <XCircle className="w-4 h-4" />
                     Rechazar propuesta
@@ -442,7 +442,7 @@ export default function Coordinador() {
                   <button
                     onClick={() => setCancelando(confirmando ? null : actual.id)}
                     disabled={delAgente}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white border border-catD/40 text-catD-dark hover:bg-catD-light transition-colors text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed ml-auto"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white border border-catD/40 text-catD-dark hover:bg-catD-light transition-colors text-etiqueta-fuerte font-bold disabled:opacity-40 disabled:cursor-not-allowed ml-auto"
                   >
                     <AlertTriangle className="w-4 h-4" />
                     Cancelar servicio
@@ -450,8 +450,8 @@ export default function Coordinador() {
                 </div>
                 {confirmando && (
                   <div className="mt-3 rounded-xl border border-catD/40 bg-catD-light/50 p-3.5">
-                    <p className="text-[12.5px] text-aion-ink leading-relaxed">
-                      <b>Cancelar un servicio requiere al responsable de autorización</b> <span className="font-mono text-[11px] text-aion-muted">(R28 · POL-AUT-01)</span>. Quedará registrada la causa y la operación pasará a «Cancelada».
+                    <p className="text-etiqueta text-aion-ink leading-relaxed">
+                      <b>Cancelar un servicio requiere al responsable de autorización</b> <span className="font-mono text-etiqueta text-aion-muted">(R28 · POL-AUT-01)</span>. Quedará registrada la causa y la operación pasará a «Cancelada».
                     </p>
                     <div className="flex items-center gap-2 mt-2.5">
                       <button
@@ -459,11 +459,11 @@ export default function Coordinador() {
                           cancelarOperacion(actual.id)
                           setCancelando(null)
                         }}
-                        className="px-3.5 py-1.5 rounded-lg bg-catD text-white hover:bg-catD-dark text-[12px] font-bold"
+                        className="px-3.5 py-1.5 rounded-lg bg-catD text-white hover:bg-catD-dark text-etiqueta font-bold"
                       >
                         Confirmar cancelación (responsable)
                       </button>
-                      <button onClick={() => setCancelando(null)} className="px-3.5 py-1.5 rounded-lg bg-white border border-aion-line text-[12px] font-medium text-aion-ink hover:bg-slate-100">
+                      <button onClick={() => setCancelando(null)} className="px-3.5 py-1.5 rounded-lg bg-white border border-aion-line text-etiqueta font-medium text-aion-ink hover:bg-slate-100">
                         Volver
                       </button>
                     </div>
@@ -476,9 +476,9 @@ export default function Coordinador() {
               <div className="w-14 h-14 rounded-2xl bg-success-light flex items-center justify-center mx-auto mb-3">
                 <CheckCircle2 className="w-7 h-7 text-success" />
               </div>
-              <p className="text-base font-semibold text-aion-ink">La Mesa está al día</p>
-              <p className="text-sm text-aion-muted mt-1">No hay gestiones esperando una decisión.</p>
-              <p className="text-xs text-aion-muted mt-2 max-w-md mx-auto">
+              <p className="text-texto font-semibold text-aion-ink">La Mesa está al día</p>
+              <p className="text-etiqueta-fuerte text-aion-muted mt-1">No hay gestiones esperando una decisión.</p>
+              <p className="text-etiqueta text-aion-muted mt-2 max-w-md mx-auto">
                 Inicia la simulación o provoca una novedad de demostración: las que requieren juicio o autorización llegarán aquí con su paquete de decisión.
               </p>
             </div>
@@ -495,16 +495,16 @@ export default function Coordinador() {
             </button>
             {demoAbierta && (
               <div className="px-4 pb-4 border-t border-aion-line pt-3">
-                <p className="text-[11.5px] text-aion-muted mb-3">
+                <p className="text-etiqueta text-aion-muted mb-3">
                   Fuerza una novedad sobre una operación activa para ver cómo se clasifica y, si corresponde, cómo llega a esta Mesa. Es una ayuda de la demostración, no parte del proceso.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-3 items-end">
                   <label className="block">
-                    <span className="text-[10.5px] font-medium uppercase tracking-wide text-aion-muted">Operación activa</span>
+                    <span className="text-etiqueta font-medium uppercase tracking-wide text-aion-muted">Operación activa</span>
                     <select
                       value={demoOpValida}
                       onChange={(e) => setDemoOp(e.target.value)}
-                      className="mt-1 w-full text-xs rounded-lg border border-aion-line bg-white px-2.5 py-2 focus:outline-none focus:ring-1 focus:ring-captura/30"
+                      className="mt-1 w-full text-etiqueta rounded-lg border border-aion-line bg-white px-2.5 py-2 focus:outline-none focus:ring-1 focus:ring-captura/30"
                     >
                       {operacionesActivas.length === 0 && <option value="">Sin operaciones activas</option>}
                       {operacionesActivas.map((o) => (
@@ -515,11 +515,11 @@ export default function Coordinador() {
                     </select>
                   </label>
                   <label className="block">
-                    <span className="text-[10.5px] font-medium uppercase tracking-wide text-aion-muted">Tipo de novedad</span>
+                    <span className="text-etiqueta font-medium uppercase tracking-wide text-aion-muted">Tipo de novedad</span>
                     <select
                       value={demoTipo}
                       onChange={(e) => setDemoTipo(e.target.value as TipoExcepcion)}
-                      className="mt-1 w-full text-xs rounded-lg border border-aion-line bg-white px-2.5 py-2 focus:outline-none focus:ring-1 focus:ring-captura/30"
+                      className="mt-1 w-full text-etiqueta rounded-lg border border-aion-line bg-white px-2.5 py-2 focus:outline-none focus:ring-1 focus:ring-captura/30"
                     >
                       {CATEGORIAS.map((c) => (
                         <optgroup key={c} label={CATEGORIA_LABEL[c]}>
@@ -535,7 +535,7 @@ export default function Coordinador() {
                   <button
                     onClick={() => demoOpValida && forzarExcepcion(demoOpValida, demoTipo)}
                     disabled={!demoOpValida}
-                    className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-excepcion text-white hover:opacity-90 transition-opacity text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-excepcion text-white hover:opacity-90 transition-opacity text-etiqueta font-bold disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <Zap className="w-3.5 h-3.5" />
                     Provocar novedad
@@ -554,12 +554,12 @@ export default function Coordinador() {
               </h3>
             </div>
             {historial.length === 0 ? (
-              <p className="text-xs text-aion-muted text-center py-6">Aún no hay decisiones registradas.</p>
+              <p className="text-etiqueta text-aion-muted text-center py-6">Aún no hay decisiones registradas.</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-xs">
+                <table className="w-full text-etiqueta">
                   <thead>
-                    <tr className="bg-slate-50 text-[10px] uppercase tracking-wider text-aion-muted">
+                    <tr className="bg-slate-50 text-etiqueta uppercase tracking-wider text-aion-muted">
                       <th className="text-left px-4 py-2 font-semibold">Operación</th>
                       <th className="text-left px-4 py-2 font-semibold">Novedad</th>
                       <th className="text-center px-4 py-2 font-semibold">Categoría</th>

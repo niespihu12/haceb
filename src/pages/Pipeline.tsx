@@ -69,19 +69,19 @@ function OperacionCard({
       )}
     >
       <div className="flex items-start justify-between gap-2 mb-1.5">
-        <span className="font-mono text-[11px] font-semibold text-captura">{op.id}</span>
+        <span className="font-mono text-etiqueta font-semibold text-captura">{op.id}</span>
         <CanalBadge canal={op.canal} className="shrink-0" />
       </div>
 
-      <p className="text-xs font-medium text-aion-ink leading-snug line-clamp-1">{op.cliente.nombre}</p>
-      <div className="flex items-center gap-1.5 mt-1 text-[10.5px] text-aion-muted">
+      <p className="text-etiqueta font-medium text-aion-ink leading-snug line-clamp-1">{op.cliente.nombre}</p>
+      <div className="flex items-center gap-1.5 mt-1 text-etiqueta text-aion-muted">
         <MapPin className="w-3 h-3 shrink-0" />
         <span className="truncate">
           {op.nodoOrigen.ciudad} → {op.nodoDestino.ciudad}
         </span>
       </div>
-      <p className="text-[10.5px] text-aion-muted truncate mt-0.5">{op.mercancia.descripcion}</p>
-      <div className="flex items-center gap-1.5 mt-0.5 text-[10.5px] text-aion-muted">
+      <p className="text-etiqueta text-aion-muted truncate mt-0.5">{op.mercancia.descripcion}</p>
+      <div className="flex items-center gap-1.5 mt-0.5 text-etiqueta text-aion-muted">
         <Truck className="w-3 h-3 shrink-0" />
         <span className={cn('truncate', !op.transportador && 'italic')}>{op.transportador ? op.transportador.nombre : 'Sin transportador asignado'}</span>
       </div>
@@ -89,7 +89,7 @@ function OperacionCard({
       {exc && !terminal && (
         <div className="flex items-center gap-1.5 mt-2 rounded-md bg-excepcion-light/60 px-2 py-1">
           <span className={cn('badge-compact font-bold shrink-0', CATEGORIA_CLASE[exc.categoria])}>{CATEGORIA_LABEL[exc.categoria]}</span>
-          <span className="text-[10.5px] text-excepcion-dark truncate">{EXCEPCION_LABEL[exc.tipo]}</span>
+          <span className="text-etiqueta text-excepcion-dark truncate">{EXCEPCION_LABEL[exc.tipo]}</span>
         </div>
       )}
 
@@ -97,7 +97,7 @@ function OperacionCard({
         <div className="h-full rounded-full transition-all duration-500" style={{ width: `${op.progreso}%`, backgroundColor: color }} />
       </div>
 
-      <div className="flex items-center justify-between text-[10px] text-aion-muted mt-1.5">
+      <div className="flex items-center justify-between text-etiqueta text-aion-muted mt-1.5">
         <span className="truncate">
           {ETAPA_NUMERO[op.etapa] > 0 ? `[${ETAPA_NUMERO[op.etapa]}] ` : ''}
           {ETAPA_LABEL_CORTO[op.etapa]}
@@ -111,7 +111,7 @@ function OperacionCard({
             e.stopPropagation()
             onMesa(op.id)
           }}
-          className="mt-2 w-full flex items-center justify-center gap-1 px-2 py-1 rounded text-[10.5px] font-medium bg-catC text-white hover:bg-catC-dark transition-colors"
+          className="mt-2 w-full flex items-center justify-center gap-1 px-2 py-1 rounded text-etiqueta font-medium bg-catC text-white hover:bg-catC-dark transition-colors"
         >
           <UserCheck className="w-3 h-3" />
           Ir a la Mesa del coordinador
@@ -122,7 +122,7 @@ function OperacionCard({
 }
 
 function ColumnaVacia({ texto }: { texto: string }) {
-  return <p className="text-[11px] text-aion-muted text-center py-5">{texto}</p>
+  return <p className="text-etiqueta text-aion-muted text-center py-5">{texto}</p>
 }
 
 export default function Pipeline() {
@@ -167,19 +167,19 @@ export default function Pipeline() {
       {/* Encabezado */}
       <div className="flex items-center justify-between mb-5 gap-4 flex-wrap">
         <div>
-          <h2 className="text-2xl font-bold text-aion-ink">Pipeline de operaciones</h2>
-          <p className="text-sm text-aion-muted mt-0.5">
+          <h2 className="text-titulo font-bold text-aion-ink">Pipeline de operaciones</h2>
+          <p className="text-etiqueta-fuerte text-aion-muted mt-0.5">
             Cada operación de transporte recorre las mismas 17 etapas, agrupadas por bloque · {enFlujo} en flujo · {operaciones.length} visibles
           </p>
         </div>
         <div className="flex items-center gap-3">
           {!isRunning ? (
-            <button onClick={play} className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-captura text-white hover:bg-captura-dark transition-colors text-xs font-medium">
+            <button onClick={play} className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-captura text-white hover:bg-captura-dark transition-colors text-etiqueta font-medium">
               <Play className="w-3.5 h-3.5" />
               Iniciar
             </button>
           ) : (
-            <button onClick={pause} className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-promesa-light text-promesa-dark hover:bg-promesa/20 transition-colors text-xs font-medium">
+            <button onClick={pause} className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-promesa-light text-promesa-dark hover:bg-promesa/20 transition-colors text-etiqueta font-medium">
               <Pause className="w-3.5 h-3.5" />
               Pausar
             </button>
@@ -187,14 +187,14 @@ export default function Pipeline() {
           <div className="flex items-center bg-white rounded-lg border border-aion-line p-0.5">
             <button
               onClick={() => setVista('bloques')}
-              className={cn('flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all text-xs', vista === 'bloques' ? 'bg-captura text-white shadow-sm' : 'text-slate-500 hover:text-captura')}
+              className={cn('flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all text-etiqueta', vista === 'bloques' ? 'bg-captura text-white shadow-sm' : 'text-slate-500 hover:text-captura')}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
               Por bloque
             </button>
             <button
               onClick={() => setVista('canales')}
-              className={cn('flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all text-xs', vista === 'canales' ? 'bg-captura text-white shadow-sm' : 'text-slate-500 hover:text-captura')}
+              className={cn('flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all text-etiqueta', vista === 'canales' ? 'bg-captura text-white shadow-sm' : 'text-slate-500 hover:text-captura')}
             >
               <List className="w-3.5 h-3.5" />
               Por canal
@@ -207,9 +207,9 @@ export default function Pipeline() {
       <div className="glass-panel rounded-xl p-4 mb-5 space-y-3">
         <div className="flex items-center gap-2 flex-wrap">
           <Filter className="w-4 h-4 text-aion-muted" />
-          <span className="text-xs font-medium text-aion-muted uppercase tracking-wide">Filtros</span>
+          <span className="text-etiqueta font-medium text-aion-muted uppercase tracking-wide">Filtros</span>
           {hayFiltros && (
-            <button onClick={limpiar} className="inline-flex items-center gap-1 text-[11px] text-captura hover:text-captura-dark">
+            <button onClick={limpiar} className="inline-flex items-center gap-1 text-etiqueta text-captura hover:text-captura-dark">
               <X className="w-3 h-3" /> Limpiar
             </button>
           )}
@@ -221,13 +221,13 @@ export default function Pipeline() {
               placeholder="Buscar por operación, cliente, ciudad, mercancía, transportador o novedad..."
               value={filters.busqueda}
               onChange={(e) => setFilters({ ...filters, busqueda: e.target.value })}
-              className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-aion-line bg-white w-96 max-w-full focus:outline-none focus:ring-1 focus:ring-captura/30"
+              className="pl-8 pr-3 py-1.5 text-etiqueta rounded-lg border border-aion-line bg-white w-96 max-w-full focus:outline-none focus:ring-1 focus:ring-captura/30"
             />
           </div>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[11px] font-medium text-aion-muted uppercase w-20 shrink-0">Canal</span>
+          <span className="text-etiqueta font-medium text-aion-muted uppercase w-20 shrink-0">Canal</span>
           {CANALES.map((c) => {
             const info = CANAL_INFO[c]
             const activa = filters.canales.length === 0 || filters.canales.includes(c)
@@ -235,7 +235,7 @@ export default function Pipeline() {
               <button
                 key={c}
                 onClick={() => setFilters({ ...filters, canales: toggle(filters.canales, c) })}
-                className={cn('px-2.5 py-1 rounded-md text-[11px] font-medium transition-all border', activa ? 'border-transparent' : 'bg-slate-100 text-slate-400 border-slate-200')}
+                className={cn('px-2.5 py-1 rounded-md text-etiqueta font-medium transition-all border', activa ? 'border-transparent' : 'bg-slate-100 text-slate-400 border-slate-200')}
                 style={activa ? { backgroundColor: `${info.color}18`, color: info.color } : undefined}
               >
                 {info.label}
@@ -245,14 +245,14 @@ export default function Pipeline() {
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[11px] font-medium text-aion-muted uppercase w-20 shrink-0">Bloque</span>
+          <span className="text-etiqueta font-medium text-aion-muted uppercase w-20 shrink-0">Bloque</span>
           {BLOQUES.map((b) => {
             const activa = filters.bloques.length === 0 || filters.bloques.includes(b.id)
             return (
               <button
                 key={b.id}
                 onClick={() => setFilters({ ...filters, bloques: toggle(filters.bloques, b.id) })}
-                className={cn('px-2.5 py-1 rounded-md text-[11px] font-medium transition-all', !activa && 'bg-slate-100 text-slate-400')}
+                className={cn('px-2.5 py-1 rounded-md text-etiqueta font-medium transition-all', !activa && 'bg-slate-100 text-slate-400')}
                 style={activa ? { backgroundColor: b.colorBg, color: b.color } : undefined}
               >
                 {b.nombre}
@@ -262,14 +262,14 @@ export default function Pipeline() {
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[11px] font-medium text-aion-muted uppercase w-20 shrink-0">Decisión</span>
+          <span className="text-etiqueta font-medium text-aion-muted uppercase w-20 shrink-0">Decisión</span>
           {CATEGORIAS.map((c) => {
             const activa = filters.categorias.length === 0 || filters.categorias.includes(c)
             return (
               <button
                 key={c}
                 onClick={() => setFilters({ ...filters, categorias: toggle(filters.categorias, c) })}
-                className={cn('px-2.5 py-1 rounded-md text-[11px] font-bold transition-all', activa ? CATEGORIA_CLASE[c] : 'bg-slate-100 text-slate-400')}
+                className={cn('px-2.5 py-1 rounded-md text-etiqueta font-bold transition-all', activa ? CATEGORIA_CLASE[c] : 'bg-slate-100 text-slate-400')}
               >
                 {CATEGORIA_LABEL[c]}
               </button>
@@ -278,7 +278,7 @@ export default function Pipeline() {
         </div>
 
         <div className="flex items-start gap-2 flex-wrap">
-          <span className="text-[11px] font-medium text-aion-muted uppercase w-20 shrink-0 pt-1">Novedad</span>
+          <span className="text-etiqueta font-medium text-aion-muted uppercase w-20 shrink-0 pt-1">Novedad</span>
           <div className="flex flex-wrap gap-1.5 flex-1 min-w-0">
             {TIPOS_EXCEPCION.map((t) => {
               const activa = filters.tipos.length === 0 || filters.tipos.includes(t)
@@ -286,7 +286,7 @@ export default function Pipeline() {
                 <button
                   key={t}
                   onClick={() => setFilters({ ...filters, tipos: toggle(filters.tipos, t) })}
-                  className={cn('px-2 py-0.5 rounded-md text-[10.5px] font-medium transition-all', activa ? 'bg-excepcion-light text-excepcion-dark' : 'bg-slate-100 text-slate-400')}
+                  className={cn('px-2 py-0.5 rounded-md text-etiqueta font-medium transition-all', activa ? 'bg-excepcion-light text-excepcion-dark' : 'bg-slate-100 text-slate-400')}
                 >
                   {EXCEPCION_LABEL[t]}
                 </button>
@@ -307,12 +307,12 @@ export default function Pipeline() {
                 <div className="px-4 py-2.5 flex items-center justify-between gap-3" style={{ backgroundColor: b.colorBg }}>
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: b.color }} />
-                    <span className="text-[13px] font-bold shrink-0" style={{ color: b.color }}>
+                    <span className="text-etiqueta font-bold shrink-0" style={{ color: b.color }}>
                       {b.nombre}
                     </span>
-                    <span className="text-[11px] text-aion-muted truncate hidden sm:inline">{b.descripcion}</span>
+                    <span className="text-etiqueta text-aion-muted truncate hidden sm:inline">{b.descripcion}</span>
                   </div>
-                  <span className="text-[11px] font-mono font-bold shrink-0" style={{ color: b.color }}>
+                  <span className="text-etiqueta font-mono font-bold shrink-0" style={{ color: b.color }}>
                     {total}
                   </span>
                 </div>
@@ -322,7 +322,7 @@ export default function Pipeline() {
                       const items = porEtapa[e]
                       return (
                         <div key={e} className="min-w-0">
-                          <div className="flex items-center gap-1.5 mb-2 text-[10.5px] font-semibold uppercase tracking-wide text-aion-muted">
+                          <div className="flex items-center gap-1.5 mb-2 text-etiqueta font-semibold uppercase tracking-wide text-aion-muted">
                             <span className="font-mono">[{ETAPA_NUMERO[e]}]</span>
                             <span className="truncate" title={ETAPA_LABEL[e]}>
                               {ETAPA_LABEL_CORTO[e]}
@@ -352,10 +352,10 @@ export default function Pipeline() {
             <div className="px-4 py-2.5 flex items-center justify-between gap-3" style={{ backgroundColor: BLOQUE_DEF.Novedad.colorBg }}>
               <div className="flex items-center gap-2 min-w-0">
                 <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: BLOQUE_DEF.Novedad.color }} />
-                <span className="text-[13px] font-bold shrink-0" style={{ color: BLOQUE_DEF.Novedad.color }}>
+                <span className="text-etiqueta font-bold shrink-0" style={{ color: BLOQUE_DEF.Novedad.color }}>
                   {BLOQUE_NOMBRE.Novedad}
                 </span>
-                <span className="text-[11px] text-aion-muted truncate hidden sm:inline">{BLOQUE_DEF.Novedad.descripcion}</span>
+                <span className="text-etiqueta text-aion-muted truncate hidden sm:inline">{BLOQUE_DEF.Novedad.descripcion}</span>
               </div>
             </div>
             <div className="overflow-x-auto">
@@ -367,12 +367,12 @@ export default function Pipeline() {
                   const fin = ESTADOS_FIN.find((f) => f.id === s.etapa)
                   return (
                     <div key={s.etapa} className="min-w-0">
-                      <div className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wide" style={{ color: s.color }}>
+                      <div className="flex items-center gap-1.5 text-etiqueta font-semibold uppercase tracking-wide" style={{ color: s.color }}>
                         <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: s.color }} />
                         <span className="truncate">{s.titulo}</span>
                         <span className="ml-auto font-mono">{items.length}</span>
                       </div>
-                      <p className="text-[10px] text-aion-muted mb-2 mt-0.5 truncate" title={fin?.descripcion ?? s.nota}>
+                      <p className="text-etiqueta text-aion-muted mb-2 mt-0.5 truncate" title={fin?.descripcion ?? s.nota}>
                         {s.nota}
                       </p>
                       <div className="space-y-2 max-h-[420px] overflow-y-auto pr-0.5 min-h-[56px] rounded-lg p-1.5" style={{ backgroundColor: s.bg }}>
@@ -384,7 +384,7 @@ export default function Pipeline() {
                               <OperacionCard key={o.id} op={o} ahora={ahora} onOpen={abrir} onMesa={irAMesa} />
                             ))}
                             {items.length > visibles.length && (
-                              <p className="text-[10.5px] text-aion-muted text-center py-1">+{items.length - visibles.length} más (usa la búsqueda)</p>
+                              <p className="text-etiqueta text-aion-muted text-center py-1">+{items.length - visibles.length} más (usa la búsqueda)</p>
                             )}
                           </>
                         )}
@@ -415,12 +415,12 @@ export default function Pipeline() {
                       <Inbox className="w-4 h-4 text-white" />
                     </div>
                     <div className="text-left flex-1 min-w-0">
-                      <span className="text-sm font-bold" style={{ color: info.color }}>
+                      <span className="text-etiqueta-fuerte font-bold" style={{ color: info.color }}>
                         {info.label}
                       </span>
-                      <p className="text-[11px] text-aion-muted truncate">{def?.descripcion}</p>
+                      <p className="text-etiqueta text-aion-muted truncate">{def?.descripcion}</p>
                     </div>
-                    <span className="text-xs text-aion-muted font-mono shrink-0">
+                    <span className="text-etiqueta text-aion-muted font-mono shrink-0">
                       {activas} en flujo · {items.length} total
                     </span>
                     <ChevronRight className={cn('w-4 h-4 text-aion-muted transition-transform shrink-0', abierto && 'rotate-90')} />
@@ -429,7 +429,7 @@ export default function Pipeline() {
                   {abierto && (
                     <div className="px-5 py-4 border-t border-aion-line">
                       {items.length === 0 ? (
-                        <p className="text-sm text-aion-muted text-center py-6">Sin operaciones con los filtros seleccionados</p>
+                        <p className="text-etiqueta-fuerte text-aion-muted text-center py-6">Sin operaciones con los filtros seleccionados</p>
                       ) : (
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
                           {TODAS_LAS_ETAPAS.map((etapa) => {
@@ -438,7 +438,7 @@ export default function Pipeline() {
                             const visibles = esTerminal(etapa) ? deEtapa.slice(0, MAX_TERMINALES) : deEtapa
                             return (
                               <div key={etapa} className="space-y-2 min-w-0">
-                                <div className="flex items-center gap-1.5 text-[10.5px] font-medium text-aion-muted uppercase tracking-wide">
+                                <div className="flex items-center gap-1.5 text-etiqueta font-medium text-aion-muted uppercase tracking-wide">
                                   <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: BLOQUE_DEF[ETAPA_BLOQUE[etapa]].color }} />
                                   <span className="truncate">{ETAPA_LABEL_CORTO[etapa]}</span>
                                   <span className="font-mono ml-auto">{deEtapa.length}</span>
@@ -463,8 +463,8 @@ export default function Pipeline() {
       {operaciones.length === 0 && (
         <div className="text-center py-16 text-aion-muted">
           <Activity className="w-12 h-12 mx-auto mb-3 opacity-30" />
-          <p className="text-sm">No hay operaciones con los filtros seleccionados</p>
-          <button onClick={limpiar} className="mt-3 inline-flex items-center gap-1 text-xs text-captura">
+          <p className="text-etiqueta-fuerte">No hay operaciones con los filtros seleccionados</p>
+          <button onClick={limpiar} className="mt-3 inline-flex items-center gap-1 text-etiqueta text-captura">
             <X className="w-3 h-3" /> Limpiar filtros
           </button>
         </div>

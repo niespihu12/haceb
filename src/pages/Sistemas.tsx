@@ -280,11 +280,11 @@ export default function Sistemas() {
       {/* Encabezado */}
       <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-aion-ink flex items-center gap-2">
+          <h1 className="text-titulo font-bold text-aion-ink flex items-center gap-2">
             <Network className="w-6 h-6 text-captura" />
             Sistemas y arquitectura lógica
           </h1>
-          <p className="text-sm text-aion-muted mt-0.5 max-w-3xl">
+          <p className="text-etiqueta-fuerte text-aion-muted mt-0.5 max-w-3xl">
             Los diez componentes que describe el insumo y cómo se conectan: canales de entrada, plataforma de coordinación, los tres agentes de IA, la información compartida y la visión centralizada. El tráfico se deriva de los eventos y las llamadas de cada operación.
           </p>
         </div>
@@ -294,7 +294,7 @@ export default function Sistemas() {
       {/* Aviso: sistemas funcionales */}
       <div className="rounded-xl border border-promesa/30 bg-promesa-light/60 px-4 py-3 flex items-start gap-3">
         <Info className="w-4 h-4 text-promesa-dark shrink-0 mt-0.5" />
-        <p className="text-[12.5px] text-aion-ink leading-snug">
+        <p className="text-etiqueta text-aion-ink leading-snug">
           <b>El insumo no nombra productos ni plataformas.</b> Los diez sistemas son funcionales: describen capacidades que el documento exige, no software específico. La asignación de eventos a sistemas y las métricas de tráfico son <SupuestoTag className="mx-0.5" /> derivadas de la operación simulada.
         </p>
       </div>
@@ -313,9 +313,9 @@ export default function Sistemas() {
               <span className="w-6 h-6 rounded-md flex items-center justify-center shrink-0" style={{ backgroundColor: `${k.color}18` }}>
                 <k.icon className="w-3.5 h-3.5" style={{ color: k.color }} />
               </span>
-              <span className="text-[11px] text-aion-muted leading-tight">{k.label}</span>
+              <span className="text-etiqueta text-aion-muted leading-tight">{k.label}</span>
             </div>
-            <p className="text-xl font-bold font-mono text-aion-ink">{k.valor}</p>
+            <p className="text-subtitulo font-bold font-mono text-aion-ink">{k.valor}</p>
           </motion.div>
         ))}
       </div>
@@ -328,13 +328,13 @@ export default function Sistemas() {
           <h2 className="section-title mb-4">
             <Layers className="w-4 h-4 text-captura" />
             Arquitectura lógica
-            <span className="text-[11px] font-normal text-aion-muted">Clic en un componente para ver su descripción y su tráfico</span>
+            <span className="text-etiqueta font-normal text-aion-muted">Clic en un componente para ver su descripción y su tráfico</span>
           </h2>
 
           <div className="space-y-1">
             {/* Capa 0: canales de entrada */}
             <div className="grid grid-cols-[110px_1fr] gap-3 items-center">
-              <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-right text-aion-muted">Canales de entrada</span>
+              <span className="text-etiqueta font-bold tracking-[0.12em] uppercase text-right text-aion-muted">Canales de entrada</span>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                 {CANALES.map((c) => {
                   const info = CANAL_INFO[c]
@@ -350,9 +350,9 @@ export default function Sistemas() {
                     >
                       <span className="flex items-center justify-center gap-1.5">
                         <Inbox className="w-3.5 h-3.5 shrink-0" />
-                        <span className="text-[11px] font-bold truncate">{info.label}</span>
+                        <span className="text-etiqueta font-bold truncate">{info.label}</span>
                       </span>
-                      <span className="block text-[9.5px] font-mono opacity-80 mt-0.5">{m?.total ?? 0} operaciones</span>
+                      <span className="block text-etiqueta font-mono opacity-80 mt-0.5">{m?.total ?? 0} operaciones</span>
                     </button>
                   )
                 })}
@@ -365,7 +365,7 @@ export default function Sistemas() {
                   <ArrowDown className="w-4 h-4 text-slate-300" />
                 </div>
                 <div className="grid grid-cols-[110px_1fr] gap-3 items-center">
-                  <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-right text-aion-muted">{capa.nombre}</span>
+                  <span className="text-etiqueta font-bold tracking-[0.12em] uppercase text-right text-aion-muted">{capa.nombre}</span>
                   <div className={cn('grid gap-2', capa.nodos.length === 3 ? 'grid-cols-1 md:grid-cols-3' : capa.nodos.length === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1')}>
                     {capa.nodos.map((id) => {
                       const col = SISTEMA_COLOR[id]
@@ -395,9 +395,9 @@ export default function Sistemas() {
                           />
                           <span className="flex items-center justify-center gap-1.5">
                             <Icono className="w-4 h-4 shrink-0" />
-                            <span className="text-[11.5px] font-bold tracking-wide truncate">{SISTEMA_CORTO[id]}</span>
+                            <span className="text-etiqueta font-bold tracking-wide truncate">{SISTEMA_CORTO[id]}</span>
                           </span>
-                          <span className="block text-[9.5px] font-mono opacity-75 mt-0.5">{trafico[id].eventosHora} eventos/h · {formatNumber(trafico[id].eventos)} total</span>
+                          <span className="block text-etiqueta font-mono opacity-75 mt-0.5">{trafico[id].eventosHora} eventos/h · {formatNumber(trafico[id].eventos)} total</span>
                         </button>
                       )
                     })}
@@ -407,7 +407,7 @@ export default function Sistemas() {
             ))}
           </div>
 
-          <p className="text-[11px] text-aion-muted mt-4 leading-snug">
+          <p className="text-etiqueta text-aion-muted mt-4 leading-snug">
             La barra inferior de cada componente indica su carga de la última hora frente al componente más activo. La visión centralizada lee todos los eventos de todas las operaciones.
           </p>
         </div>
@@ -429,29 +429,29 @@ export default function Sistemas() {
                 <IconoSel className="w-5 h-5" style={{ color }} />
               </span>
               <div className="min-w-0">
-                <p className="text-[11px] uppercase tracking-wider text-aion-muted">{TIPO_LABEL[def.tipo]}</p>
-                <h3 className="text-base font-bold text-aion-ink leading-tight">{def.nombre}</h3>
+                <p className="text-etiqueta uppercase tracking-wider text-aion-muted">{TIPO_LABEL[def.tipo]}</p>
+                <h3 className="text-texto font-bold text-aion-ink leading-tight">{def.nombre}</h3>
               </div>
             </div>
-            <p className="text-[13px] text-aion-ink leading-relaxed">{def.descripcion}</p>
-            <p className="text-[10.5px] text-aion-muted mt-2">Párrafos del insumo: {def.p.map((n) => `P${n}`).join(' · ')}</p>
+            <p className="text-etiqueta text-aion-ink leading-relaxed">{def.descripcion}</p>
+            <p className="text-etiqueta text-aion-muted mt-2">Párrafos del insumo: {def.p.map((n) => `P${n}`).join(' · ')}</p>
           </div>
 
           <div className="p-5 border-b border-aion-line">
-            <p className="text-[10.5px] font-bold uppercase tracking-wider text-aion-muted mb-2">Tráfico derivado</p>
+            <p className="text-etiqueta font-bold uppercase tracking-wider text-aion-muted mb-2">Tráfico derivado</p>
             <div className="grid grid-cols-2 gap-2 mb-2">
               <div className="rounded-lg bg-slate-50 px-3 py-2">
-                <p className="text-[10px] text-aion-muted">Eventos última hora</p>
-                <p className="text-sm font-bold font-mono text-aion-ink">{tSel.eventosHora}</p>
+                <p className="text-etiqueta text-aion-muted">Eventos última hora</p>
+                <p className="text-etiqueta-fuerte font-bold font-mono text-aion-ink">{tSel.eventosHora}</p>
               </div>
               <div className="rounded-lg bg-slate-50 px-3 py-2">
-                <p className="text-[10px] text-aion-muted">Eventos acumulados</p>
-                <p className="text-sm font-bold font-mono text-aion-ink">{formatNumber(tSel.eventos)}</p>
+                <p className="text-etiqueta text-aion-muted">Eventos acumulados</p>
+                <p className="text-etiqueta-fuerte font-bold font-mono text-aion-ink">{formatNumber(tSel.eventos)}</p>
               </div>
             </div>
             <div className="space-y-1">
               {tSel.datos.map((d) => (
-                <div key={d.label} className="flex items-center justify-between gap-3 text-[11.5px]">
+                <div key={d.label} className="flex items-center justify-between gap-3 text-etiqueta">
                   <span className="text-aion-muted">{d.label}</span>
                   <span className="font-mono font-bold text-aion-ink shrink-0">{d.valor}</span>
                 </div>
@@ -460,28 +460,28 @@ export default function Sistemas() {
           </div>
 
           <div className="p-5 border-b border-aion-line">
-            <p className="text-[10.5px] font-bold uppercase tracking-wider text-aion-muted mb-2">
+            <p className="text-etiqueta font-bold uppercase tracking-wider text-aion-muted mb-2">
               Párrafos de origen
             </p>
             <div className="space-y-2 max-h-[200px] overflow-y-auto pr-1">
               {def.p.map((n) => (
-                <div key={n} className="text-[11.5px] leading-snug text-slate-600 border-l-2 pl-2.5" style={{ borderColor: `${color}66` }}>
-                  <span className="font-mono text-[10px] font-bold" style={{ color }}>P{n}</span> {P(n)}
+                <div key={n} className="text-etiqueta leading-snug text-slate-600 border-l-2 pl-2.5" style={{ borderColor: `${color}66` }}>
+                  <span className="font-mono text-etiqueta font-bold" style={{ color }}>P{n}</span> {P(n)}
                 </div>
               ))}
             </div>
           </div>
 
           <div className="p-5 border-b border-aion-line">
-            <p className="text-[10.5px] font-bold uppercase tracking-wider text-aion-muted mb-2">
+            <p className="text-etiqueta font-bold uppercase tracking-wider text-aion-muted mb-2">
               Eventos que lo tocan <SupuestoTag className="ml-1" />
             </p>
             {eventosDelSistema.length === 0 ? (
-              <p className="text-[11px] text-aion-muted">Sin eventos todavía</p>
+              <p className="text-etiqueta text-aion-muted">Sin eventos todavía</p>
             ) : (
               <div className="flex flex-wrap gap-1.5">
                 {eventosDelSistema.map(([ev, c]) => (
-                  <span key={ev} className="text-[10.5px] font-mono px-2 py-0.5 rounded bg-slate-100 text-aion-ink">
+                  <span key={ev} className="text-etiqueta font-mono px-2 py-0.5 rounded bg-slate-100 text-aion-ink">
                     {ev} <b>{c}</b>
                   </span>
                 ))}
@@ -491,10 +491,10 @@ export default function Sistemas() {
 
           {reglasDelSistema.length > 0 && (
             <div className="p-5 border-b border-aion-line">
-              <p className="text-[10.5px] font-bold uppercase tracking-wider text-aion-muted mb-2">Reglas del insumo que lo cubren</p>
+              <p className="text-etiqueta font-bold uppercase tracking-wider text-aion-muted mb-2">Reglas del insumo que lo cubren</p>
               <div className="flex flex-wrap gap-1.5">
                 {reglasDelSistema.map((r) => (
-                  <span key={r.id} className="text-[10.5px] font-mono px-2 py-0.5 rounded bg-captura-light text-captura-dark" title={r.texto}>
+                  <span key={r.id} className="text-etiqueta font-mono px-2 py-0.5 rounded bg-captura-light text-captura-dark" title={r.texto}>
                     {r.id} · {r.politica}
                   </span>
                 ))}
@@ -503,13 +503,13 @@ export default function Sistemas() {
           )}
 
           <div className="p-5">
-            <p className="text-[10.5px] font-bold uppercase tracking-wider text-aion-muted mb-2">Actividad reciente</p>
+            <p className="text-etiqueta font-bold uppercase tracking-wider text-aion-muted mb-2">Actividad reciente</p>
             {actividad.length === 0 ? (
-              <p className="text-xs text-aion-muted py-3 text-center">Inicia la simulación para ver tráfico en vivo</p>
+              <p className="text-etiqueta text-aion-muted py-3 text-center">Inicia la simulación para ver tráfico en vivo</p>
             ) : (
               <div className="space-y-1.5 max-h-[180px] overflow-y-auto">
                 {actividad.map((l) => (
-                  <div key={l.id} className="text-[11px] text-slate-600 leading-snug flex items-start gap-2">
+                  <div key={l.id} className="text-etiqueta text-slate-600 leading-snug flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: color }} />
                     <span className="line-clamp-2">{l.texto}</span>
                   </div>
@@ -527,7 +527,7 @@ export default function Sistemas() {
         <h2 className="section-title mb-3">
           <Server className="w-4 h-4 text-captura" />
           Los diez sistemas del insumo
-          <span className="text-[11px] font-normal text-aion-muted">nombres funcionales, no productos</span>
+          <span className="text-etiqueta font-normal text-aion-muted">nombres funcionales, no productos</span>
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
           {SISTEMAS.map((s, i) => {
@@ -551,17 +551,17 @@ export default function Sistemas() {
                     <Icono className="w-[18px] h-[18px]" style={{ color: col }} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[12.5px] font-bold text-aion-ink leading-tight">{s.nombre}</p>
-                    <p className="text-[10.5px] text-aion-muted mt-0.5">{TIPO_LABEL[s.tipo]} · {s.p.map((n) => `P${n}`).join(' ')}</p>
+                    <p className="text-etiqueta font-bold text-aion-ink leading-tight">{s.nombre}</p>
+                    <p className="text-etiqueta text-aion-muted mt-0.5">{TIPO_LABEL[s.tipo]} · {s.p.map((n) => `P${n}`).join(' ')}</p>
                   </div>
                 </div>
-                <p className="text-[11.5px] text-aion-muted mt-2 line-clamp-3 leading-snug">{s.descripcion}</p>
+                <p className="text-etiqueta text-aion-muted mt-2 line-clamp-3 leading-snug">{s.descripcion}</p>
                 <div className="mt-auto pt-3">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-[10px] text-aion-muted leading-tight">{t.datos[0]?.label}</span>
-                    <span className="text-sm font-bold font-mono text-aion-ink">{t.datos[0]?.valor}</span>
+                    <span className="text-etiqueta text-aion-muted leading-tight">{t.datos[0]?.label}</span>
+                    <span className="text-etiqueta-fuerte font-bold font-mono text-aion-ink">{t.datos[0]?.valor}</span>
                   </div>
-                  <div className="flex items-center justify-between text-[10px] text-aion-muted mt-2 mb-1">
+                  <div className="flex items-center justify-between text-etiqueta text-aion-muted mt-2 mb-1">
                     <span>Eventos que lo tocan</span>
                     <span className="font-mono">{formatNumber(t.eventos)}</span>
                   </div>
@@ -573,7 +573,7 @@ export default function Sistemas() {
             )
           })}
         </div>
-        <div className="flex flex-wrap gap-3 mt-3 text-[11px] text-aion-muted">
+        <div className="flex flex-wrap gap-3 mt-3 text-etiqueta text-aion-muted">
           {TIPO_SOPORTE_VISTA.map((t) => (
             <span key={t} className="flex items-center gap-1.5">
               <FileText className="w-3 h-3" /> {TIPO_LABEL[t]}: {SISTEMAS.filter((s) => s.tipo === t).length}
@@ -591,12 +591,12 @@ export default function Sistemas() {
             <Inbox className="w-4 h-4 text-captura" />
             Canales de entrada → plataforma de coordinación
           </h2>
-          <span className="text-[11px] text-aion-muted">Las solicitudes llegan por cuatro vías (P2)</span>
+          <span className="text-etiqueta text-aion-muted">Las solicitudes llegan por cuatro vías (P2)</span>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-xs">
+          <table className="w-full text-etiqueta">
             <thead>
-              <tr className="bg-slate-50 text-[10px] uppercase tracking-wider text-aion-muted">
+              <tr className="bg-slate-50 text-etiqueta uppercase tracking-wider text-aion-muted">
                 <th className="text-left px-5 py-2.5 font-semibold">Canal</th>
                 <th className="text-left px-5 py-2.5 font-semibold">Cómo llega la solicitud</th>
                 <th className="text-left px-5 py-2.5 font-semibold w-[200px]">Volumen</th>
@@ -619,7 +619,7 @@ export default function Sistemas() {
                         <span className="font-semibold text-aion-ink">{cd.nombre}</span>
                       </span>
                     </td>
-                    <td className="px-5 py-2.5 text-[11px] text-aion-muted max-w-[320px]">{cd.descripcion}</td>
+                    <td className="px-5 py-2.5 text-etiqueta text-aion-muted max-w-[320px]">{cd.descripcion}</td>
                     <td className="px-5 py-2.5">
                       <div className="flex items-center gap-2">
                         <div className="h-2 flex-1 rounded-full bg-slate-100 overflow-hidden">

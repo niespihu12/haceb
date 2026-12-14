@@ -149,7 +149,7 @@ function ChipP({ p, className }: { p: number | number[]; className?: string }) {
   const txt = ps.length === 2 && ps[1] - ps[0] > 1 ? `P${ps[0]}–P${ps[1]}` : ps.map((n) => `P${n}`).join(' · ')
   return (
     <span
-      className={cn('inline-block font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0', className)}
+      className={cn('inline-block font-mono text-etiqueta px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0', className)}
       title="Párrafo del insumo (docs/proceso.txt)"
     >
       {txt}
@@ -161,8 +161,8 @@ function ChipP({ p, className }: { p: number | number[]; className?: string }) {
 function CitaInsumo({ p, children }: { p: number | number[]; children: React.ReactNode }) {
   return (
     <blockquote className="border-l-4 border-slate-300 pl-4 py-0.5">
-      <p className="text-[13.5px] text-aion-ink leading-relaxed">{children}</p>
-      <div className="mt-1.5 flex items-center gap-1.5 text-[10.5px] text-aion-muted">
+      <p className="text-etiqueta text-aion-ink leading-relaxed">{children}</p>
+      <div className="mt-1.5 flex items-center gap-1.5 text-etiqueta text-aion-muted">
         <Quote className="w-3 h-3" /> Texto original del insumo <ChipP p={p} />
       </div>
     </blockquote>
@@ -172,7 +172,7 @@ function CitaInsumo({ p, children }: { p: number | number[]; children: React.Rea
 function Subtitulo({ children, extra }: { children: React.ReactNode; extra?: React.ReactNode }) {
   return (
     <div className="flex items-center gap-2 flex-wrap">
-      <h3 className="text-[12px] font-bold uppercase tracking-wider text-aion-muted">{children}</h3>
+      <h3 className="text-etiqueta font-bold uppercase tracking-wider text-aion-muted">{children}</h3>
       {extra}
     </div>
   )
@@ -243,7 +243,7 @@ function BlueprintProceso() {
         {/* ---------------------------------------------------------------- */}
         <aside className="hidden lg:block">
           <div className="sticky top-[76px] max-h-[calc(100vh-96px)] overflow-y-auto pr-1">
-            <p className="text-[10px] font-bold tracking-[0.14em] uppercase text-aion-muted mb-2 px-2">{DOC_FRAMEWORK}</p>
+            <p className="text-etiqueta font-bold tracking-[0.14em] uppercase text-aion-muted mb-2 px-2">{DOC_FRAMEWORK}</p>
             <nav className="space-y-0.5">
               {indice.map((s) => {
                 const Icono = SECCION_ICONO[s.id] ?? FileText
@@ -253,11 +253,11 @@ function BlueprintProceso() {
                     key={s.id}
                     onClick={() => irA(s.id)}
                     className={cn(
-                      'w-full text-left flex items-center gap-2 px-2 py-1.5 rounded-lg text-[12px] transition-colors',
+                      'w-full text-left flex items-center gap-2 px-2 py-1.5 rounded-lg text-etiqueta transition-colors',
                       sel ? 'bg-aion-ink text-white' : 'text-aion-muted hover:bg-white hover:text-aion-ink',
                     )}
                   >
-                    <span className={cn('font-mono text-[10px] w-5 shrink-0', sel ? 'text-aion-accent' : 'text-slate-400')}>
+                    <span className={cn('font-mono text-etiqueta w-5 shrink-0', sel ? 'text-aion-accent' : 'text-slate-400')}>
                       {String(s.numero).padStart(2, '0')}
                     </span>
                     <Icono className="w-3.5 h-3.5 shrink-0" />
@@ -274,14 +274,14 @@ function BlueprintProceso() {
         {/* ---------------------------------------------------------------- */}
         <article className="space-y-12 min-w-0">
           <header className="pt-2">
-            <div className="text-[12px] font-bold tracking-[0.14em] uppercase text-aion-muted">{DOC_FRAMEWORK}</div>
-            <h1 className="text-[30px] leading-[1.15] font-bold text-aion-ink mt-1.5">{DOC_KICKER}</h1>
-            <p className="text-[17px] text-aion-muted mt-1 max-w-[860px]">{DOC_TITULO}</p>
+            <div className="text-etiqueta font-bold tracking-[0.14em] uppercase text-aion-muted">{DOC_FRAMEWORK}</div>
+            <h1 className="text-titulo leading-[1.15] font-bold text-aion-ink mt-1.5">{DOC_KICKER}</h1>
+            <p className="text-texto text-aion-muted mt-1 max-w-[860px]">{DOC_TITULO}</p>
             <div className="flex flex-wrap gap-2 mt-4">
               <span className="badge-compact bg-slate-100 text-aion-ink font-mono">{DOC_VERSION}</span>
               <span className="badge-compact bg-captura-light text-captura font-mono">Texto del insumo con cita P(n)</span>
               <SupuestoTag />
-              <span className="text-[11.5px] text-aion-muted self-center">= lo que no sale del insumo</span>
+              <span className="text-etiqueta text-aion-muted self-center">= lo que no sale del insumo</span>
             </div>
           </header>
 
@@ -295,26 +295,26 @@ function BlueprintProceso() {
               <Tarjeta className="p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <Flag className="w-4 h-4 text-captura" />
-                  <h3 className="text-[13px] font-bold text-captura uppercase tracking-wide">Inicio</h3>
+                  <h3 className="text-etiqueta font-bold text-captura uppercase tracking-wide">Inicio</h3>
                   <ChipP p={ALCANCE_INICIO_P} className="ml-auto" />
                 </div>
-                <p className="text-[13.5px] text-aion-ink leading-relaxed">{ALCANCE_INICIO}</p>
+                <p className="text-etiqueta text-aion-ink leading-relaxed">{ALCANCE_INICIO}</p>
               </Tarjeta>
               <Tarjeta className="p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <Flag className="w-4 h-4 text-liberacion" />
-                  <h3 className="text-[13px] font-bold text-liberacion uppercase tracking-wide">Fin</h3>
+                  <h3 className="text-etiqueta font-bold text-liberacion uppercase tracking-wide">Fin</h3>
                   <ChipP p={ALCANCE_FIN_P} className="ml-auto" />
                 </div>
-                <p className="text-[13.5px] text-aion-ink leading-relaxed">{ALCANCE_FIN}</p>
+                <p className="text-etiqueta text-aion-ink leading-relaxed">{ALCANCE_FIN}</p>
               </Tarjeta>
               <Tarjeta className="p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <Flag className="w-4 h-4 text-aion-muted" />
-                  <h3 className="text-[13px] font-bold text-aion-muted uppercase tracking-wide">Fuera de alcance</h3>
+                  <h3 className="text-etiqueta font-bold text-aion-muted uppercase tracking-wide">Fuera de alcance</h3>
                   <SupuestoTag className="ml-auto" />
                 </div>
-                <p className="text-[13px] text-aion-muted leading-relaxed">{FUERA_DE_ALCANCE}</p>
+                <p className="text-etiqueta text-aion-muted leading-relaxed">{FUERA_DE_ALCANCE}</p>
               </Tarjeta>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -327,11 +327,11 @@ function BlueprintProceso() {
                     style={{ borderLeftWidth: 4, borderLeftColor: color }}
                   >
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-[13px] font-bold text-aion-ink">{e.nombre}</h3>
+                      <h3 className="text-etiqueta font-bold text-aion-ink">{e.nombre}</h3>
                       {e.supuesto && <SupuestoTag />}
                       <ChipP p={e.p} className="ml-auto" />
                     </div>
-                    <p className="text-[12.5px] text-aion-muted mt-1 leading-relaxed">{e.descripcion}</p>
+                    <p className="text-etiqueta text-aion-muted mt-1 leading-relaxed">{e.descripcion}</p>
                   </div>
                 )
               })}
@@ -351,28 +351,28 @@ function BlueprintProceso() {
                     </span>
                     <ChipP p={c.p} className="ml-auto" />
                   </div>
-                  <h3 className="text-[13.5px] font-bold text-aion-ink leading-tight">{c.nombre}</h3>
-                  <p className="text-[12.5px] text-aion-muted mt-1.5 leading-relaxed">{c.descripcion}</p>
+                  <h3 className="text-etiqueta font-bold text-aion-ink leading-tight">{c.nombre}</h3>
+                  <p className="text-etiqueta text-aion-muted mt-1.5 leading-relaxed">{c.descripcion}</p>
                 </Tarjeta>
               ))}
             </div>
             <Tarjeta className="p-5">
               <div className="flex items-center gap-2 mb-3">
-                <h3 className="text-[13px] font-bold text-aion-ink uppercase tracking-wide">Datos mínimos de la solicitud</h3>
+                <h3 className="text-etiqueta font-bold text-aion-ink uppercase tracking-wide">Datos mínimos de la solicitud</h3>
                 <ChipP p={DATOS_MINIMOS_P} />
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {DATOS_MINIMOS.map((d, i) => (
                   <span
                     key={d}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-captura-light text-captura text-[12.5px] font-medium border border-captura/15"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-captura-light text-captura text-etiqueta font-medium border border-captura/15"
                   >
-                    <span className="font-mono text-[10px] opacity-70">{i + 1}</span>
+                    <span className="font-mono text-etiqueta opacity-70">{i + 1}</span>
                     {d}
                   </span>
                 ))}
               </div>
-              <p className="text-[12.5px] text-aion-muted mt-3 leading-relaxed">
+              <p className="text-etiqueta text-aion-muted mt-3 leading-relaxed">
                 Si el cliente no dispone de toda la información, el agente registra lo confirmado y programa una gestión posterior (regla R02).
               </p>
             </Tarjeta>
@@ -386,13 +386,13 @@ function BlueprintProceso() {
               {BLOQUES.map((b) => (
                 <span
                   key={b.id}
-                  className="inline-flex items-center gap-[7px] text-[12px] font-semibold px-3 py-[5px] rounded-full border bg-white border-aion-line text-aion-ink"
+                  className="inline-flex items-center gap-[7px] text-etiqueta font-semibold px-3 py-[5px] rounded-full border bg-white border-aion-line text-aion-ink"
                 >
                   <span className="w-[9px] h-[9px] rounded-full" style={{ backgroundColor: b.color }} />
                   {b.nombre}
                 </span>
               ))}
-              <span className="inline-flex items-center gap-1.5 text-[11.5px] text-aion-muted">
+              <span className="inline-flex items-center gap-1.5 text-etiqueta text-aion-muted">
                 Agrupación en bloques de color: <SupuestoTag />
               </span>
             </div>
@@ -402,10 +402,10 @@ function BlueprintProceso() {
                 <div key={bloque.id}>
                   <div className="flex items-center gap-2 mb-2">
                     <span className="w-3 h-3 rounded-full" style={{ backgroundColor: bloque.color }} />
-                    <h3 className="text-[13px] font-bold uppercase tracking-wide" style={{ color: bloque.color }}>
+                    <h3 className="text-etiqueta font-bold uppercase tracking-wide" style={{ color: bloque.color }}>
                       {bloque.nombre}
                     </h3>
-                    <span className="text-[12px] text-aion-muted">· {bloque.descripcion}</span>
+                    <span className="text-etiqueta text-aion-muted">· {bloque.descripcion}</span>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
                     {etapas.map((e) => (
@@ -417,16 +417,16 @@ function BlueprintProceso() {
                       >
                         <div className="flex items-center gap-2">
                           <span
-                            className="w-7 h-7 rounded-full flex items-center justify-center font-extrabold text-[12px] text-white shrink-0"
+                            className="w-7 h-7 rounded-full flex items-center justify-center font-extrabold text-etiqueta text-white shrink-0"
                             style={{ backgroundColor: bloque.color }}
                           >
                             {e.numero}
                           </span>
-                          <h4 className="text-[13px] font-semibold text-aion-ink leading-tight">{e.nombre}</h4>
+                          <h4 className="text-etiqueta font-semibold text-aion-ink leading-tight">{e.nombre}</h4>
                           <ChipP p={e.p} className="ml-auto" />
                         </div>
-                        <p className="text-[12.5px] text-aion-muted mt-2 leading-relaxed">{e.resumen}</p>
-                        <div className="mt-2.5 flex items-center gap-1.5 text-[11px]" style={{ color: bloque.color }}>
+                        <p className="text-etiqueta text-aion-muted mt-2 leading-relaxed">{e.resumen}</p>
+                        <div className="mt-2.5 flex items-center gap-1.5 text-etiqueta" style={{ color: bloque.color }}>
                           <Bot className="w-3.5 h-3.5" />
                           <span className="font-semibold">{e.agente}</span>
                         </div>
@@ -440,10 +440,10 @@ function BlueprintProceso() {
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   <span className="w-3 h-3 rounded-full" style={{ backgroundColor: BLOQUE_POR_ID.Novedad.color }} />
-                  <h3 className="text-[13px] font-bold uppercase tracking-wide" style={{ color: BLOQUE_POR_ID.Novedad.color }}>
+                  <h3 className="text-etiqueta font-bold uppercase tracking-wide" style={{ color: BLOQUE_POR_ID.Novedad.color }}>
                     {BLOQUE_POR_ID.Novedad.nombre}
                   </h3>
-                  <span className="text-[12px] text-aion-muted">· {BLOQUE_POR_ID.Novedad.descripcion}</span>
+                  <span className="text-etiqueta text-aion-muted">· {BLOQUE_POR_ID.Novedad.descripcion}</span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   {[
@@ -458,11 +458,11 @@ function BlueprintProceso() {
                       style={{ borderColor: `${BLOQUE_POR_ID.Novedad.color}55`, backgroundColor: BLOQUE_POR_ID.Novedad.colorBg }}
                     >
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="text-[13px] font-semibold text-aion-ink">{ETAPA_LABEL[s.id]}</h4>
+                        <h4 className="text-etiqueta font-semibold text-aion-ink">{ETAPA_LABEL[s.id]}</h4>
                         {s.supuesto && <SupuestoTag />}
                         <ChipP p={s.p} className="ml-auto" />
                       </div>
-                      <p className="text-[12.5px] text-aion-muted mt-1.5 leading-relaxed">{s.texto}</p>
+                      <p className="text-etiqueta text-aion-muted mt-1.5 leading-relaxed">{s.texto}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -470,10 +470,10 @@ function BlueprintProceso() {
             </motion.div>
 
             <div className="space-y-2">
-              <Subtitulo extra={<span className="text-[11.5px] text-aion-muted">Diagrama del flujo completo</span>}>
+              <Subtitulo extra={<span className="text-etiqueta text-aion-muted">Diagrama del flujo completo</span>}>
                 Vista de texto
               </Subtitulo>
-              <pre className="doc-block text-[11px]">{FLUJO_ASCII}</pre>
+              <pre className="doc-block text-etiqueta">{FLUJO_ASCII}</pre>
             </div>
           </section>
 
@@ -485,9 +485,9 @@ function BlueprintProceso() {
                 <Tarjeta key={c.id} className="p-5 flex flex-col">
                   <div className="flex items-center gap-2 mb-2">
                     <PhoneIncoming className="w-4 h-4 text-liberacion" />
-                    <h3 className="text-[13.5px] font-bold text-aion-ink leading-tight">{c.nombre}</h3>
+                    <h3 className="text-etiqueta font-bold text-aion-ink leading-tight">{c.nombre}</h3>
                   </div>
-                  <p className="text-[13px] text-aion-ink leading-relaxed flex-1">{c.texto}</p>
+                  <p className="text-etiqueta text-aion-ink leading-relaxed flex-1">{c.texto}</p>
                   <div className="mt-3">
                     <ChipP p={c.p} />
                   </div>
@@ -513,8 +513,8 @@ function BlueprintProceso() {
                       </span>
                       <ChipP p={r.p.filter((n) => n <= 49)} className="ml-auto" />
                     </div>
-                    <h3 className="text-[14px] font-bold text-aion-ink">{r.nombre}</h3>
-                    <p className="text-[12.5px] text-aion-muted mt-1 leading-relaxed">{r.descripcion}</p>
+                    <h3 className="text-etiqueta-fuerte font-bold text-aion-ink">{r.nombre}</h3>
+                    <p className="text-etiqueta text-aion-muted mt-1 leading-relaxed">{r.descripcion}</p>
                   </Tarjeta>
                 )
               })}
@@ -522,23 +522,23 @@ function BlueprintProceso() {
 
             <Tarjeta className="p-5">
               <div className="flex items-center gap-2 mb-3 flex-wrap">
-                <h3 className="text-[13px] font-bold text-aion-ink uppercase tracking-wide">Los tres agentes y las etapas que conducen</h3>
+                <h3 className="text-etiqueta font-bold text-aion-ink uppercase tracking-wide">Los tres agentes y las etapas que conducen</h3>
                 <ChipP p={42} />
                 <SupuestoTag />
-                <span className="text-[11.5px] text-aion-muted">el reparto por etapa es del simulador</span>
+                <span className="text-etiqueta text-aion-muted">el reparto por etapa es del simulador</span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 {AGENTES.map((a) => (
                   <div key={a} className="rounded-xl border border-aion-line bg-slate-50 p-3.5">
                     <div className="flex items-center gap-2 mb-2">
                       <Bot className="w-4 h-4 text-liberacion" />
-                      <h4 className="text-[13px] font-bold text-aion-ink">{a}</h4>
+                      <h4 className="text-etiqueta font-bold text-aion-ink">{a}</h4>
                     </div>
                     <div className="flex flex-wrap gap-1">
                       {FLUJO_ETAPAS.filter((e) => e.agente === a).map((e) => (
                         <span
                           key={e.id}
-                          className="text-[10.5px] font-mono px-1.5 py-0.5 rounded text-white"
+                          className="text-etiqueta font-mono px-1.5 py-0.5 rounded text-white"
                           style={{ backgroundColor: BLOQUE_POR_ID[e.bloque].color }}
                         >
                           {e.numero} · {e.corto}
@@ -558,14 +558,14 @@ function BlueprintProceso() {
               {transversales.map((t) => (
                 <Tarjeta key={t.id} className="p-5">
                   <div className="flex items-center gap-2 mb-2">
-                    <h3 className="text-[13.5px] font-bold text-aion-ink leading-tight">{t.nombre}</h3>
+                    <h3 className="text-etiqueta font-bold text-aion-ink leading-tight">{t.nombre}</h3>
                     <ChipP p={t.p} className="ml-auto" />
                   </div>
-                  <p className="text-[13px] text-aion-ink leading-relaxed">{t.texto}</p>
+                  <p className="text-etiqueta text-aion-ink leading-relaxed">{t.texto}</p>
                   {t.id === 'expediente' && (
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {EXPEDIENTE_CONTENIDO.map((c) => (
-                        <span key={c} className="text-[11.5px] px-2.5 py-1 rounded-lg bg-validacion-light text-validacion border border-validacion/20">
+                        <span key={c} className="text-etiqueta px-2.5 py-1 rounded-lg bg-validacion-light text-validacion border border-validacion/20">
                           {c}
                         </span>
                       ))}
@@ -574,7 +574,7 @@ function BlueprintProceso() {
                   {t.id === 'historial' && (
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {HISTORIAL_PREGUNTAS.map((h) => (
-                        <span key={h} className="text-[11.5px] px-2.5 py-1 rounded-lg bg-slate-100 text-aion-ink border border-aion-line">
+                        <span key={h} className="text-etiqueta px-2.5 py-1 rounded-lg bg-slate-100 text-aion-ink border border-aion-line">
                           {h}
                         </span>
                       ))}
@@ -583,7 +583,7 @@ function BlueprintProceso() {
                 </Tarjeta>
               ))}
             </div>
-            <p className="text-[12px] text-aion-muted">
+            <p className="text-etiqueta text-aion-muted">
               Contenido del expediente: <ChipP p={EXPEDIENTE_P} /> · el simulador lo muestra en el detalle de cada operación.
             </p>
           </section>
@@ -605,20 +605,20 @@ function BlueprintProceso() {
                       {def.supuesto && <SupuestoTag />}
                       <ChipP p={def.p} className="ml-auto" />
                     </div>
-                    <h3 className="text-[14px] font-bold leading-tight" style={{ color }}>
+                    <h3 className="text-etiqueta-fuerte font-bold leading-tight" style={{ color }}>
                       {def.nombre}
                     </h3>
-                    <p className="text-[13px] text-aion-ink leading-relaxed mt-1.5">{def.descripcion}</p>
-                    <p className="text-[12px] text-aion-muted mt-1.5">
+                    <p className="text-etiqueta text-aion-ink leading-relaxed mt-1.5">{def.descripcion}</p>
+                    <p className="text-etiqueta text-aion-muted mt-1.5">
                       <b className="text-aion-ink">Ejemplos:</b> {def.ejemplos}
                     </p>
                     <div className="mt-3 pt-3 border-t border-aion-line">
-                      <p className="text-[10.5px] uppercase tracking-wider font-bold text-aion-muted mb-1.5">
+                      <p className="text-etiqueta uppercase tracking-wider font-bold text-aion-muted mb-1.5">
                         Casos del catálogo en esta categoría
                       </p>
                       <ul className="space-y-1">
                         {items.map((e) => (
-                          <li key={e.tipo} className="flex items-start gap-2 text-[12px] text-aion-ink">
+                          <li key={e.tipo} className="flex items-start gap-2 text-etiqueta text-aion-ink">
                             <span className="w-1.5 h-1.5 rounded-full shrink-0 mt-1.5" style={{ backgroundColor: color }} />
                             {e.nombre}
                           </li>
@@ -635,7 +635,7 @@ function BlueprintProceso() {
           {/* 8 · Reglas de negocio */}
           <section id="sec-reglas" data-seccion="reglas" className="space-y-4 scroll-mt-24">
             <TituloSeccion>8. Reglas de negocio</TituloSeccion>
-            <div className="flex items-start gap-2.5 text-[12.5px] text-aion-muted">
+            <div className="flex items-start gap-2.5 text-etiqueta text-aion-muted">
               <Info className="w-4 h-4 shrink-0 mt-0.5" />
               <span>
                 El texto de cada regla es del insumo; el código de la política (POL-XX-nn) es propio del simulador <SupuestoTag />.
@@ -647,7 +647,7 @@ function BlueprintProceso() {
                   key={t}
                   onClick={() => setTemaRegla(t)}
                   className={cn(
-                    'px-2.5 py-1 rounded-full text-[11.5px] font-medium border transition-colors',
+                    'px-2.5 py-1 rounded-full text-etiqueta font-medium border transition-colors',
                     temaRegla === t ? 'bg-aion-ink text-white border-aion-ink' : 'bg-white text-aion-muted border-aion-line hover:text-aion-ink',
                   )}
                 >
@@ -659,7 +659,7 @@ function BlueprintProceso() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[820px]">
                   <thead>
-                    <tr className="bg-slate-50 border-b border-aion-line text-[10.5px] uppercase tracking-wider text-aion-muted">
+                    <tr className="bg-slate-50 border-b border-aion-line text-etiqueta uppercase tracking-wider text-aion-muted">
                       <th className="text-left px-4 py-2.5 font-semibold w-[56px]">Id</th>
                       <th className="text-left px-4 py-2.5 font-semibold w-[104px]">Política</th>
                       <th className="text-left px-4 py-2.5 font-semibold">Regla</th>
@@ -670,19 +670,19 @@ function BlueprintProceso() {
                   <tbody>
                     {reglasVisibles.map((r, i) => (
                       <tr key={r.id} className={cn(i > 0 && 'border-t border-aion-line', 'hover:bg-slate-50/60 align-top')}>
-                        <td className="px-4 py-2.5 font-mono font-bold text-[12.5px] text-aion-ink">{r.id}</td>
-                        <td className="px-4 py-2.5 font-mono text-[11px] text-aion-muted">{r.politica}</td>
-                        <td className="px-4 py-2.5 text-[12.5px] text-aion-ink leading-relaxed">
-                          <span className="text-[10.5px] uppercase tracking-wide font-bold text-aion-muted mr-1.5">{r.tema}</span>
+                        <td className="px-4 py-2.5 font-mono font-bold text-etiqueta text-aion-ink">{r.id}</td>
+                        <td className="px-4 py-2.5 font-mono text-etiqueta text-aion-muted">{r.politica}</td>
+                        <td className="px-4 py-2.5 text-etiqueta text-aion-ink leading-relaxed">
+                          <span className="text-etiqueta uppercase tracking-wide font-bold text-aion-muted mr-1.5">{r.tema}</span>
                           {r.texto}
                         </td>
                         <td className="px-4 py-2.5">
                           <div className="flex flex-wrap gap-1">
                             {r.etapas.length === 0 ? (
-                              <span className="text-[10.5px] font-mono px-1.5 py-0.5 rounded bg-comunicacion-light text-comunicacion">transversal</span>
+                              <span className="text-etiqueta font-mono px-1.5 py-0.5 rounded bg-comunicacion-light text-comunicacion">transversal</span>
                             ) : (
                               r.etapas.map((e) => (
-                                <span key={e} className="text-[10.5px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-aion-muted">
+                                <span key={e} className="text-etiqueta font-mono px-1.5 py-0.5 rounded bg-slate-100 text-aion-muted">
                                   {ETAPA_LABEL_CORTO[e]}
                                 </span>
                               ))
@@ -701,14 +701,14 @@ function BlueprintProceso() {
 
             <div className="space-y-2 pt-2">
               <Subtitulo extra={<SupuestoTag />}>Parámetros de las políticas (guardrails)</Subtitulo>
-              <p className="text-[12.5px] text-aion-muted">
+              <p className="text-etiqueta text-aion-muted">
                 El insumo habla de «parámetros establecidos» sin cifras; los valores son de ejemplo para el simulador.
               </p>
               <Tarjeta className="overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[720px]">
                     <thead>
-                      <tr className="bg-slate-50 border-b border-aion-line text-[10.5px] uppercase tracking-wider text-aion-muted">
+                      <tr className="bg-slate-50 border-b border-aion-line text-etiqueta uppercase tracking-wider text-aion-muted">
                         <th className="text-left px-4 py-2.5 font-semibold">Parámetro</th>
                         <th className="text-left px-4 py-2.5 font-semibold w-[230px]">Valor de ejemplo</th>
                         <th className="text-left px-4 py-2.5 font-semibold w-[96px]">Regla</th>
@@ -719,12 +719,12 @@ function BlueprintProceso() {
                       {GUARDRAILS.map((g, i) => (
                         <tr key={g.id} className={cn(i > 0 && 'border-t border-aion-line', 'align-top')}>
                           <td className="px-4 py-2.5">
-                            <span className="block text-[13px] font-semibold text-aion-ink">{g.nombre}</span>
-                            <span className="block text-[12px] text-aion-muted mt-0.5">{g.descripcion}</span>
+                            <span className="block text-etiqueta font-semibold text-aion-ink">{g.nombre}</span>
+                            <span className="block text-etiqueta text-aion-muted mt-0.5">{g.descripcion}</span>
                           </td>
-                          <td className="px-4 py-2.5 text-[12.5px] text-aion-ink font-medium">{g.valor}</td>
-                          <td className="px-4 py-2.5 font-mono text-[12px] font-bold text-aion-ink">{g.regla}</td>
-                          <td className="px-4 py-2.5 font-mono text-[11px] text-aion-muted">{g.politica}</td>
+                          <td className="px-4 py-2.5 text-etiqueta text-aion-ink font-medium">{g.valor}</td>
+                          <td className="px-4 py-2.5 font-mono text-etiqueta font-bold text-aion-ink">{g.regla}</td>
+                          <td className="px-4 py-2.5 font-mono text-etiqueta text-aion-muted">{g.politica}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -737,7 +737,7 @@ function BlueprintProceso() {
           {/* 9 · Excepciones y novedades */}
           <section id="sec-excepciones" data-seccion="excepciones" className="space-y-4 scroll-mt-24">
             <TituloSeccion>9. Excepciones y novedades</TituloSeccion>
-            <div className="flex items-start gap-2.5 text-[12.5px] text-aion-muted">
+            <div className="flex items-start gap-2.5 text-etiqueta text-aion-muted">
               <Info className="w-4 h-4 shrink-0 mt-0.5" />
               <span>
                 Los casos y su texto son del insumo. La categoría «asistido» y la política asociada son del simulador <SupuestoTag />.
@@ -747,7 +747,7 @@ function BlueprintProceso() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[860px]">
                   <thead>
-                    <tr className="bg-slate-50 border-b border-aion-line text-[10.5px] uppercase tracking-wider text-aion-muted">
+                    <tr className="bg-slate-50 border-b border-aion-line text-etiqueta uppercase tracking-wider text-aion-muted">
                       <th className="text-left px-4 py-2.5 font-semibold w-[36px]">#</th>
                       <th className="text-left px-4 py-2.5 font-semibold">Caso</th>
                       <th className="text-left px-4 py-2.5 font-semibold w-[130px]">Categoría</th>
@@ -761,12 +761,12 @@ function BlueprintProceso() {
                       const t = PLANTILLA_EXCEPCION[e.tipo]
                       return (
                         <tr key={e.tipo} className={cn(i > 0 && 'border-t border-aion-line', 'hover:bg-slate-50/60 align-top')}>
-                          <td className="px-4 py-2.5 font-mono text-[11px] text-slate-400">{String(i + 1).padStart(2, '0')}</td>
+                          <td className="px-4 py-2.5 font-mono text-etiqueta text-slate-400">{String(i + 1).padStart(2, '0')}</td>
                           <td className="px-4 py-2.5">
-                            <span className="block text-[13px] font-semibold text-aion-ink">{e.nombre}</span>
+                            <span className="block text-etiqueta font-semibold text-aion-ink">{e.nombre}</span>
                             <details className="mt-1">
-                              <summary className="text-[11.5px] text-captura cursor-pointer select-none">Texto del insumo</summary>
-                              <p className="text-[12px] text-aion-muted leading-relaxed mt-1.5 max-w-[560px]">{e.texto}</p>
+                              <summary className="text-etiqueta text-captura cursor-pointer select-none">Texto del insumo</summary>
+                              <p className="text-etiqueta text-aion-muted leading-relaxed mt-1.5 max-w-[560px]">{e.texto}</p>
                             </details>
                           </td>
                           <td className="px-4 py-2.5">
@@ -776,13 +776,13 @@ function BlueprintProceso() {
                             </div>
                           </td>
                           <td className="px-4 py-2.5">
-                            <span className="block font-mono text-[12px] font-bold text-aion-ink">{e.regla}</span>
-                            <span className="block font-mono text-[10.5px] text-aion-muted">{t.politica}</span>
+                            <span className="block font-mono text-etiqueta font-bold text-aion-ink">{e.regla}</span>
+                            <span className="block font-mono text-etiqueta text-aion-muted">{t.politica}</span>
                           </td>
                           <td className="px-4 py-2.5">
                             <div className="flex flex-wrap gap-1">
                               {t.etapas.map((et) => (
-                                <span key={et} className="text-[10.5px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-aion-muted">
+                                <span key={et} className="text-etiqueta font-mono px-1.5 py-0.5 rounded bg-slate-100 text-aion-muted">
                                   {ETAPA_LABEL_CORTO[et]}
                                 </span>
                               ))}
@@ -803,7 +803,7 @@ function BlueprintProceso() {
           {/* 10 · Sistemas */}
           <section id="sec-sistemas" data-seccion="sistemas" className="space-y-4 scroll-mt-24">
             <TituloSeccion>10. Sistemas</TituloSeccion>
-            <div className="flex items-start gap-2.5 text-[12.5px] text-aion-muted">
+            <div className="flex items-start gap-2.5 text-etiqueta text-aion-muted">
               <Info className="w-4 h-4 shrink-0 mt-0.5" />
               <span>El insumo describe funciones, no productos: los nombres son funcionales y no designan una marca.</span>
             </div>
@@ -818,8 +818,8 @@ function BlueprintProceso() {
                       </span>
                       <ChipP p={s.p} className="ml-auto" />
                     </div>
-                    <h3 className="text-[13.5px] font-bold text-aion-ink leading-tight">{s.nombre}</h3>
-                    <p className="text-[12.5px] text-aion-muted mt-1.5 leading-relaxed">{s.descripcion}</p>
+                    <h3 className="text-etiqueta font-bold text-aion-ink leading-tight">{s.nombre}</h3>
+                    <p className="text-etiqueta text-aion-muted mt-1.5 leading-relaxed">{s.descripcion}</p>
                   </Tarjeta>
                 )
               })}
@@ -835,8 +835,8 @@ function BlueprintProceso() {
             </Tarjeta>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
               {PREGUNTAS_NEGOCIO.map((q, i) => (
-                <div key={q.id} className="flex items-center gap-2.5 rounded-lg border border-aion-line bg-white px-3 py-2 text-[12.5px] text-aion-ink">
-                  <span className="w-5 h-5 rounded-full bg-aion-ink text-white text-[10.5px] font-bold flex items-center justify-center shrink-0">
+                <div key={q.id} className="flex items-center gap-2.5 rounded-lg border border-aion-line bg-white px-3 py-2 text-etiqueta text-aion-ink">
+                  <span className="w-5 h-5 rounded-full bg-aion-ink text-white text-etiqueta font-bold flex items-center justify-center shrink-0">
                     {i + 1}
                   </span>
                   <span className="flex-1">{q.texto}</span>
@@ -844,7 +844,7 @@ function BlueprintProceso() {
                 </div>
               ))}
             </div>
-            <p className="text-[12.5px] text-aion-muted">
+            <p className="text-etiqueta text-aion-muted">
               Estas preguntas se responden en la <Link to="/coordinador" className="text-captura font-medium underline underline-offset-2">Mesa del coordinador</Link>{' '}
               y en el <Link to="/pipeline" className="text-captura font-medium underline underline-offset-2">Pipeline</Link>.
             </p>
@@ -860,34 +860,34 @@ function BlueprintProceso() {
               {KPIS_INSUMO.map((k, i) => (
                 <Tarjeta key={k.id} className="p-4">
                   <div className="flex items-center gap-2 mb-1.5">
-                    <span className="font-mono text-[10px] text-slate-400">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="font-mono text-etiqueta text-slate-400">{String(i + 1).padStart(2, '0')}</span>
                     <span className="badge-compact bg-slate-100 text-aion-muted font-mono ml-auto">
                       {k.unidad} · mejor {k.mejor === 'alto' ? 'alto' : 'bajo'}
                     </span>
                   </div>
-                  <h3 className="text-[13.5px] font-bold text-aion-ink leading-tight">{k.nombre}</h3>
-                  <p className="text-[12.5px] text-aion-muted mt-1.5 leading-relaxed">{k.definicion}</p>
+                  <h3 className="text-etiqueta font-bold text-aion-ink leading-tight">{k.nombre}</h3>
+                  <p className="text-etiqueta text-aion-muted mt-1.5 leading-relaxed">{k.definicion}</p>
                 </Tarjeta>
               ))}
             </div>
-            <div className="flex items-center gap-2 text-[12px] text-aion-muted">
+            <div className="flex items-center gap-2 text-etiqueta text-aion-muted">
               <SupuestoTag /> El insumo nombra los indicadores; la definición operativa y la unidad son del simulador.
             </div>
             <Tarjeta className="p-5 flex flex-wrap items-center gap-4">
               <Radar className="w-5 h-5 text-captura shrink-0" />
-              <p className="text-[13px] text-aion-ink flex-1 min-w-[260px] leading-relaxed">
+              <p className="text-etiqueta text-aion-ink flex-1 min-w-[260px] leading-relaxed">
                 Esta vista describe el proceso y cómo se implementa; no mide la operación. Los valores en vivo se consultan en el Dashboard y en la Control Tower.
               </p>
               <div className="flex gap-2">
                 <Link
                   to="/"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-aion-ink text-white text-[12.5px] font-medium hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-aion-ink text-white text-etiqueta font-medium hover:opacity-90 transition-opacity"
                 >
                   <BarChart3 className="w-4 h-4" /> Ir al Dashboard
                 </Link>
                 <Link
                   to="/control-tower"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-aion-line bg-white text-aion-ink text-[12.5px] font-medium hover:bg-slate-50 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-aion-line bg-white text-aion-ink text-etiqueta font-medium hover:bg-slate-50 transition-colors"
                 >
                   <Radar className="w-4 h-4" /> Ir a la Control Tower
                 </Link>
@@ -907,12 +907,12 @@ function BlueprintProceso() {
           {/* Supuestos de diseño */}
           <section id={`sec-${SUPUESTOS_ID}`} data-seccion={SUPUESTOS_ID} className="space-y-4 scroll-mt-24">
             <TituloSeccion>{SECCIONES_DOC.length + 1}. Supuestos de diseño</TituloSeccion>
-            <p className="text-[13px] text-aion-muted">Lo que el simulador decide por su cuenta porque el insumo no lo define.</p>
+            <p className="text-etiqueta text-aion-muted">Lo que el simulador decide por su cuenta porque el insumo no lo define.</p>
             <Tarjeta className="p-5">
               <ul className="space-y-2">
                 {SUPUESTOS_DE_DISENO.map((s, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-[13px] text-aion-ink leading-relaxed">
-                    <span className="w-5 h-5 rounded-full bg-promesa-light text-promesa-dark border border-promesa/30 text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <li key={i} className="flex items-start gap-2.5 text-etiqueta text-aion-ink leading-relaxed">
+                    <span className="w-5 h-5 rounded-full bg-promesa-light text-promesa-dark border border-promesa/30 text-etiqueta font-bold flex items-center justify-center shrink-0 mt-0.5">
                       {i + 1}
                     </span>
                     <TextoInline texto={s} />
@@ -924,10 +924,10 @@ function BlueprintProceso() {
 
           <div className="flex items-center justify-center gap-3 pt-2">
             <Sparkles className="w-4 h-4 text-aion-muted" />
-            <p className="text-[12px] text-aion-muted text-center">{DOC_PIE}</p>
+            <p className="text-etiqueta text-aion-muted text-center">{DOC_PIE}</p>
           </div>
           <div className="flex items-center justify-center">
-            <Link to="/pipeline" className="inline-flex items-center gap-2 text-[13px] font-medium text-captura hover:text-captura-dark transition-colors">
+            <Link to="/pipeline" className="inline-flex items-center gap-2 text-etiqueta font-medium text-captura hover:text-captura-dark transition-colors">
               <GitBranch className="w-4 h-4" />
               Ver el flujo corriendo en el Pipeline
               <ArrowRight className="w-4 h-4" />
@@ -965,7 +965,7 @@ export default function Proceso() {
               key={v.key}
               onClick={() => setVista(v.key)}
               className={cn(
-                'flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-lg transition-all',
+                'flex items-center gap-1.5 px-3.5 py-2 text-etiqueta-fuerte font-medium rounded-lg transition-all',
                 vista === v.key ? 'bg-white text-aion-ink shadow-sm' : 'text-aion-muted hover:text-aion-ink',
               )}
             >
@@ -974,7 +974,7 @@ export default function Proceso() {
             </button>
           ))}
         </div>
-        <span className="text-[11.5px] text-aion-muted">{actual.ayuda}</span>
+        <span className="text-etiqueta text-aion-muted">{actual.ayuda}</span>
       </div>
 
       {vista === 'implementacion' ? (

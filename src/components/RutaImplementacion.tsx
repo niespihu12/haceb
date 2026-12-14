@@ -343,7 +343,7 @@ function Seccion({ titulo, icon: Icon, color, children, className, extra }: { ti
   return (
     <div className={cn('p-5 border-b border-aion-line last:border-b-0', className)}>
       <div className="flex items-center justify-between gap-2 mb-2.5">
-        <p className="text-[10.5px] font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color }}>
+        <p className="text-etiqueta font-bold uppercase tracking-wider flex items-center gap-1.5" style={{ color }}>
           <Icon className="w-3.5 h-3.5" />
           {titulo}
         </p>
@@ -359,7 +359,7 @@ function ChipStopper({ alcance, compacto = false, resuelto = false }: { alcance:
     <span
       className={cn(
         'inline-flex items-center gap-0.5 font-bold rounded shrink-0',
-        compacto ? 'text-[9px] px-1 py-px' : 'text-[9.5px] px-1.5 py-px',
+        compacto ? 'text-etiqueta px-1 py-px' : 'text-etiqueta px-1.5 py-px',
         resuelto ? 'bg-slate-100 text-aion-muted' : alcance === 'proyecto' ? 'bg-error text-white' : 'bg-error-light text-error',
       )}
       title={
@@ -405,12 +405,12 @@ function CajaPrerrequisito({ p, estado, seleccionada, onClick }: { p: Prerrequis
     >
       <div className="flex items-start gap-1.5">
         <TipoIcon className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color }} />
-        <span className="text-[11.5px] font-bold text-aion-ink leading-snug line-clamp-2">{etiquetaDe(p)}</span>
+        <span className="text-etiqueta font-bold text-aion-ink leading-snug line-clamp-2">{etiquetaDe(p)}</span>
       </div>
       <div className="flex items-center gap-1 mt-1.5 flex-wrap">
         <span className={cn('w-1.5 h-1.5 rounded-full shrink-0', ep.punto)} />
-        <span className="text-[9.5px] text-aion-muted truncate">{ep.label}</span>
-        {suma > 0 && <span className="text-[9.5px] font-mono font-bold text-promesa-dark">+{suma} d</span>}
+        <span className="text-etiqueta text-aion-muted truncate">{ep.label}</span>
+        {suma > 0 && <span className="text-etiqueta font-mono font-bold text-promesa-dark">+{suma} d</span>}
         <span className="ml-auto flex items-center gap-1">
           {p.bloqueante && <ChipStopper alcance={p.bloqueante} compacto resuelto={!stopperAbierto} />}
           {p.subproceso && <PlayCircle className="w-3 h-3 text-captura shrink-0" />}
@@ -456,13 +456,13 @@ function PanelElemento({
             <TipoIcon className="w-5 h-5" style={{ color }} />
           </span>
           <div className="min-w-0">
-            <p className="text-[10.5px] uppercase tracking-wider text-aion-muted">{tipo.label} · fase {fase.capa.numero} · {fase.capa.nombre}</p>
-            <h3 className="text-base font-bold text-aion-ink leading-tight">{etiquetaDe(p)}</h3>
+            <p className="text-etiqueta uppercase tracking-wider text-aion-muted">{tipo.label} · fase {fase.capa.numero} · {fase.capa.nombre}</p>
+            <h3 className="text-texto font-bold text-aion-ink leading-tight">{etiquetaDe(p)}</h3>
           </div>
         </div>
-        <p className="text-[13px] text-aion-ink leading-relaxed mt-3">{p.texto}</p>
+        <p className="text-etiqueta text-aion-ink leading-relaxed mt-3">{p.texto}</p>
         <div className="flex items-center gap-1.5 mt-2 flex-wrap">
-          <span className={cn('text-[9.5px] font-bold px-1.5 py-px rounded', resp.clase)}>{resp.label}</span>
+          <span className={cn('text-etiqueta font-bold px-1.5 py-px rounded', resp.clase)}>{resp.label}</span>
           {p.bloqueante && <ChipStopper alcance={p.bloqueante} resuelto={estado === 'disponible'} />}
           <span className={cn('badge-compact gap-1 border', ep.clase)}>
             <ep.icon className="w-3 h-3" />
@@ -472,7 +472,7 @@ function PanelElemento({
         {p.bloqueante && (
           <div className={cn('mt-3 rounded-lg border p-2.5 flex items-start gap-2', estado === 'disponible' ? 'bg-success-light/50 border-success/25' : 'bg-error-light/70 border-error/30')}>
             <OctagonAlert className={cn('w-4 h-4 shrink-0 mt-0.5', estado === 'disponible' ? 'text-success' : 'text-error')} />
-            <p className="text-[11.5px] text-aion-ink leading-snug">
+            <p className="text-etiqueta text-aion-ink leading-snug">
               {p.bloqueante === 'proyecto'
                 ? <><b>Stopper de proyecto.</b> Mientras no esté disponible, ninguna fase puede iniciar.</>
                 : <><b>Stopper de fase.</b> Mientras no esté disponible, la fase {fase.capa.numero} no puede iniciar ni certificarse.</>}
@@ -492,7 +492,7 @@ function PanelElemento({
               <button
                 key={e}
                 onClick={() => onEstado(e)}
-                className={cn('flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-[11.5px] font-semibold transition-all text-left', activo ? 'text-white border-transparent' : 'bg-white border-aion-line text-aion-muted hover:text-aion-ink')}
+                className={cn('flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-etiqueta font-semibold transition-all text-left', activo ? 'text-white border-transparent' : 'bg-white border-aion-line text-aion-muted hover:text-aion-ink')}
                 style={activo ? { backgroundColor: ESTADO_PRERREQ_COLOR[e] } : undefined}
               >
                 <I className="w-3.5 h-3.5 shrink-0" />
@@ -501,13 +501,13 @@ function PanelElemento({
             )
           })}
         </div>
-        <p className="text-[11px] text-aion-muted mt-2 leading-snug">{ep.ayuda}</p>
+        <p className="text-etiqueta text-aion-muted mt-2 leading-snug">{ep.ayuda}</p>
       </Seccion>
 
       <Seccion titulo="Impacto en el tiempo" icon={Clock} color="#b45309">
         <div className="rounded-lg border border-aion-line overflow-hidden">
           {filasImpacto.map((f) => (
-            <div key={f.e} className={cn('flex items-center justify-between gap-2 px-3 py-1.5 text-[11.5px] border-b border-aion-line last:border-b-0', f.e === estado ? 'bg-promesa-light/60 font-semibold text-aion-ink' : 'text-aion-muted')}>
+            <div key={f.e} className={cn('flex items-center justify-between gap-2 px-3 py-1.5 text-etiqueta border-b border-aion-line last:border-b-0', f.e === estado ? 'bg-promesa-light/60 font-semibold text-aion-ink' : 'text-aion-muted')}>
               <span className="flex items-center gap-1.5">
                 <span className={cn('w-2 h-2 rounded-full', ESTADO_PRERREQ[f.e].punto)} />
                 {ESTADO_PRERREQ[f.e].label}
@@ -516,7 +516,7 @@ function PanelElemento({
             </div>
           ))}
         </div>
-        <p className="text-[11px] text-aion-muted mt-2 leading-snug">
+        <p className="text-etiqueta text-aion-muted mt-2 leading-snug">
           {suma > 0
             ? <>Hoy suma <b className="text-promesa-dark">+{suma} días hábiles</b> a la fase {fase.capa.numero}. Si se entrega antes de que la fase inicie, el impacto desaparece al marcarlo disponible.</>
             : 'Hoy no suma tiempo: está disponible.'}
@@ -527,16 +527,16 @@ function PanelElemento({
         {p.subproceso ? (
           <SubprocesoSimulacion key={p.id} subproceso={p.subproceso} color={ec.color === '#64748b' ? '#2563eb' : ec.color} compacto />
         ) : (
-          <p className="text-[12px] text-aion-muted leading-relaxed">Este elemento no requiere una conexión: es información, una definición o un acuerdo que el cliente entrega para poder iniciar la fase.</p>
+          <p className="text-etiqueta text-aion-muted leading-relaxed">Este elemento no requiere una conexión: es información, una definición o un acuerdo que el cliente entrega para poder iniciar la fase.</p>
         )}
       </Seccion>
 
       <div className="p-5">
         <div className="flex items-center gap-2 flex-wrap">
           <ChipEstadoFase estado={fase.estado} />
-          <span className="text-[11px] font-mono text-aion-muted">{formatDias(fase.diasTotal)}</span>
+          <span className="text-etiqueta font-mono text-aion-muted">{formatDias(fase.diasTotal)}</span>
         </div>
-        <button onClick={onVerFase} className="mt-2 flex items-center gap-1 text-[11.5px] text-captura hover:text-captura-dark font-medium">
+        <button onClick={onVerFase} className="mt-2 flex items-center gap-1 text-etiqueta text-captura hover:text-captura-dark font-medium">
           Ver la fase {fase.capa.numero} · {fase.capa.nombre} <ChevronRight className="w-3 h-3" />
         </button>
       </div>
@@ -598,28 +598,28 @@ function PanelFase({
             <Icono className="w-5 h-5" />
           </span>
           <div className="min-w-0">
-            <p className="text-[10.5px] uppercase tracking-wider text-aion-muted">Fase {fase.capa.numero} de 5 · {fase.capa.resumen}</p>
-            <h3 className="text-base font-bold text-aion-ink leading-tight">{fase.capa.nombre}</h3>
+            <p className="text-etiqueta uppercase tracking-wider text-aion-muted">Fase {fase.capa.numero} de 5 · {fase.capa.resumen}</p>
+            <h3 className="text-texto font-bold text-aion-ink leading-tight">{fase.capa.nombre}</h3>
             <div className="mt-1.5"><ChipEstadoFase estado={fase.estado} /></div>
           </div>
         </div>
-        <p className="text-[11px] text-aion-muted mt-2">{ec.descripcion}</p>
-        <p className="text-[11.5px] text-aion-ink mt-2 flex items-center gap-1.5">
+        <p className="text-etiqueta text-aion-muted mt-2">{ec.descripcion}</p>
+        <p className="text-etiqueta text-aion-ink mt-2 flex items-center gap-1.5">
           <CalendarDays className="w-3.5 h-3.5 text-aion-muted" />
           {formatFecha(fase.inicio)} → {formatFecha(fase.fin)}
         </p>
         {!fase.puedeIniciar && fase.estado !== 'completada' && (
           <div className="mt-3 rounded-lg bg-slate-50 border border-aion-line p-3">
-            <p className="text-[10.5px] font-bold uppercase tracking-wider text-aion-muted mb-1 flex items-center gap-1"><Lock className="w-3 h-3" />No puede iniciar</p>
+            <p className="text-etiqueta font-bold uppercase tracking-wider text-aion-muted mb-1 flex items-center gap-1"><Lock className="w-3 h-3" />No puede iniciar</p>
             <ul className="space-y-0.5">
               {fase.motivosEspera.map((m) => (
-                <li key={m} className="text-[11.5px] text-aion-ink leading-snug flex items-start gap-1.5"><span className="w-1 h-1 rounded-full bg-aion-muted mt-[7px] shrink-0" />{m}</li>
+                <li key={m} className="text-etiqueta text-aion-ink leading-snug flex items-start gap-1.5"><span className="w-1 h-1 rounded-full bg-aion-muted mt-[7px] shrink-0" />{m}</li>
               ))}
             </ul>
             {fase.stoppersFaseAbiertos.length > 0 && (
               <div className="flex flex-wrap gap-1 mt-2">
                 {fase.stoppersFaseAbiertos.map((p) => (
-                  <button key={p.id} onClick={() => onElemento(p.id)} className="text-[10.5px] font-semibold px-2 py-0.5 rounded bg-error-light text-error hover:bg-error hover:text-white transition-colors">
+                  <button key={p.id} onClick={() => onElemento(p.id)} className="text-etiqueta font-semibold px-2 py-0.5 rounded bg-error-light text-error hover:bg-error hover:text-white transition-colors">
                     {etiquetaDe(p)}
                   </button>
                 ))}
@@ -630,7 +630,7 @@ function PanelFase({
         {fase.requiereDiscovery && (
           <div className="mt-3 rounded-lg bg-catD-light border border-catD/30 p-3 flex items-start gap-2">
             <Compass className="w-4 h-4 text-catD shrink-0 mt-0.5" />
-            <p className="text-[11.5px] text-aion-ink leading-snug"><b className="text-catD">Requiere Discovery.</b> {fase.conteo.no_disponible} prerrequisito(s) sin definir: el tiempo mostrado es un mínimo, no un compromiso.</p>
+            <p className="text-etiqueta text-aion-ink leading-snug"><b className="text-catD">Requiere Discovery.</b> {fase.conteo.no_disponible} prerrequisito(s) sin definir: el tiempo mostrado es un mínimo, no un compromiso.</p>
           </div>
         )}
       </div>
@@ -638,17 +638,17 @@ function PanelFase({
       {/* Objetivo y resultado */}
       <div className="p-5 border-b border-aion-line space-y-3">
         <div>
-          <p className="text-[10.5px] font-bold uppercase tracking-wider text-captura mb-1 flex items-center gap-1.5"><Target className="w-3.5 h-3.5" />Objetivo</p>
-          <p className="text-[12.5px] text-aion-ink leading-relaxed">{fase.capa.objetivo}</p>
+          <p className="text-etiqueta font-bold uppercase tracking-wider text-captura mb-1 flex items-center gap-1.5"><Target className="w-3.5 h-3.5" />Objetivo</p>
+          <p className="text-etiqueta text-aion-ink leading-relaxed">{fase.capa.objetivo}</p>
         </div>
         <div>
-          <p className="text-[10.5px] font-bold uppercase tracking-wider text-success mb-1 flex items-center gap-1.5"><Flag className="w-3.5 h-3.5" />Resultado</p>
-          <p className="text-[12.5px] text-aion-ink leading-relaxed">{fase.capa.resultado}</p>
+          <p className="text-etiqueta font-bold uppercase tracking-wider text-success mb-1 flex items-center gap-1.5"><Flag className="w-3.5 h-3.5" />Resultado</p>
+          <p className="text-etiqueta text-aion-ink leading-relaxed">{fase.capa.resultado}</p>
         </div>
       </div>
 
       {/* Actividades tecnicas */}
-      <Seccion titulo="Actividades técnicas" icon={Wrench} color="#0891b2" extra={<span className="text-[10.5px] font-mono text-aion-muted">{diasCortos(fase.diasBase)} en alcance</span>}>
+      <Seccion titulo="Actividades técnicas" icon={Wrench} color="#0891b2" extra={<span className="text-etiqueta font-mono text-aion-muted">{diasCortos(fase.diasBase)} en alcance</span>}>
         <div className="space-y-1">
           {fase.capa.actividades.map((a) => {
             const incluida = !a.opcional || v.actividades[a.id] !== false
@@ -666,20 +666,20 @@ function PanelFase({
                   <Lock className="w-3.5 h-3.5 mt-0.5 text-slate-300 shrink-0" aria-label="Actividad obligatoria" />
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className={cn('text-[11.5px] leading-snug', incluida ? 'text-aion-ink' : 'text-aion-muted line-through')}>{a.texto}</p>
-                  <p className="text-[9.5px] text-aion-muted mt-0.5">{TIPO_ACTIVIDAD[a.tipo]}{a.opcional ? ' · opcional' : ''}</p>
+                  <p className={cn('text-etiqueta leading-snug', incluida ? 'text-aion-ink' : 'text-aion-muted line-through')}>{a.texto}</p>
+                  <p className="text-etiqueta text-aion-muted mt-0.5">{TIPO_ACTIVIDAD[a.tipo]}{a.opcional ? ' · opcional' : ''}</p>
                 </div>
-                <span className={cn('text-[11px] font-mono font-bold shrink-0', incluida ? 'text-aion-ink' : 'text-slate-300')}>{diasCortos(a.dias)}</span>
+                <span className={cn('text-etiqueta font-mono font-bold shrink-0', incluida ? 'text-aion-ink' : 'text-slate-300')}>{diasCortos(a.dias)}</span>
               </div>
             )
           })}
         </div>
-        <p className="text-[10.5px] text-aion-muted mt-2">Las opcionales se pueden sacar del alcance del piloto (p. ej. un canal que no entra); el tiempo se recalcula solo.</p>
+        <p className="text-etiqueta text-aion-muted mt-2">Las opcionales se pueden sacar del alcance del piloto (p. ej. un canal que no entra); el tiempo se recalcula solo.</p>
       </Seccion>
 
       {/* Tiempo automatico */}
-      <Seccion titulo="Tiempo estimado · automático" icon={Clock} color="#b45309" extra={<span className="text-[11px] font-mono font-bold text-aion-ink">{formatSemanas(fase.diasTotal)}</span>}>
-        <div className="rounded-lg border border-aion-line overflow-hidden text-[11.5px]">
+      <Seccion titulo="Tiempo estimado · automático" icon={Clock} color="#b45309" extra={<span className="text-etiqueta font-mono font-bold text-aion-ink">{formatSemanas(fase.diasTotal)}</span>}>
+        <div className="rounded-lg border border-aion-line overflow-hidden text-etiqueta">
           <div className="flex items-center justify-between gap-2 px-3 py-1.5 bg-slate-50">
             <span className="text-aion-ink">Camino feliz · actividades en alcance</span>
             <span className="font-mono font-semibold">{diasCortos(fase.diasBase)}</span>
@@ -714,8 +714,8 @@ function PanelFase({
             <span className="font-mono font-bold text-aion-ink">{formatDias(fase.diasTotal)}</span>
           </div>
         </div>
-        {fase.impactos.length === 0 && <p className="text-[11px] text-success mt-2">Todos los prerrequisitos están disponibles: la fase corre en camino feliz.</p>}
-        {fase.porRefinar && <p className="text-[11px] text-promesa-dark font-medium mt-2">Hay elementos por validar o sin definir: la estimación debe ser refinada.</p>}
+        {fase.impactos.length === 0 && <p className="text-etiqueta text-success mt-2">Todos los prerrequisitos están disponibles: la fase corre en camino feliz.</p>}
+        {fase.porRefinar && <p className="text-etiqueta text-promesa-dark font-medium mt-2">Hay elementos por validar o sin definir: la estimación debe ser refinada.</p>}
       </Seccion>
 
       {/* Ajuste manual con justificacion */}
@@ -724,12 +724,12 @@ function PanelFase({
         icon={SlidersHorizontal}
         color="#7c3aed"
         extra={!formAbierto && (
-          <button onClick={() => setFormAbierto(true)} className="text-[11px] font-semibold text-liberacion hover:underline">Ajustar tiempo</button>
+          <button onClick={() => setFormAbierto(true)} className="text-etiqueta font-semibold text-liberacion hover:underline">Ajustar tiempo</button>
         )}
       >
         {formAbierto ? (
           <div className="rounded-lg border border-liberacion/30 bg-liberacion-light/40 p-3 space-y-2">
-            <label className="flex items-center gap-2 text-[11.5px] text-aion-ink">
+            <label className="flex items-center gap-2 text-etiqueta text-aion-ink">
               Días hábiles
               <input
                 type="number"
@@ -737,18 +737,18 @@ function PanelFase({
                 value={diasAjuste}
                 onChange={(e) => setDiasAjuste(e.target.value)}
                 placeholder="p. ej. 3 o -2"
-                className="w-24 px-2 py-1 text-xs font-mono border border-aion-line rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-liberacion/30"
+                className="w-24 px-2 py-1 text-etiqueta font-mono border border-aion-line rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-liberacion/30"
               />
-              <span className="text-[10.5px] text-aion-muted">positivo suma, negativo resta</span>
+              <span className="text-etiqueta text-aion-muted">positivo suma, negativo resta</span>
             </label>
-            <label className="flex items-center gap-2 text-[11.5px] text-aion-ink">
+            <label className="flex items-center gap-2 text-etiqueta text-aion-ink">
               Registrado por
               <input
                 value={autor}
                 onChange={(e) => onAutor(e.target.value)}
                 placeholder="tu nombre (obligatorio)"
                 maxLength={40}
-                className="flex-1 min-w-0 px-2 py-1 text-xs border border-aion-line rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-liberacion/30"
+                className="flex-1 min-w-0 px-2 py-1 text-etiqueta border border-aion-line rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-liberacion/30"
               />
             </label>
             <textarea
@@ -756,49 +756,49 @@ function PanelFase({
               onChange={(e) => setJustificacion(e.target.value)}
               rows={3}
               placeholder="Justificación obligatoria: por qué cambia el tiempo (p. ej. el cliente confirmó que el firewall se abre en la ventana de cambios del jueves)."
-              className="w-full px-2 py-1.5 text-[11.5px] border border-aion-line rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-liberacion/30 resize-y"
+              className="w-full px-2 py-1.5 text-etiqueta border border-aion-line rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-liberacion/30 resize-y"
             />
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <span className={cn('text-[10.5px]', justificacionValida ? 'text-success' : 'text-aion-muted')}>
+              <span className={cn('text-etiqueta', justificacionValida ? 'text-success' : 'text-aion-muted')}>
                 {justificacionValida ? 'Justificación suficiente' : `Justificación: mínimo ${MIN_JUSTIFICACION} caracteres (${justificacion.trim().length})`}
                 {!autorValido && ' · falta quién lo registra'}
               </span>
               <div className="flex items-center gap-1.5">
-                <button onClick={() => setFormAbierto(false)} className="px-2.5 py-1 rounded-md text-[11px] text-aion-muted hover:text-aion-ink">Cancelar</button>
+                <button onClick={() => setFormAbierto(false)} className="px-2.5 py-1 rounded-md text-etiqueta text-aion-muted hover:text-aion-ink">Cancelar</button>
                 <button
                   onClick={registrar}
                   disabled={!puedeRegistrar}
-                  className="px-3 py-1 rounded-md text-[11px] font-bold bg-liberacion text-white hover:bg-liberacion-dark disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="px-3 py-1 rounded-md text-etiqueta font-bold bg-liberacion text-white hover:bg-liberacion-dark disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   Registrar ajuste
                 </button>
               </div>
             </div>
-            <p className="text-[10.5px] text-aion-muted">El ajuste queda en el historial con los días, la justificación, quién lo registró y la fecha. No se borra: se anula.</p>
+            <p className="text-etiqueta text-aion-muted">El ajuste queda en el historial con los días, la justificación, quién lo registró y la fecha. No se borra: se anula.</p>
           </div>
         ) : (
-          <p className="text-[11.5px] text-aion-muted leading-snug">El tiempo se calcula solo. Si hay una razón para cambiarlo, regístrala aquí: el ajuste queda con su justificación, autor y fecha.</p>
+          <p className="text-etiqueta text-aion-muted leading-snug">El tiempo se calcula solo. Si hay una razón para cambiarlo, regístrala aquí: el ajuste queda con su justificación, autor y fecha.</p>
         )}
         {v.ajustes.length > 0 && (
           <div className="mt-3 space-y-1.5">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-aion-muted flex items-center gap-1"><History className="w-3 h-3" />Historial de ajustes</p>
+            <p className="text-etiqueta font-bold uppercase tracking-wider text-aion-muted flex items-center gap-1"><History className="w-3 h-3" />Historial de ajustes</p>
             {[...v.ajustes].reverse().map((a: AjusteTiempo) => (
               <div key={a.id} className={cn('rounded-md border px-2.5 py-1.5', a.anulado ? 'bg-slate-50 border-slate-200' : 'bg-white border-liberacion/25')}>
                 <div className="flex items-center justify-between gap-2">
-                  <span className={cn('text-[11.5px] font-mono font-bold', a.anulado ? 'text-slate-400 line-through' : 'text-liberacion')}>{conSigno(a.dias)}</span>
+                  <span className={cn('text-etiqueta font-mono font-bold', a.anulado ? 'text-slate-400 line-through' : 'text-liberacion')}>{conSigno(a.dias)}</span>
                   {!a.anulado && (
                     <button
                       onClick={() => onAnularAjuste(a.id)}
                       disabled={!autorValido}
                       title={autorValido ? `Anular a nombre de ${autor.trim()}` : 'Escribe tu nombre para anular el ajuste'}
-                      className="text-[10px] text-aion-muted hover:text-error disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-aion-muted"
+                      className="text-etiqueta text-aion-muted hover:text-error disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-aion-muted"
                     >
                       Anular
                     </button>
                   )}
                 </div>
-                <p className={cn('text-[11px] leading-snug mt-0.5', a.anulado ? 'text-slate-400 line-through' : 'text-aion-ink')}>{a.justificacion}</p>
-                <p className="text-[9.5px] text-aion-muted mt-0.5">
+                <p className={cn('text-etiqueta leading-snug mt-0.5', a.anulado ? 'text-slate-400 line-through' : 'text-aion-ink')}>{a.justificacion}</p>
+                <p className="text-etiqueta text-aion-muted mt-0.5">
                   {a.autor} · {formatoFechaHora(a.fecha)}
                   {a.anulado && <> · anulado por {a.anulado.por} · {formatoFechaHora(a.anulado.fecha)}</>}
                 </p>
@@ -814,9 +814,9 @@ function PanelFase({
         icon={ClipboardCheck}
         color={fase.certificada ? '#059669' : '#b45309'}
         className={fase.certificada ? 'bg-success-light/40' : undefined}
-        extra={<span className="text-[10.5px] font-mono text-aion-muted">{fase.criteriosCumplidos}/{totalCriterios}</span>}
+        extra={<span className="text-etiqueta font-mono text-aion-muted">{fase.criteriosCumplidos}/{totalCriterios}</span>}
       >
-        <p className="text-[12.5px] font-semibold text-aion-ink leading-relaxed">“{fase.capa.habilitador.condicion}”</p>
+        <p className="text-etiqueta font-semibold text-aion-ink leading-relaxed">“{fase.capa.habilitador.condicion}”</p>
         <div className="space-y-1 mt-2">
           {fase.capa.habilitador.criterios.map((c) => {
             const ok = !!v.criterios[c.id]
@@ -827,7 +827,7 @@ function PanelFase({
                 disabled={!fase.puedeIniciar}
                 title={fase.puedeIniciar ? undefined : 'La fase no puede iniciar todavía: no se pueden certificar sus criterios'}
                 className={cn(
-                  'w-full flex items-start gap-2 rounded-md px-2.5 py-1.5 text-left text-[11.5px] border transition-colors disabled:cursor-not-allowed',
+                  'w-full flex items-start gap-2 rounded-md px-2.5 py-1.5 text-left text-etiqueta border transition-colors disabled:cursor-not-allowed',
                   ok ? 'bg-success-light/50 border-success/20 text-aion-ink' : 'bg-white border-aion-line text-aion-ink',
                   !fase.puedeIniciar && 'opacity-60',
                 )}
@@ -838,7 +838,7 @@ function PanelFase({
             )
           })}
         </div>
-        <p className="text-[11px] text-aion-muted mt-2 leading-snug">
+        <p className="text-etiqueta text-aion-muted mt-2 leading-snug">
           {fase.certificada
             ? siguiente ? `Certificada: la fase ${siguiente.capa.numero} · ${siguiente.capa.nombre} puede iniciar.` : 'Certificada: la implementación queda completa.'
             : !fase.puedeIniciar
@@ -871,9 +871,9 @@ function Cronograma({ ruta, seleccionada, onFase }: { ruta: RutaDerivada; selecc
         <h3 className="section-title">
           <CalendarRange className="w-4 h-4 text-captura" />
           Cronograma secuencial
-          <span className="text-[11px] font-normal text-aion-muted">cada fase inicia el día hábil siguiente a la certificación de la anterior</span>
+          <span className="text-etiqueta font-normal text-aion-muted">cada fase inicia el día hábil siguiente a la certificación de la anterior</span>
         </h3>
-        <div className="flex items-center gap-3 text-[10.5px] text-aion-muted">
+        <div className="flex items-center gap-3 text-etiqueta text-aion-muted">
           <span className="flex items-center gap-1"><span className="w-3 h-2 rounded-sm bg-captura" />Actividades (camino feliz)</span>
           <span className="flex items-center gap-1"><span className="w-3 h-2 rounded-sm" style={{ backgroundImage: 'repeating-linear-gradient(45deg,#d97706 0 3px,#fbbf24 3px 6px)' }} />Por faltantes</span>
           <span className="flex items-center gap-1"><span className="w-3 h-2 rounded-sm bg-liberacion" />Ajuste manual</span>
@@ -883,10 +883,10 @@ function Cronograma({ ruta, seleccionada, onFase }: { ruta: RutaDerivada; selecc
       <div className="grid grid-cols-[190px_1fr] gap-3">
         <div />
         <div className="relative h-5 border-b border-aion-line">
-          <span className="absolute left-0 -translate-x-0 text-[10px] font-mono text-aion-muted">{formatFechaCorta(ruta.inicio)}</span>
+          <span className="absolute left-0 -translate-x-0 text-etiqueta font-mono text-aion-muted">{formatFechaCorta(ruta.inicio)}</span>
           {/* Los meses muy cerca de la fecha de inicio o del borde no se rotulan para no encimarse */}
           {meses.filter((mm) => mm.left > 9 && mm.left < 95).map((mm) => (
-            <span key={mm.etiqueta} className="absolute text-[10px] text-aion-muted -translate-x-1/2 whitespace-nowrap" style={{ left: `${mm.left}%` }}>{mm.etiqueta}</span>
+            <span key={mm.etiqueta} className="absolute text-etiqueta text-aion-muted -translate-x-1/2 whitespace-nowrap" style={{ left: `${mm.left}%` }}>{mm.etiqueta}</span>
           ))}
         </div>
 
@@ -903,10 +903,10 @@ function Cronograma({ ruta, seleccionada, onFase }: { ruta: RutaDerivada; selecc
             <div key={f.capa.id} className="contents">
               <button onClick={() => onFase(f.capa.id)} className={cn('text-left rounded-lg px-2.5 py-1.5 border transition-colors', sel ? 'bg-white border-transparent' : 'border-transparent hover:bg-white')} style={sel ? { boxShadow: `0 0 0 2px ${e.color}55` } : undefined}>
                 <div className="flex items-center gap-1.5">
-                  <span className="w-5 h-5 rounded-full text-white text-[10px] font-extrabold flex items-center justify-center shrink-0" style={{ backgroundColor: e.color }}>{f.capa.numero}</span>
-                  <span className="text-[12px] font-bold text-aion-ink truncate">{f.capa.nombre}</span>
+                  <span className="w-5 h-5 rounded-full text-white text-etiqueta font-extrabold flex items-center justify-center shrink-0" style={{ backgroundColor: e.color }}>{f.capa.numero}</span>
+                  <span className="text-etiqueta font-bold text-aion-ink truncate">{f.capa.nombre}</span>
                 </div>
-                <p className="text-[10px] text-aion-muted mt-0.5 font-mono">{formatFechaCorta(f.inicio)} → {formatFechaCorta(f.fin)} · {diasCortos(f.diasTotal)}</p>
+                <p className="text-etiqueta text-aion-muted mt-0.5 font-mono">{formatFechaCorta(f.inicio)} → {formatFechaCorta(f.fin)} · {diasCortos(f.diasTotal)}</p>
               </button>
               <div className="relative h-11 border-b border-dashed border-slate-100">
                 {meses.map((mm) => (
@@ -921,7 +921,7 @@ function Cronograma({ ruta, seleccionada, onFase }: { ruta: RutaDerivada; selecc
                   <span className="h-full" style={{ width: `${wBase}%`, backgroundColor: e.color === '#64748b' ? '#94a3b8' : e.color }} />
                   {wImp > 0 && <span className="h-full" style={{ width: `${wImp}%`, backgroundImage: 'repeating-linear-gradient(45deg,#d97706 0 5px,#fbbf24 5px 10px)' }} />}
                   {wAj > 0 && <span className="h-full bg-liberacion" style={{ width: `${wAj}%` }} />}
-                  <span className="absolute inset-0 flex items-center px-2 text-[10.5px] font-bold text-white whitespace-nowrap" style={{ textShadow: '0 1px 2px rgb(0 0 0 / 0.35)' }}>
+                  <span className="absolute inset-0 flex items-center px-2 text-etiqueta font-bold text-white whitespace-nowrap" style={{ textShadow: '0 1px 2px rgb(0 0 0 / 0.35)' }}>
                     {e.label}
                     {f.stoppersFaseAbiertos.length > 0 && <OctagonAlert className="w-3 h-3 ml-1" />}
                   </span>
@@ -931,9 +931,9 @@ function Cronograma({ ruta, seleccionada, onFase }: { ruta: RutaDerivada; selecc
           )
         })}
 
-        <div className="text-[10px] font-bold tracking-[0.12em] uppercase text-aion-muted text-right self-center pr-1">Operación</div>
+        <div className="text-etiqueta font-bold tracking-[0.12em] uppercase text-aion-muted text-right self-center pr-1">Operación</div>
         <div className="relative h-8">
-          <span className="absolute top-1 -translate-x-full flex items-center gap-1 px-2 py-1 rounded-md bg-aion-ink text-white text-[10.5px] font-bold whitespace-nowrap" style={{ left: '100%' }}>
+          <span className="absolute top-1 -translate-x-full flex items-center gap-1 px-2 py-1 rounded-md bg-aion-ink text-white text-etiqueta font-bold whitespace-nowrap" style={{ left: '100%' }}>
             <Flag className="w-3 h-3" />
             Solución en operación · {formatFechaCorta(ruta.fin)}
           </span>
@@ -954,12 +954,12 @@ function TablaFaltantes({ ruta, lev, onElemento }: { ruta: RutaDerivada; lev: Es
         <h3 className="section-title">
           <AlertTriangle className="w-4 h-4 text-promesa" />
           Qué entregar primero
-          <span className="text-[11px] font-normal text-aion-muted">cada faltante y los días que suma a su fase · primero los stoppers · dentro de una fase se gestionan en paralelo</span>
+          <span className="text-etiqueta font-normal text-aion-muted">cada faltante y los días que suma a su fase · primero los stoppers · dentro de una fase se gestionan en paralelo</span>
         </h3>
-        <span className="text-[11px] font-mono font-bold text-promesa-dark">+{diasCortos(ruta.diasImpacto)} de espera en el plan</span>
+        <span className="text-etiqueta font-mono font-bold text-promesa-dark">+{diasCortos(ruta.diasImpacto)} de espera en el plan</span>
       </div>
       {filas.length === 0 ? (
-        <p className="text-[12px] text-success">No hay faltantes: el plan corre en camino feliz.</p>
+        <p className="text-etiqueta text-success">No hay faltantes: el plan corre en camino feliz.</p>
       ) : (
         <div className="rounded-lg border border-aion-line overflow-hidden">
           {filas.map((r) => {
@@ -974,13 +974,13 @@ function TablaFaltantes({ ruta, lev, onElemento }: { ruta: RutaDerivada; lev: Es
                 <span className="flex items-center gap-2 min-w-0">
                   <TipoIcon className="w-3.5 h-3.5 shrink-0" style={{ color: ESTADO_PRERREQ_COLOR[estado] }} />
                   <span className="min-w-0">
-                    <span className="block text-[12px] font-semibold text-aion-ink truncate">{etiquetaDe(r.prerrequisito)}</span>
-                    <span className="block text-[10.5px] text-aion-muted">Fase {r.fase.capa.numero} · {r.fase.capa.nombre} · {RESPONSABLE[r.prerrequisito.responsable].label}</span>
+                    <span className="block text-etiqueta font-semibold text-aion-ink truncate">{etiquetaDe(r.prerrequisito)}</span>
+                    <span className="block text-etiqueta text-aion-muted">Fase {r.fase.capa.numero} · {r.fase.capa.nombre} · {RESPONSABLE[r.prerrequisito.responsable].label}</span>
                   </span>
                 </span>
                 <span>{r.prerrequisito.bloqueante && <ChipStopper alcance={r.prerrequisito.bloqueante} compacto />}</span>
                 <span className={cn('badge-compact gap-1 border', ESTADO_PRERREQ[estado].clase)}>{ESTADO_PRERREQ[estado].label}</span>
-                <span className="text-[12px] font-mono font-bold text-promesa-dark w-14 text-right">+{diasCortos(r.dias)}</span>
+                <span className="text-etiqueta font-mono font-bold text-promesa-dark w-14 text-right">+{diasCortos(r.dias)}</span>
               </button>
             )
           })}
@@ -1236,39 +1236,39 @@ export default function RutaImplementacion({ proceso }: { proceso: ProcesoImplem
       {/* ------------------------------------------------------------------ */}
       <div className="flex items-end justify-between gap-4 flex-wrap">
         <div>
-          <div className="text-[12px] font-bold tracking-[0.14em] uppercase text-aion-muted">Ruta de implementación · fases secuenciales</div>
-          <h1 className="text-[26px] leading-tight font-bold text-aion-ink mt-1">Cómo se implementa {proceso.nombre.split(' · ')[0]}</h1>
-          <p className="text-[13.5px] text-aion-muted max-w-[780px] leading-relaxed mt-1">{proceso.descripcion}</p>
+          <div className="text-etiqueta font-bold tracking-[0.14em] uppercase text-aion-muted">Ruta de implementación · fases secuenciales</div>
+          <h1 className="text-titulo leading-tight font-bold text-aion-ink mt-1">Cómo se implementa {proceso.nombre.split(' · ')[0]}</h1>
+          <p className="text-etiqueta text-aion-muted max-w-[780px] leading-relaxed mt-1">{proceso.descripcion}</p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <div className="flex items-center bg-white rounded-lg border border-aion-line p-0.5">
             <button
               onClick={() => setModo('diagrama')}
-              className={cn('flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all text-xs font-medium', modo === 'diagrama' ? 'bg-captura text-white shadow-sm' : 'text-slate-500 hover:text-captura')}
+              className={cn('flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all text-etiqueta font-medium', modo === 'diagrama' ? 'bg-captura text-white shadow-sm' : 'text-slate-500 hover:text-captura')}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
               Diagrama
             </button>
             <button
               onClick={() => setModo('cronograma')}
-              className={cn('flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all text-xs font-medium', modo === 'cronograma' ? 'bg-captura text-white shadow-sm' : 'text-slate-500 hover:text-captura')}
+              className={cn('flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all text-etiqueta font-medium', modo === 'cronograma' ? 'bg-captura text-white shadow-sm' : 'text-slate-500 hover:text-captura')}
             >
               <CalendarRange className="w-3.5 h-3.5" />
               Cronograma
             </button>
           </div>
           <div className="flex items-center bg-white rounded-lg border border-aion-line p-0.5">
-            <button onClick={exportar} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-500 hover:text-captura transition-colors" title="Descargar el levantamiento como JSON">
+            <button onClick={exportar} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-etiqueta font-medium text-slate-500 hover:text-captura transition-colors" title="Descargar el levantamiento como JSON">
               <Download className="w-3.5 h-3.5" />
               Exportar
             </button>
-            <button onClick={() => archivoRef.current?.click()} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-500 hover:text-captura transition-colors" title="Cargar un levantamiento exportado">
+            <button onClick={() => archivoRef.current?.click()} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-etiqueta font-medium text-slate-500 hover:text-captura transition-colors" title="Cargar un levantamiento exportado">
               <Upload className="w-3.5 h-3.5" />
               Importar
             </button>
             <input ref={archivoRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => importar(e.target.files?.[0])} />
           </div>
-          <button onClick={restablecer} className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-aion-line text-xs font-medium text-aion-muted hover:text-aion-ink hover:bg-slate-50 transition-colors">
+          <button onClick={restablecer} className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-aion-line text-etiqueta font-medium text-aion-muted hover:text-aion-ink hover:bg-slate-50 transition-colors">
             <RotateCcw className="w-3.5 h-3.5" />
             Restablecer levantamiento
           </button>
@@ -1277,13 +1277,13 @@ export default function RutaImplementacion({ proceso }: { proceso: ProcesoImplem
 
       <div className="flex items-center gap-3 flex-wrap -mt-3">
         {sincronizacion === 'local' ? (
-          <span className="text-[11px] text-aion-muted flex items-center gap-1.5">
+          <span className="text-etiqueta text-aion-muted flex items-center gap-1.5">
             <Save className="w-3.5 h-3.5 text-success" />
             {guardadoEn ? `Levantamiento guardado automáticamente en este navegador · ${formatoFechaHora(guardadoEn)}` : 'El levantamiento se guarda automáticamente en este navegador.'}
             {' '}Usa <b className="text-aion-ink">Exportar</b> para compartirlo o llevarlo a otro equipo.
           </span>
         ) : (
-          <span className="text-[11px] text-aion-muted flex items-center gap-1.5">
+          <span className="text-etiqueta text-aion-muted flex items-center gap-1.5">
             {sincronizacion === 'error' ? <CloudOff className="w-3.5 h-3.5 text-warning" /> : sincronizacion === 'sincronizado' ? <Cloud className="w-3.5 h-3.5 text-success" /> : <Loader2 className="w-3.5 h-3.5 text-captura animate-spin" />}
             {sincronizacion === 'conectando' && 'Conectando con el levantamiento compartido…'}
             {sincronizacion === 'guardando' && 'Guardando en el levantamiento compartido…'}
@@ -1296,7 +1296,7 @@ export default function RutaImplementacion({ proceso }: { proceso: ProcesoImplem
             )}
           </span>
         )}
-        <label className="text-[11px] text-aion-muted flex items-center gap-1.5">
+        <label className="text-etiqueta text-aion-muted flex items-center gap-1.5">
           <User className="w-3.5 h-3.5" />
           Tu nombre
           <input
@@ -1304,10 +1304,10 @@ export default function RutaImplementacion({ proceso }: { proceso: ProcesoImplem
             onChange={(e) => setAutor(e.target.value)}
             placeholder="p. ej. Nicolás"
             maxLength={40}
-            className="w-28 px-2 py-0.5 rounded-md border border-aion-line bg-white text-[11px] text-aion-ink focus:outline-none focus:ring-2 focus:ring-captura/30"
+            className="w-28 px-2 py-0.5 rounded-md border border-aion-line bg-white text-etiqueta text-aion-ink focus:outline-none focus:ring-2 focus:ring-captura/30"
           />
         </label>
-        {avisoImportacion && <span className="text-[11px] font-medium text-captura">{avisoImportacion}</span>}
+        {avisoImportacion && <span className="text-etiqueta font-medium text-captura">{avisoImportacion}</span>}
       </div>
 
       {/* ------------------------------------------------------------------ */}
@@ -1315,37 +1315,37 @@ export default function RutaImplementacion({ proceso }: { proceso: ProcesoImplem
       {/* ------------------------------------------------------------------ */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
         <div className="glass-panel rounded-xl p-4">
-          <p className="text-[10.5px] text-aion-muted uppercase tracking-wide flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-promesa" />Estimación del proyecto · automática</p>
-          <p className="text-[26px] font-bold text-aion-ink leading-tight mt-1">{formatSemanas(ruta.diasTotal)}</p>
-          <p className="text-[11px] text-aion-muted font-mono">{formatDias(ruta.diasTotal)}</p>
-          <div className="mt-2.5 space-y-1 text-[11.5px]">
+          <p className="text-etiqueta text-aion-muted uppercase tracking-wide flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-promesa" />Estimación del proyecto · automática</p>
+          <p className="text-titulo font-bold text-aion-ink leading-tight mt-1">{formatSemanas(ruta.diasTotal)}</p>
+          <p className="text-etiqueta text-aion-muted font-mono">{formatDias(ruta.diasTotal)}</p>
+          <div className="mt-2.5 space-y-1 text-etiqueta">
             <div className="flex items-center justify-between"><span className="text-aion-ink">Camino feliz · actividades técnicas</span><span className="font-mono font-semibold">{diasCortos(ruta.diasBase)}</span></div>
             <div className="flex items-center justify-between"><span className="text-aion-ink">Por prerrequisitos faltantes</span><span className="font-mono font-semibold text-promesa-dark">+{diasCortos(ruta.diasImpacto)}</span></div>
             <div className="flex items-center justify-between"><span className="text-aion-ink">Ajustes manuales justificados</span><span className="font-mono font-semibold text-liberacion">{conSigno(ruta.diasAjuste)}</span></div>
           </div>
           {(ruta.requiereDiscovery || ruta.porRefinar) && (
-            <p className={cn('text-[11px] font-medium mt-2', ruta.requiereDiscovery ? 'text-catD' : 'text-promesa-dark')}>
+            <p className={cn('text-etiqueta font-medium mt-2', ruta.requiereDiscovery ? 'text-catD' : 'text-promesa-dark')}>
               {ruta.requiereDiscovery ? 'Hay prerrequisitos sin definir: requiere Discovery y el tiempo es un mínimo.' : 'Hay elementos por validar: la estimación debe ser refinada.'}
             </p>
           )}
         </div>
 
         <div className="glass-panel rounded-xl p-4">
-          <p className="text-[10.5px] text-aion-muted uppercase tracking-wide flex items-center gap-1.5"><CalendarDays className="w-3.5 h-3.5 text-captura" />Calendario</p>
-          <label className="flex items-center justify-between gap-2 mt-2 text-[12px] text-aion-ink">
+          <p className="text-etiqueta text-aion-muted uppercase tracking-wide flex items-center gap-1.5"><CalendarDays className="w-3.5 h-3.5 text-captura" />Calendario</p>
+          <label className="flex items-center justify-between gap-2 mt-2 text-etiqueta text-aion-ink">
             Inicio del proyecto
             <input
               type="date"
               value={lev.inicio}
               onChange={(e) => fijarInicio(e.target.value)}
-              className="px-2 py-1 text-[12px] border border-aion-line rounded-md bg-white text-aion-ink focus:outline-none focus:ring-2 focus:ring-captura/30"
+              className="px-2 py-1 text-etiqueta border border-aion-line rounded-md bg-white text-aion-ink focus:outline-none focus:ring-2 focus:ring-captura/30"
             />
           </label>
-          <div className="flex items-center justify-between gap-2 mt-2 text-[12px]">
+          <div className="flex items-center justify-between gap-2 mt-2 text-etiqueta">
             <span className="text-aion-ink">Solución en operación</span>
             <span className="font-semibold text-aion-ink">{formatFecha(ruta.fin)}</span>
           </div>
-          <div className="flex items-center justify-between gap-2 mt-2 text-[12px]">
+          <div className="flex items-center justify-between gap-2 mt-2 text-etiqueta">
             <span className="text-aion-ink">Fase en juego</span>
             {ruta.faseActual ? (
               <button onClick={() => setSeleccion({ tipo: 'fase', capa: ruta.faseActual!.capa.id })} className="font-semibold text-captura hover:underline">
@@ -1355,15 +1355,15 @@ export default function RutaImplementacion({ proceso }: { proceso: ProcesoImplem
               <span className="font-semibold text-success">Todas certificadas</span>
             )}
           </div>
-          <p className="text-[10.5px] text-aion-muted mt-2 leading-snug">Días hábiles de lunes a viernes; no incluye festivos. {!ruta.proyectoPuedeIniciar && <b className="text-error">Fechas tentativas: el proyecto aún no puede iniciar.</b>}</p>
+          <p className="text-etiqueta text-aion-muted mt-2 leading-snug">Días hábiles de lunes a viernes; no incluye festivos. {!ruta.proyectoPuedeIniciar && <b className="text-error">Fechas tentativas: el proyecto aún no puede iniciar.</b>}</p>
         </div>
 
         <div className={cn('rounded-xl p-4 border', ruta.proyectoPuedeIniciar ? 'glass-panel' : 'bg-error-light/60 border-error/30')}>
-          <p className={cn('text-[10.5px] uppercase tracking-wide flex items-center gap-1.5', ruta.proyectoPuedeIniciar ? 'text-aion-muted' : 'text-error')}>
+          <p className={cn('text-etiqueta uppercase tracking-wide flex items-center gap-1.5', ruta.proyectoPuedeIniciar ? 'text-aion-muted' : 'text-error')}>
             <OctagonAlert className="w-3.5 h-3.5" />
             Stoppers del proyecto
           </p>
-          <p className={cn('text-[15px] font-bold mt-1', ruta.proyectoPuedeIniciar ? 'text-success' : 'text-error')}>
+          <p className={cn('text-etiqueta-fuerte font-bold mt-1', ruta.proyectoPuedeIniciar ? 'text-success' : 'text-error')}>
             {ruta.proyectoPuedeIniciar ? 'El proyecto puede iniciar' : 'El proyecto no puede iniciar'}
           </p>
           <div className="mt-2 space-y-1">
@@ -1374,8 +1374,8 @@ export default function RutaImplementacion({ proceso }: { proceso: ProcesoImplem
               return (
                 <button key={p.id} onClick={() => verElemento(ubic.capa.id, p.id)} className="w-full flex items-center gap-2 text-left rounded-md px-2 py-1 hover:bg-white/80">
                   {estado === 'disponible' ? <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0" /> : <OctagonAlert className="w-3.5 h-3.5 text-error shrink-0" />}
-                  <span className="text-[11.5px] text-aion-ink truncate flex-1">{etiquetaDe(p)}</span>
-                  <span className="text-[10px] text-aion-muted shrink-0">{ESTADO_PRERREQ[estado].label}</span>
+                  <span className="text-etiqueta text-aion-ink truncate flex-1">{etiquetaDe(p)}</span>
+                  <span className="text-etiqueta text-aion-muted shrink-0">{ESTADO_PRERREQ[estado].label}</span>
                 </button>
               )
             })}
@@ -1384,20 +1384,20 @@ export default function RutaImplementacion({ proceso }: { proceso: ProcesoImplem
       </div>
 
       <div className="rounded-xl border border-promesa/25 bg-promesa-light/40 px-4 py-3">
-        <p className="text-[12px] text-aion-ink flex items-center gap-1.5 font-medium flex-wrap">
+        <p className="text-etiqueta text-aion-ink flex items-center gap-1.5 font-medium flex-wrap">
           <Info className="w-3.5 h-3.5 shrink-0 text-promesa-dark" />
           {proceso.aclaracionTiempos}
           <span className="text-aion-muted font-normal">El tiempo se calcula con las actividades técnicas de cada fase más los días que suma cada prerrequisito faltante; solo se ajusta a mano con una justificación registrada.</span>
         </p>
         <ul className="mt-1.5 grid grid-cols-1 lg:grid-cols-3 gap-x-5 gap-y-1">
           {proceso.notasTiempo.map((n, i) => (
-            <li key={i} className="flex items-start gap-1.5 text-[11.5px] text-aion-muted leading-snug">
+            <li key={i} className="flex items-start gap-1.5 text-etiqueta text-aion-muted leading-snug">
               <span className="w-1 h-1 rounded-full bg-promesa mt-[7px] shrink-0" />
               {n}
             </li>
           ))}
         </ul>
-        {ruta.requiereDiscovery && <p className="text-[11.5px] text-catD mt-1.5"><b>Discovery:</b> {proceso.descripcionDiscovery}</p>}
+        {ruta.requiereDiscovery && <p className="text-etiqueta text-catD mt-1.5"><b>Discovery:</b> {proceso.descripcionDiscovery}</p>}
       </div>
 
       {/* ------------------------------------------------------------------ */}
@@ -1410,16 +1410,16 @@ export default function RutaImplementacion({ proceso }: { proceso: ProcesoImplem
               <h3 className="section-title">
                 <LayoutGrid className="w-4 h-4 text-captura" />
                 Fases de implementación
-                <span className="text-[11px] font-normal text-aion-muted">Clic en una fase o en un prerrequisito para ver y definir su detalle</span>
+                <span className="text-etiqueta font-normal text-aion-muted">Clic en una fase o en un prerrequisito para ver y definir su detalle</span>
               </h3>
               <div className="flex flex-wrap gap-x-3 gap-y-1">
                 {ORDEN_ESTADOS.map((e) => (
-                  <span key={e} className="flex items-center gap-1.5 text-[10.5px] text-aion-muted">
+                  <span key={e} className="flex items-center gap-1.5 text-etiqueta text-aion-muted">
                     <span className={cn('w-2 h-2 rounded-full', ESTADO_PRERREQ[e].punto)} />
                     {ESTADO_PRERREQ[e].label}
                   </span>
                 ))}
-                <span className="flex items-center gap-1 text-[10.5px] text-error"><OctagonAlert className="w-3 h-3" />stopper</span>
+                <span className="flex items-center gap-1 text-etiqueta text-error"><OctagonAlert className="w-3 h-3" />stopper</span>
               </div>
             </div>
 
@@ -1436,7 +1436,7 @@ export default function RutaImplementacion({ proceso }: { proceso: ProcesoImplem
                         <div />
                         <div className="flex items-center gap-2 px-2 min-w-0">
                           <ArrowDown className={cn('w-4 h-4 shrink-0', previa.certificada ? 'text-success' : 'text-slate-300')} />
-                          <span className={cn('text-[10.5px] flex items-center gap-1 min-w-0', previa.certificada ? 'text-success font-semibold' : 'text-aion-muted')}>
+                          <span className={cn('text-etiqueta flex items-center gap-1 min-w-0', previa.certificada ? 'text-success font-semibold' : 'text-aion-muted')}>
                             {previa.certificada ? <LockOpen className="w-3 h-3 shrink-0" /> : <Lock className="w-3 h-3 shrink-0" />}
                             <span className="truncate">
                               {previa.certificada
@@ -1454,18 +1454,18 @@ export default function RutaImplementacion({ proceso }: { proceso: ProcesoImplem
                         style={{ borderLeftWidth: 4, borderLeftColor: e.color, boxShadow: faseSel ? `0 0 0 3px ${e.color}33` : undefined }}
                       >
                         <div className="flex items-center gap-2">
-                          <span className="w-6 h-6 rounded-full flex items-center justify-center text-white text-[11px] font-extrabold shrink-0" style={{ backgroundColor: e.color }}>{f.capa.numero}</span>
+                          <span className="w-6 h-6 rounded-full flex items-center justify-center text-white text-etiqueta font-extrabold shrink-0" style={{ backgroundColor: e.color }}>{f.capa.numero}</span>
                           <Icono className="w-3.5 h-3.5 shrink-0" style={{ color: e.color }} />
-                          <span className="text-[12px] font-bold text-aion-ink leading-tight">{f.capa.nombre}</span>
+                          <span className="text-etiqueta font-bold text-aion-ink leading-tight">{f.capa.nombre}</span>
                         </div>
                         <div className="mt-2 flex items-center gap-1 flex-wrap">
                           <ChipEstadoFase estado={f.estado} />
                           {f.stoppersFaseAbiertos.length > 0 && <ChipStopper alcance="fase" compacto />}
                         </div>
-                        <p className="text-[10.5px] font-mono text-aion-ink mt-1.5 font-semibold">{diasCortos(f.diasTotal)} · {formatSemanas(f.diasTotal)}</p>
-                        {f.diasImpacto > 0 && <p className="text-[10px] font-mono text-promesa-dark">incluye +{diasCortos(f.diasImpacto)} por faltantes</p>}
-                        <p className="text-[10px] text-aion-muted mt-0.5">{formatFechaCorta(f.inicio)} → {formatFechaCorta(f.fin)}</p>
-                        <p className="text-[10px] text-aion-muted mt-0.5 flex items-center gap-1"><ClipboardCheck className="w-3 h-3" />{f.criteriosCumplidos}/{f.capa.habilitador.criterios.length} criterios</p>
+                        <p className="text-etiqueta font-mono text-aion-ink mt-1.5 font-semibold">{diasCortos(f.diasTotal)} · {formatSemanas(f.diasTotal)}</p>
+                        {f.diasImpacto > 0 && <p className="text-etiqueta font-mono text-promesa-dark">incluye +{diasCortos(f.diasImpacto)} por faltantes</p>}
+                        <p className="text-etiqueta text-aion-muted mt-0.5">{formatFechaCorta(f.inicio)} → {formatFechaCorta(f.fin)}</p>
+                        <p className="text-etiqueta text-aion-muted mt-0.5 flex items-center gap-1"><ClipboardCheck className="w-3 h-3" />{f.criteriosCumplidos}/{f.capa.habilitador.criterios.length} criterios</p>
                       </button>
                       <div className="rounded-lg border border-aion-line bg-slate-50/60 p-2 grid gap-2 content-start" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))' }}>
                         {f.capa.prerrequisitos.map((p) => (
@@ -1488,16 +1488,16 @@ export default function RutaImplementacion({ proceso }: { proceso: ProcesoImplem
                 <div />
                 <div className="flex items-center gap-2 px-2">
                   <ArrowDown className={cn('w-4 h-4', todasCertificadas ? 'text-success' : 'text-slate-300')} />
-                  <span className={cn('text-[10.5px]', todasCertificadas ? 'text-success font-semibold' : 'text-aion-muted')}>
+                  <span className={cn('text-etiqueta', todasCertificadas ? 'text-success font-semibold' : 'text-aion-muted')}>
                     {todasCertificadas ? 'Las cinco fases están certificadas' : `Entra en operación al certificar la fase ${ruta.fases.length}`}
                   </span>
                 </div>
               </div>
               <div className="grid grid-cols-[190px_1fr] gap-3">
-                <div className="text-[10px] font-bold tracking-[0.12em] uppercase text-aion-muted text-right self-center pr-1">Resultado</div>
+                <div className="text-etiqueta font-bold tracking-[0.12em] uppercase text-aion-muted text-right self-center pr-1">Resultado</div>
                 <div className={cn('rounded-lg px-4 py-3 text-center border-2', todasCertificadas ? 'bg-success text-white border-success' : 'bg-aion-ink text-white border-aion-ink')}>
-                  <span className="block text-[12px] font-extrabold tracking-wide">SOLUCIÓN EN OPERACIÓN</span>
-                  <span className="block text-[10.5px] opacity-80 mt-0.5">
+                  <span className="block text-etiqueta font-extrabold tracking-wide">SOLUCIÓN EN OPERACIÓN</span>
+                  <span className="block text-etiqueta opacity-80 mt-0.5">
                     {todasCertificadas ? `En operación · ${formatFecha(ruta.fin)}` : `Fecha estimada ${formatFecha(ruta.fin)} · ${formatSemanas(ruta.diasTotal)}${ruta.requiereDiscovery ? ' + Discovery' : ''}`}
                   </span>
                 </div>
@@ -1523,7 +1523,7 @@ export default function RutaImplementacion({ proceso }: { proceso: ProcesoImplem
       )}
 
       {/* Leyenda de estados de fase */}
-      <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[10.5px] text-aion-muted">
+      <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-etiqueta text-aion-muted">
         {(Object.keys(ESTADO_CAPA) as EstadoCapa[]).map((k) => {
           const d = ESTADO_CAPA[k]
           return (

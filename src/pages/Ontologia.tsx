@@ -120,7 +120,7 @@ function OrigenTag({ origen }: { origen: Origen }) {
 
 function LeyendaOrigen() {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-aion-muted">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-etiqueta text-aion-muted">
       {(Object.keys(ORIGEN_INFO) as Origen[]).map((o) => (
         <span key={o} className="inline-flex items-center gap-1.5">
           <span className={cn('w-2 h-2 rounded-full', ORIGEN_INFO[o].dot)} />
@@ -135,7 +135,7 @@ function Panel({ titulo, icono: Icono, derecha, children }: { titulo: string; ic
   return (
     <div className="bg-white rounded-xl shadow-card border border-aion-line overflow-hidden">
       <div className="px-5 py-3 bg-slate-50 border-b border-aion-line flex items-center justify-between gap-3 flex-wrap">
-        <h3 className="font-semibold text-aion-ink text-sm flex items-center gap-2">
+        <h3 className="font-semibold text-aion-ink text-etiqueta-fuerte flex items-center gap-2">
           {Icono && <Icono className="w-4 h-4 text-aion-muted" />}
           {titulo}
         </h3>
@@ -147,7 +147,7 @@ function Panel({ titulo, icono: Icono, derecha, children }: { titulo: string; ic
 }
 
 const PBadge = ({ p }: { p: number | number[] }) => (
-  <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-aion-muted">{Array.isArray(p) ? `P${p.join('–P')}` : `P${p}`}</span>
+  <span className="font-mono text-etiqueta px-1.5 py-0.5 rounded bg-slate-100 text-aion-muted">{Array.isArray(p) ? `P${p.join('–P')}` : `P${p}`}</span>
 )
 
 // ---------------------------------------------------------------------------
@@ -360,7 +360,7 @@ function TabEntidades() {
   return (
     <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-4">
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <p className="text-sm text-aion-muted max-w-3xl">
+        <p className="text-etiqueta-fuerte text-aion-muted max-w-3xl">
           La <b className="text-aion-ink">Operación</b> es la unidad de trabajo; el resto son sus partes. Cada campo indica si sale del insumo, es un supuesto de diseño o existe solo en la operación simulada (los valores concretos —clientes, tarifas, teléfonos— son siempre ficticios).
         </p>
         <LeyendaOrigen />
@@ -379,19 +379,19 @@ function TabEntidades() {
                     <OrigenTag key={o} origen={o} />
                   ))}
                 </div>
-                <p className="text-[11.5px] text-aion-muted mt-0.5">{e.desc}</p>
+                <p className="text-etiqueta text-aion-muted mt-0.5">{e.desc}</p>
               </div>
             </div>
             <ul className={cn('gap-x-4 gap-y-1.5', e.name === 'Operación' ? 'grid grid-cols-1 lg:grid-cols-2' : 'space-y-1.5')}>
               {e.campos.map((c) => (
-                <li key={c.n} className="flex items-start gap-1.5 text-xs">
+                <li key={c.n} className="flex items-start gap-1.5 text-etiqueta">
                   <span className={cn('w-1.5 h-1.5 rounded-full shrink-0 mt-1.5', ORIGEN_INFO[c.o].dot)} title={ORIGEN_INFO[c.o].label} />
-                  <code className="text-[11px] bg-slate-50 px-1.5 py-0.5 rounded font-mono text-slate-700 shrink-0">{c.n}</code>
-                  <span className="text-[11px] text-aion-muted leading-snug pt-0.5">{c.t}</span>
+                  <code className="text-etiqueta bg-slate-50 px-1.5 py-0.5 rounded font-mono text-slate-700 shrink-0">{c.n}</code>
+                  <span className="text-etiqueta text-aion-muted leading-snug pt-0.5">{c.t}</span>
                 </li>
               ))}
             </ul>
-            {e.nota && <p className="text-[11px] text-aion-muted mt-3 pt-3 border-t border-slate-100">{e.nota}</p>}
+            {e.nota && <p className="text-etiqueta text-aion-muted mt-3 pt-3 border-t border-slate-100">{e.nota}</p>}
           </motion.div>
         ))}
       </div>
@@ -484,7 +484,7 @@ function TabRelaciones() {
 
   return (
     <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-6">
-      <p className="text-sm text-aion-muted max-w-4xl">
+      <p className="text-etiqueta-fuerte text-aion-muted max-w-4xl">
         La relación central del modelo es <b className="text-aion-ink">Novedad → Categoría de decisión → Agente que la levanta → Quién decide</b>. El insumo distingue informar de decidir (P43); la categoría intermedia «asistido» y el reparto por agente son lecturas del simulador.
       </p>
 
@@ -497,7 +497,7 @@ function TabRelaciones() {
               <button
                 key={c}
                 onClick={() => setFiltro(c)}
-                className={cn('px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors', filtro === c ? 'bg-aion-ink text-white border-aion-ink' : 'bg-white text-aion-muted border-aion-line hover:text-aion-ink')}
+                className={cn('px-2.5 py-1 rounded-full text-etiqueta font-semibold border transition-colors', filtro === c ? 'bg-aion-ink text-white border-aion-ink' : 'bg-white text-aion-muted border-aion-line hover:text-aion-ink')}
               >
                 {c === 'todas' ? 'Todas (17)' : CATEGORIA_LABEL[c]}
               </button>
@@ -506,7 +506,7 @@ function TabRelaciones() {
         }
       >
         <div className="overflow-x-auto">
-          <table className="w-full text-xs">
+          <table className="w-full text-etiqueta">
             <thead>
               <tr className="border-b border-aion-line text-aion-muted">
                 <th className="text-left px-4 py-2.5 font-medium">Excepción o novedad</th>
@@ -523,7 +523,7 @@ function TabRelaciones() {
                 <tr key={r.tipo} className="border-b border-slate-50 hover:bg-slate-50/60 align-top">
                   <td className="px-4 py-2.5 text-aion-ink">
                     <span className="font-medium">{r.nombre}</span>
-                    {r.nota && <span className="block text-[10.5px] text-aion-muted mt-0.5">{r.nota}</span>}
+                    {r.nota && <span className="block text-etiqueta text-aion-muted mt-0.5">{r.nota}</span>}
                   </td>
                   <td className="px-3 py-2.5">
                     <div className="flex flex-wrap gap-1">
@@ -537,16 +537,16 @@ function TabRelaciones() {
                   </td>
                   <td className="px-3 py-2.5 text-aion-muted whitespace-nowrap">{r.agente}</td>
                   <td className="px-3 py-2.5 text-aion-ink font-medium whitespace-nowrap">{r.decide}</td>
-                  <td className="px-3 py-2.5 font-mono text-[11px] text-aion-ink whitespace-nowrap">
+                  <td className="px-3 py-2.5 font-mono text-etiqueta text-aion-ink whitespace-nowrap">
                     {r.regla} <PBadge p={r.p} />
                   </td>
-                  <td className="px-3 py-2.5 font-mono text-[10.5px] text-aion-muted whitespace-nowrap">{r.politica}</td>
+                  <td className="px-3 py-2.5 font-mono text-etiqueta text-aion-muted whitespace-nowrap">{r.politica}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="px-5 py-2.5 text-[11px] text-aion-muted border-t border-aion-line">
+        <p className="px-5 py-2.5 text-etiqueta text-aion-muted border-t border-aion-line">
           La columna «Quién decide» sale de la categoría: <b>automático</b> lo gestiona el agente (informar, confirmar, solicitar actualización); <b>asistido</b> el agente registra y propone, y el coordinador decide en la Mesa; <b>humano</b> requiere al responsable (P43).
         </p>
       </Panel>
@@ -560,27 +560,27 @@ function TabRelaciones() {
           {(['automatico', 'asistido', 'humano'] as CategoriaDecision[]).map((c, i) => (
             <span key={c} className="flex items-center gap-3">
               {i > 0 && <ArrowRight className="w-4 h-4 text-slate-300" />}
-              <span className={cn('px-4 py-2.5 rounded-xl text-sm font-semibold border-2 text-center min-w-[200px]', c === 'automatico' ? 'border-catA/30 bg-catA-light text-catA-dark' : c === 'asistido' ? 'border-catC/30 bg-catC-light text-catC-dark' : 'border-catD/30 bg-catD-light text-catD-dark')}>
+              <span className={cn('px-4 py-2.5 rounded-xl text-etiqueta-fuerte font-semibold border-2 text-center min-w-[200px]', c === 'automatico' ? 'border-catA/30 bg-catA-light text-catA-dark' : c === 'asistido' ? 'border-catC/30 bg-catC-light text-catC-dark' : 'border-catD/30 bg-catD-light text-catD-dark')}>
                 {CATEGORIA_LABEL[c]} → {DECIDE[c]}
-                <span className="block text-[10.5px] font-normal opacity-80 mt-0.5">{CATEGORIA_DEF[c].ejemplos}</span>
+                <span className="block text-etiqueta font-normal opacity-80 mt-0.5">{CATEGORIA_DEF[c].ejemplos}</span>
               </span>
             </span>
           ))}
         </div>
-        <p className="text-xs text-aion-muted text-center mt-4">
+        <p className="text-etiqueta text-aion-muted text-center mt-4">
           Cada paso hacia la derecha suma control humano. El interruptor «Selección automática» (R09) mueve la selección de proveedor entre la plataforma y el coordinador.
         </p>
       </div>
 
-      <Panel titulo="Matriz roles × etapas del flujo" icono={Users} derecha={<span className="text-[11px] text-aion-muted">● conduce / participa · ◆ decide</span>}>
+      <Panel titulo="Matriz roles × etapas del flujo" icono={Users} derecha={<span className="text-etiqueta text-aion-muted">● conduce / participa · ◆ decide</span>}>
         <div className="overflow-x-auto">
-          <table className="w-full text-xs">
+          <table className="w-full text-etiqueta">
             <thead>
               <tr className="border-b border-aion-line">
                 <th className="text-left px-4 py-2 font-medium text-aion-muted min-w-[210px]">Rol o actor</th>
                 {ETAPAS_FLUJO.map((e) => (
                   <th key={e} className="px-1 py-2 text-center" title={ETAPA_LABEL[e]}>
-                    <span className="inline-flex w-6 h-6 rounded-full items-center justify-center text-[10px] font-bold text-white" style={{ backgroundColor: BLOQUE_COLOR[ETAPA_BLOQUE[e]].color }}>
+                    <span className="inline-flex w-6 h-6 rounded-full items-center justify-center text-etiqueta font-bold text-white" style={{ backgroundColor: BLOQUE_COLOR[ETAPA_BLOQUE[e]].color }}>
                       {ETAPA_NUMERO[e]}
                     </span>
                   </th>
@@ -592,14 +592,14 @@ function TabRelaciones() {
                 <tr key={r.nombre} className="border-b border-slate-50 hover:bg-slate-50/60">
                   <td className="px-4 py-2">
                     <span className="font-medium text-aion-ink">{r.nombre}</span>
-                    <span className="block text-[10.5px] text-aion-muted">
+                    <span className="block text-etiqueta text-aion-muted">
                       {r.nota} · {r.fuente === 'lectura' ? 'lectura de diseño' : 'derivado de las plantillas'}
                     </span>
                   </td>
                   {ETAPAS_FLUJO.map((e) => {
                     const m = r.marca(e)
                     return (
-                      <td key={e} className="px-1 py-2 text-center text-[13px]">
+                      <td key={e} className="px-1 py-2 text-center text-etiqueta">
                         {m === 'decide' ? <span className="text-catC-dark">◆</span> : m ? <span style={{ color: BLOQUE_COLOR[ETAPA_BLOQUE[e]].color }}>●</span> : <span className="text-slate-200">·</span>}
                       </td>
                     )
@@ -609,7 +609,7 @@ function TabRelaciones() {
             </tbody>
           </table>
         </div>
-        <div className="px-5 py-3 border-t border-aion-line flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-aion-muted">
+        <div className="px-5 py-3 border-t border-aion-line flex flex-wrap gap-x-4 gap-y-1 text-etiqueta text-aion-muted">
           {FLUJO_ETAPAS.map((e) => (
             <span key={e.id}>
               <b className="text-aion-ink">{e.numero}</b> {e.corto}
@@ -623,9 +623,9 @@ function TabRelaciones() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
           {RELACIONES_ENTIDADES.map((r, i) => (
             <motion.div key={i} variants={itemVariants} className="bg-white rounded-lg p-3 text-center border border-aion-line">
-              <span className="font-mono text-[11px] text-captura font-semibold block">{r.a}</span>
-              <span className="block text-[10.5px] text-aion-muted my-0.5">{r.rel}</span>
-              <span className="font-mono text-[11px] text-aion-ink font-semibold block">{r.b}</span>
+              <span className="font-mono text-etiqueta text-captura font-semibold block">{r.a}</span>
+              <span className="block text-etiqueta text-aion-muted my-0.5">{r.rel}</span>
+              <span className="font-mono text-etiqueta text-aion-ink font-semibold block">{r.b}</span>
             </motion.div>
           ))}
         </div>
@@ -716,18 +716,18 @@ function TabTaxonomias() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             {CANALES_DEF.map((c) => (
               <div key={c.id} className="rounded-lg p-3 border border-aion-line">
-                <p className="text-xs font-semibold flex items-center gap-2" style={{ color: CANAL_INFO[c.id].color }}>
+                <p className="text-etiqueta font-semibold flex items-center gap-2" style={{ color: CANAL_INFO[c.id].color }}>
                   {c.nombre} <PBadge p={c.p} />
                 </p>
-                <p className="text-[11px] text-aion-muted mt-1">{c.descripcion}</p>
+                <p className="text-etiqueta text-aion-muted mt-1">{c.descripcion}</p>
               </div>
             ))}
           </div>
           <div>
-            <p className="text-[11px] font-semibold text-aion-ink mb-1.5">Datos mínimos de la solicitud (9) <PBadge p={3} /></p>
+            <p className="text-etiqueta font-semibold text-aion-ink mb-1.5">Datos mínimos de la solicitud (9) <PBadge p={3} /></p>
             <Chips>
               {DATOS_MINIMOS.map((d) => (
-                <span key={d} className="px-2.5 py-1 text-xs rounded-full bg-captura-light text-captura-dark font-medium">
+                <span key={d} className="px-2.5 py-1 text-etiqueta rounded-full bg-captura-light text-captura-dark font-medium">
                   {d}
                 </span>
               ))}
@@ -745,23 +745,23 @@ function TabTaxonomias() {
             const etapas = FLUJO_ETAPAS.filter((e) => e.bloque === b.id)
             return (
               <div key={b.id} className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-3">
-                <span className="text-xs font-semibold sm:min-w-[210px] pt-1" style={{ color: b.color }}>
+                <span className="text-etiqueta font-semibold sm:min-w-[210px] pt-1" style={{ color: b.color }}>
                   {b.nombre}
                 </span>
                 <Chips>
                   {etapas.map((e) => (
-                    <span key={e.id} className="px-2.5 py-1 text-xs rounded-full font-medium" style={{ backgroundColor: b.colorBg, color: b.color }} title={`${e.nombre} · ${e.agente}`}>
+                    <span key={e.id} className="px-2.5 py-1 text-etiqueta rounded-full font-medium" style={{ backgroundColor: b.colorBg, color: b.color }} title={`${e.nombre} · ${e.agente}`}>
                       [{e.numero}] {e.nombre}
                     </span>
                   ))}
                   {b.id === 'Novedad' &&
                     (['EsperaDatos', 'Escalada', 'Cancelada'] as EtapaOperacion[]).map((e) => (
-                      <span key={e} className="px-2.5 py-1 text-xs rounded-full font-medium" style={{ backgroundColor: b.colorBg, color: b.color }}>
+                      <span key={e} className="px-2.5 py-1 text-etiqueta rounded-full font-medium" style={{ backgroundColor: b.colorBg, color: b.color }}>
                         {ETAPA_LABEL[e]}
                       </span>
                     ))}
                   {b.id === 'Cierre' && (
-                    <span className="px-2.5 py-1 text-xs rounded-full font-medium" style={{ backgroundColor: b.colorBg, color: b.color }}>
+                    <span className="px-2.5 py-1 text-etiqueta rounded-full font-medium" style={{ backgroundColor: b.colorBg, color: b.color }}>
                       Cerrada
                     </span>
                   )}
@@ -769,7 +769,7 @@ function TabTaxonomias() {
               </div>
             )
           })}
-          <p className="text-[11px] text-aion-muted">Las 17 etapas salen del documento; la agrupación en bloques de color y los estados EsperaDatos, Escalada y Cancelada son del simulador.</p>
+          <p className="text-etiqueta text-aion-muted">Las 17 etapas salen del documento; la agrupación en bloques de color y los estados EsperaDatos, Escalada y Cancelada son del simulador.</p>
         </div>
       ),
     },
@@ -787,9 +787,9 @@ function TabTaxonomias() {
                   <PBadge p={d.p} />
                   {d.supuesto && <SupuestoTag />}
                 </div>
-                <p className="text-xs font-semibold text-aion-ink">{d.nombre}</p>
-                <p className="text-[11px] text-aion-muted">{d.descripcion}</p>
-                <p className="text-[11px] text-aion-muted">
+                <p className="text-etiqueta font-semibold text-aion-ink">{d.nombre}</p>
+                <p className="text-etiqueta text-aion-muted">{d.descripcion}</p>
+                <p className="text-etiqueta text-aion-muted">
                   <b className="text-aion-ink">Decide:</b> {DECIDE[c]}
                 </p>
               </div>
@@ -810,8 +810,8 @@ function TabTaxonomias() {
               </span>
               <Chips>
                 {FILAS_EXCEPCION.filter((x) => x.categoria === c).map((x) => (
-                  <span key={x.tipo} className="px-2.5 py-1 text-xs rounded-full font-medium bg-slate-100 text-aion-ink" title={x.tipo}>
-                    {x.nombre} <span className="font-mono text-[10px] text-aion-muted">{x.regla}</span>
+                  <span key={x.tipo} className="px-2.5 py-1 text-etiqueta rounded-full font-medium bg-slate-100 text-aion-ink" title={x.tipo}>
+                    {x.nombre} <span className="font-mono text-etiqueta text-aion-muted">{x.regla}</span>
                   </span>
                 ))}
               </Chips>
@@ -828,7 +828,7 @@ function TabTaxonomias() {
           {(Object.keys(EVENTOS) as NombreEvento[]).map((n) => {
             const b = BLOQUES.find((x) => x.id === EVENTOS[n].bloque)
             return (
-              <div key={n} className="flex items-center gap-2 text-xs">
+              <div key={n} className="flex items-center gap-2 text-etiqueta">
                 <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: b?.color }} />
                 <span className="font-mono font-semibold text-aion-ink w-[210px] shrink-0">{n}</span>
                 <span className="text-aion-muted">{EVENTOS[n].donde}</span>
@@ -843,7 +843,7 @@ function TabTaxonomias() {
       origen: ['insumo', 'supuesto'],
       render: () => (
         <div className="overflow-x-auto -mx-5 -my-5">
-          <table className="w-full text-xs">
+          <table className="w-full text-etiqueta">
             <thead>
               <tr className="border-b border-aion-line text-aion-muted">
                 <th className="text-left px-5 py-2 font-medium">Objetivo</th>
@@ -875,7 +875,7 @@ function TabTaxonomias() {
             {(Object.keys(RESULTADOS) as ResultadoLlamada[]).map((r) => (
               <div key={r} className="flex items-start gap-2.5">
                 <span className={cn('badge-compact font-mono shrink-0', RESULTADOS[r].clase)}>{r}</span>
-                <span className="text-[11px] text-aion-muted">{RESULTADOS[r].desc}</span>
+                <span className="text-etiqueta text-aion-muted">{RESULTADOS[r].desc}</span>
               </div>
             ))}
           </div>
@@ -883,7 +883,7 @@ function TabTaxonomias() {
             {(Object.keys(ESTADOS_OFERTA) as EstadoOferta[]).map((r) => (
               <div key={r} className="flex items-start gap-2.5">
                 <span className={cn('badge-compact font-mono shrink-0', ESTADOS_OFERTA[r].clase)}>{r}</span>
-                <span className="text-[11px] text-aion-muted">{ESTADOS_OFERTA[r].desc}</span>
+                <span className="text-etiqueta text-aion-muted">{ESTADOS_OFERTA[r].desc}</span>
               </div>
             ))}
           </div>
@@ -897,12 +897,12 @@ function TabTaxonomias() {
         <div className="space-y-2">
           <Chips>
             {VEHICULOS.map((v) => (
-              <span key={v} className="px-2.5 py-1 text-xs rounded-full font-medium bg-comunicacion-light text-comunicacion-dark">
+              <span key={v} className="px-2.5 py-1 text-etiqueta rounded-full font-medium bg-comunicacion-light text-comunicacion-dark">
                 {v} · {TRANSPORTADORES.filter((t) => t.flota.includes(v)).length} transportadores
               </span>
             ))}
           </Chips>
-          <p className="text-[11px] text-aion-muted">El documento pide «características del vehículo» (P3); la lista de tipos y su relación con el peso son parámetros de ejemplo.</p>
+          <p className="text-etiqueta text-aion-muted">El documento pide «características del vehículo» (P3); la lista de tipos y su relación con el peso son parámetros de ejemplo.</p>
         </div>
       ),
     },
@@ -918,16 +918,16 @@ function TabTaxonomias() {
                 <PBadge p={s.p} />
                 {s.supuesto && <SupuestoTag />}
               </div>
-              <p className="text-[11px] text-aion-muted mt-2">{s.descripcion}</p>
+              <p className="text-etiqueta text-aion-muted mt-2">{s.descripcion}</p>
             </div>
           ))}
           <div className="border border-aion-line rounded-lg p-3">
             <div className="flex items-center gap-2"><EtapaBadge etapa="EsperaDatos" /><SupuestoTag /></div>
-            <p className="text-[11px] text-aion-muted mt-2">La operación espera que el cliente complete datos; el agente programa una gestión posterior (R02).</p>
+            <p className="text-etiqueta text-aion-muted mt-2">La operación espera que el cliente complete datos; el agente programa una gestión posterior (R02).</p>
           </div>
           <div className="border border-aion-line rounded-lg p-3">
             <div className="flex items-center gap-2"><EtapaBadge etapa="Escalada" /><SupuestoTag /></div>
-            <p className="text-[11px] text-aion-muted mt-2">La operación espera una decisión del coordinador o del responsable en la Mesa del coordinador.</p>
+            <p className="text-etiqueta text-aion-muted mt-2">La operación espera una decisión del coordinador o del responsable en la Mesa del coordinador.</p>
           </div>
         </div>
       ),
@@ -965,11 +965,11 @@ function CajaEstado({ etapa }: { etapa: EtapaFlujo }) {
   const agente = ETAPA_POR_ID[etapa].agente.replace('Agente de ', 'IA · ')
   return (
     <div className="flex flex-col items-center px-3 py-2.5 rounded-xl border-2 min-w-[108px]" style={{ borderColor: `${b.color}55`, backgroundColor: b.bg }}>
-      <span className="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold text-white mb-1" style={{ backgroundColor: b.color }}>
+      <span className="w-6 h-6 rounded-full flex items-center justify-center text-etiqueta font-bold text-white mb-1" style={{ backgroundColor: b.color }}>
         {ETAPA_NUMERO[etapa]}
       </span>
-      <span className="text-[11px] font-semibold text-aion-ink text-center leading-tight">{ETAPA_LABEL_CORTO[etapa]}</span>
-      <span className="text-[10px] mt-0.5" style={{ color: b.color }}>
+      <span className="text-etiqueta font-semibold text-aion-ink text-center leading-tight">{ETAPA_LABEL_CORTO[etapa]}</span>
+      <span className="text-etiqueta mt-0.5" style={{ color: b.color }}>
         {agente}
       </span>
     </div>
@@ -1116,27 +1116,27 @@ function TabMaquinaEstados() {
   const transiciones = useMemo(() => derivarTransiciones(), [])
   return (
     <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-5">
-      <p className="text-sm text-aion-muted max-w-4xl">
+      <p className="text-etiqueta-fuerte text-aion-muted max-w-4xl">
         El ciclo de vida de una operación es una máquina de estados: <b className="text-aion-ink">17 etapas</b> en línea, dos estados de espera (<b>EsperaDatos</b>, <b>Escalada</b>) y dos de fin (<b>Cerrada</b>, <b>Cancelada</b>). Las 17 etapas salen del documento; las esperas y la cancelación son del simulador.
       </p>
 
       <div className="bg-white rounded-xl shadow-card border border-aion-line p-6 overflow-x-auto space-y-4">
         <Fila etapas={ETAPAS_FLUJO.slice(0, 7)} />
-        <div className="flex items-center gap-2 text-[11px] text-aion-muted"><ArrowRight className="w-3.5 h-3.5" /> continúa abajo</div>
+        <div className="flex items-center gap-2 text-etiqueta text-aion-muted"><ArrowRight className="w-3.5 h-3.5" /> continúa abajo</div>
         <Fila etapas={ETAPAS_FLUJO.slice(7, 13)} />
-        <div className="flex items-center gap-2 text-[11px] text-aion-muted"><ArrowRight className="w-3.5 h-3.5" /> continúa abajo</div>
+        <div className="flex items-center gap-2 text-etiqueta text-aion-muted"><ArrowRight className="w-3.5 h-3.5" /> continúa abajo</div>
         <div className="flex flex-wrap items-center gap-2 min-w-max">
           <Fila etapas={ETAPAS_FLUJO.slice(13)} />
           <Conector color="#059669" />
           <div className="flex flex-col items-center px-3.5 py-2.5 rounded-xl border-2 border-success/40 bg-success-light min-w-[108px]">
             <span className="w-6 h-6 rounded-full bg-success flex items-center justify-center text-white mb-1"><ShieldCheck className="w-3.5 h-3.5" /></span>
-            <span className="text-[11px] font-semibold text-aion-ink">Cerrada</span>
-            <span className="text-[10px] text-success mt-0.5">fin</span>
+            <span className="text-etiqueta font-semibold text-aion-ink">Cerrada</span>
+            <span className="text-etiqueta text-success mt-0.5">fin</span>
           </div>
         </div>
         <div className="flex flex-wrap gap-x-4 gap-y-1 pt-2 border-t border-slate-100">
           {BLOQUES.slice(0, 5).map((b) => (
-            <span key={b.id} className="inline-flex items-center gap-1.5 text-[11px] text-aion-muted">
+            <span key={b.id} className="inline-flex items-center gap-1.5 text-etiqueta text-aion-muted">
               <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: b.color }} />
               {b.nombre}
             </span>
@@ -1148,22 +1148,22 @@ function TabMaquinaEstados() {
         <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start gap-3">
           <Hourglass className="w-5 h-5 text-slate-500 shrink-0 mt-0.5" />
           <div>
-            <p className="text-sm font-semibold text-slate-700">EsperaDatos</p>
-            <p className="text-xs text-aion-muted mt-1">Entra solo desde Validación cuando faltan datos. Un nuevo contacto la resuelve (o reintenta si no contestan) y la operación sigue a Planeación.</p>
+            <p className="text-etiqueta-fuerte font-semibold text-slate-700">EsperaDatos</p>
+            <p className="text-etiqueta text-aion-muted mt-1">Entra solo desde Validación cuando faltan datos. Un nuevo contacto la resuelve (o reintenta si no contestan) y la operación sigue a Planeación.</p>
           </div>
         </div>
         <div className="bg-catC-light border border-catC/25 rounded-xl p-4 flex items-start gap-3">
           <UserCheck className="w-5 h-5 text-catC-dark shrink-0 mt-0.5" />
           <div>
-            <p className="text-sm font-semibold text-catC-dark">Escalada</p>
-            <p className="text-xs text-aion-muted mt-1">Entra desde cualquier etapa con una novedad asistida o humana. Espera la decisión en la Mesa del coordinador; la decisión vuelve como evento y la etapa continúa, retrocede o se cancela.</p>
+            <p className="text-etiqueta-fuerte font-semibold text-catC-dark">Escalada</p>
+            <p className="text-etiqueta text-aion-muted mt-1">Entra desde cualquier etapa con una novedad asistida o humana. Espera la decisión en la Mesa del coordinador; la decisión vuelve como evento y la etapa continúa, retrocede o se cancela.</p>
           </div>
         </div>
         <div className="bg-catD-light border border-catD/25 rounded-xl p-4 flex items-start gap-3">
           <CircleX className="w-5 h-5 text-catD-dark shrink-0 mt-0.5" />
           <div>
-            <p className="text-sm font-semibold text-catD-dark">Cancelada</p>
-            <p className="text-xs text-aion-muted mt-1">Se alcanza solo por decisión del responsable (R28); registra la causa. Estado final supuesto: el documento solo nombra «cancelar un servicio».</p>
+            <p className="text-etiqueta-fuerte font-semibold text-catD-dark">Cancelada</p>
+            <p className="text-etiqueta text-aion-muted mt-1">Se alcanza solo por decisión del responsable (R28); registra la causa. Estado final supuesto: el documento solo nombra «cancelar un servicio».</p>
           </div>
         </div>
       </div>
@@ -1173,8 +1173,8 @@ function TabMaquinaEstados() {
           {BIFURCACIONES.map((b) => (
             <div key={b.titulo} className="border border-aion-line rounded-lg p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-semibold text-aion-ink">{b.titulo}</p>
-                <span className="font-mono text-[10.5px] text-aion-muted">{b.regla}</span>
+                <p className="text-etiqueta-fuerte font-semibold text-aion-ink">{b.titulo}</p>
+                <span className="font-mono text-etiqueta text-aion-muted">{b.regla}</span>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
                 {b.pasos.map((p, i) => (
@@ -1184,15 +1184,15 @@ function TabMaquinaEstados() {
                   </span>
                 ))}
               </div>
-              <p className="text-[11px] text-aion-muted">{b.nota}</p>
+              <p className="text-etiqueta text-aion-muted">{b.nota}</p>
             </div>
           ))}
         </div>
       </Panel>
 
-      <Panel titulo="Tabla de transiciones derivada de las plantillas de excepción" icono={Route} derecha={<span className="text-[11px] text-aion-muted">efectos leídos de una operación de ejemplo</span>}>
+      <Panel titulo="Tabla de transiciones derivada de las plantillas de excepción" icono={Route} derecha={<span className="text-etiqueta text-aion-muted">efectos leídos de una operación de ejemplo</span>}>
         <div className="overflow-x-auto">
-          <table className="w-full text-xs">
+          <table className="w-full text-etiqueta">
             <thead>
               <tr className="border-b border-aion-line text-aion-muted">
                 <th className="text-left px-4 py-2.5 font-medium">Novedad</th>
@@ -1237,14 +1237,14 @@ function TabMaquinaEstados() {
             </tbody>
           </table>
         </div>
-        <p className="px-5 py-2.5 text-[11px] text-aion-muted border-t border-aion-line">
+        <p className="px-5 py-2.5 text-etiqueta text-aion-muted border-t border-aion-line">
           Letras A–D = alternativas que el agente propone (supuesto). «Continúa» completa la etapa de origen y avanza a la siguiente; «Vuelve» reabre una etapa anterior (por ejemplo, Búsqueda descarta las ofertas); «Cancelada» exige causa. Decisiones posibles de la persona: autorizar, elegir otra alternativa, rechazar o cancelar.
         </p>
       </Panel>
 
       <div className="bg-aion-ink rounded-xl p-4 flex items-center gap-3">
         <Radar className="w-5 h-5 text-aion-accent shrink-0" />
-        <p className="text-xs text-white/85">
+        <p className="text-etiqueta text-white/85">
           <b className="text-aion-accent">Cada transición deja evento y traza.</b> Los nombres de evento son un supuesto de diseño; el documento exige un historial cronológico que permita reconstruir lo ocurrido (P40).
         </p>
       </div>
@@ -1279,7 +1279,7 @@ function TabReglas() {
   return (
     <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-6">
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <p className="text-sm text-aion-muted max-w-3xl">
+        <p className="text-etiqueta-fuerte text-aion-muted max-w-3xl">
           Las {REGLAS.length} reglas son frases del documento con su párrafo de origen; los códigos <span className="font-mono">Rnn</span> y <span className="font-mono">POL-XX-nn</span> son propios del simulador.
         </p>
         <label className="relative">
@@ -1288,7 +1288,7 @@ function TabReglas() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Buscar regla, política o tema"
-            className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-aion-line bg-white w-64 focus:outline-none focus:border-captura"
+            className="pl-8 pr-3 py-1.5 text-etiqueta rounded-lg border border-aion-line bg-white w-64 focus:outline-none focus:border-captura"
           />
         </label>
       </div>
@@ -1297,11 +1297,11 @@ function TabReglas() {
         {reglas.map((r) => (
           <motion.div key={r.id} variants={itemVariants} className="bg-white rounded-xl shadow-card border border-aion-line p-4">
             <div className="flex items-start gap-4">
-              <div className="p-2 rounded-lg bg-captura-light shrink-0 h-fit font-mono text-xs font-bold text-captura min-w-[44px] text-center">{r.id}</div>
+              <div className="p-2 rounded-lg bg-captura-light shrink-0 h-fit font-mono text-etiqueta font-bold text-captura min-w-[44px] text-center">{r.id}</div>
               <div className="min-w-0 flex-1 space-y-2">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-sm font-semibold text-aion-ink">{r.tema}</span>
-                  <span className="font-mono text-[10.5px] px-1.5 py-0.5 rounded bg-slate-100 text-aion-ink">{r.politica}</span>
+                  <span className="text-etiqueta-fuerte font-semibold text-aion-ink">{r.tema}</span>
+                  <span className="font-mono text-etiqueta px-1.5 py-0.5 rounded bg-slate-100 text-aion-ink">{r.politica}</span>
                   <PBadge p={r.p} />
                   {r.etapas.length === 0 ? (
                     <span className="badge-compact bg-slate-100 text-slate-600 border border-slate-200">transversal</span>
@@ -1309,16 +1309,16 @@ function TabReglas() {
                     r.etapas.map((e) => <EtapaBadge key={e} etapa={e} />)
                   )}
                 </div>
-                <p className="text-xs text-aion-muted">{r.texto}</p>
+                <p className="text-etiqueta text-aion-muted">{r.texto}</p>
                 <details className="group">
-                  <summary className="text-[11px] text-captura cursor-pointer select-none">Párrafo de origen (P{r.p})</summary>
-                  <p className="mt-2 text-[11.5px] text-aion-muted leading-relaxed bg-slate-50 border border-slate-100 rounded-lg p-3">{P(r.p)}</p>
+                  <summary className="text-etiqueta text-captura cursor-pointer select-none">Párrafo de origen (P{r.p})</summary>
+                  <p className="mt-2 text-etiqueta text-aion-muted leading-relaxed bg-slate-50 border border-slate-100 rounded-lg p-3">{P(r.p)}</p>
                 </details>
               </div>
             </div>
           </motion.div>
         ))}
-        {reglas.length === 0 && <p className="text-sm text-aion-muted text-center py-6">Ninguna regla coincide con la búsqueda.</p>}
+        {reglas.length === 0 && <p className="text-etiqueta-fuerte text-aion-muted text-center py-6">Ninguna regla coincide con la búsqueda.</p>}
       </div>
 
       <Panel
@@ -1326,14 +1326,14 @@ function TabReglas() {
         icono={ShieldCheck}
         derecha={<SupuestoTag />}
       >
-        <p className="px-5 py-2.5 text-[11px] text-aion-muted border-b border-slate-50">El documento habla de «parámetros establecidos» sin dar cifras; los valores de abajo son ejemplos del simulador.</p>
+        <p className="px-5 py-2.5 text-etiqueta text-aion-muted border-b border-slate-50">El documento habla de «parámetros establecidos» sin dar cifras; los valores de abajo son ejemplos del simulador.</p>
         <div className="divide-y divide-slate-50">
           {GUARDRAILS.map((g) => (
             <div key={g.id} className="px-5 py-3 flex flex-col lg:flex-row lg:items-start gap-1 lg:gap-4">
-              <span className="text-sm font-bold text-aion-ink lg:min-w-[270px] shrink-0">{g.nombre}</span>
-              <span className="text-sm text-aion-ink font-mono lg:min-w-[220px] shrink-0">{g.valor}</span>
-              <span className="text-xs text-aion-muted flex-1">{g.descripcion}</span>
-              <span className="font-mono text-[10.5px] text-aion-muted shrink-0">{g.regla} · {g.politica}</span>
+              <span className="text-etiqueta-fuerte font-bold text-aion-ink lg:min-w-[270px] shrink-0">{g.nombre}</span>
+              <span className="text-etiqueta-fuerte text-aion-ink font-mono lg:min-w-[220px] shrink-0">{g.valor}</span>
+              <span className="text-etiqueta text-aion-muted flex-1">{g.descripcion}</span>
+              <span className="font-mono text-etiqueta text-aion-muted shrink-0">{g.regla} · {g.politica}</span>
             </div>
           ))}
         </div>
@@ -1345,9 +1345,9 @@ function TabReglas() {
             <div key={g.politica} className="flex items-start gap-2 border border-aion-line rounded-lg p-3">
               <ClipboardList className="w-3.5 h-3.5 text-aion-muted shrink-0 mt-0.5" />
               <div>
-                <p className="font-mono text-xs font-bold text-aion-ink">{g.politica}</p>
-                <p className="text-[11px] text-aion-muted">{[...g.temas].join(' · ')}</p>
-                <p className="font-mono text-[10.5px] text-captura mt-0.5">{g.reglas.join(' · ')}</p>
+                <p className="font-mono text-etiqueta font-bold text-aion-ink">{g.politica}</p>
+                <p className="text-etiqueta text-aion-muted">{[...g.temas].join(' · ')}</p>
+                <p className="font-mono text-etiqueta text-captura mt-0.5">{g.reglas.join(' · ')}</p>
               </div>
             </div>
           ))}
@@ -1355,14 +1355,14 @@ function TabReglas() {
       </Panel>
 
       <div className="bg-white rounded-xl shadow-card border border-aion-line p-5">
-        <p className="text-sm font-semibold text-aion-ink mb-3 flex items-center gap-2 flex-wrap">
+        <p className="text-etiqueta-fuerte font-semibold text-aion-ink mb-3 flex items-center gap-2 flex-wrap">
           Toda decisión o acción automática deja una traza de seis eslabones <SupuestoTag />
         </p>
         <div className="flex flex-wrap items-center gap-2">
           {CADENA_TRAZA.map((t, i) => (
             <span key={t} className="flex items-center gap-2">
               {i > 0 && <ArrowRight className="w-4 h-4 text-slate-400" />}
-              <span className={cn('px-3 py-1.5 rounded-lg text-[12.5px] font-bold', i === CADENA_TRAZA.length - 1 ? 'bg-aion-ink text-white' : 'bg-slate-100 text-aion-ink')}>{t}</span>
+              <span className={cn('px-3 py-1.5 rounded-lg text-etiqueta font-bold', i === CADENA_TRAZA.length - 1 ? 'bg-aion-ink text-white' : 'bg-slate-100 text-aion-ink')}>{t}</span>
             </span>
           ))}
         </div>
@@ -1418,8 +1418,8 @@ function TabGlosario() {
       <div className="bg-white rounded-xl shadow-card border border-aion-line overflow-hidden">
         {GLOSARIO.map((item, i) => (
           <motion.div key={item.termino} variants={itemVariants} className={cn('px-5 py-3.5 flex flex-col sm:flex-row items-start gap-2 sm:gap-4', i < GLOSARIO.length - 1 && 'border-b border-slate-50')}>
-            <span className="text-sm font-bold text-captura sm:min-w-[240px] shrink-0">{item.termino}</span>
-            <span className="text-sm text-aion-muted flex-1">{item.definicion}</span>
+            <span className="text-etiqueta-fuerte font-bold text-captura sm:min-w-[240px] shrink-0">{item.termino}</span>
+            <span className="text-etiqueta-fuerte text-aion-muted flex-1">{item.definicion}</span>
             <span className="flex items-center gap-1.5 shrink-0">
               {item.p && <PBadge p={item.p} />}
               {item.supuesto && <SupuestoTag />}
@@ -1456,8 +1456,8 @@ function TabSupuestos() {
       <Panel titulo="Supuestos de diseño declarados" icono={Lightbulb} derecha={<SupuestoTag />}>
         <ol className="p-5 space-y-2.5">
           {SUPUESTOS_DE_DISENO.map((s, i) => (
-            <motion.li key={i} variants={itemVariants} className="flex items-start gap-3 text-sm text-aion-ink">
-              <span className="w-6 h-6 rounded-full bg-promesa-light text-promesa-dark text-[11px] font-bold flex items-center justify-center shrink-0">{i + 1}</span>
+            <motion.li key={i} variants={itemVariants} className="flex items-start gap-3 text-etiqueta-fuerte text-aion-ink">
+              <span className="w-6 h-6 rounded-full bg-promesa-light text-promesa-dark text-etiqueta font-bold flex items-center justify-center shrink-0">{i + 1}</span>
               <span className="pt-0.5">{s}</span>
             </motion.li>
           ))}
@@ -1466,7 +1466,7 @@ function TabSupuestos() {
 
       <Panel titulo="Qué sale del insumo, qué es supuesto y qué es operación simulada" icono={Layers} derecha={<LeyendaOrigen />}>
         <div className="overflow-x-auto">
-          <table className="w-full text-xs">
+          <table className="w-full text-etiqueta">
             <thead>
               <tr className="border-b border-aion-line">
                 <th className="text-left px-4 py-2.5 font-medium text-aion-muted">Concepto</th>
@@ -1492,8 +1492,8 @@ function TabSupuestos() {
       <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start gap-3">
         <Undo2 className="w-5 h-5 text-slate-500 shrink-0 mt-0.5" />
         <div>
-          <p className="text-sm font-semibold text-slate-700">Fuera de alcance</p>
-          <p className="text-xs text-aion-muted mt-1">{FUERA_DE_ALCANCE}</p>
+          <p className="text-etiqueta-fuerte font-semibold text-slate-700">Fuera de alcance</p>
+          <p className="text-etiqueta text-aion-muted mt-1">{FUERA_DE_ALCANCE}</p>
         </div>
       </div>
 
@@ -1501,14 +1501,14 @@ function TabSupuestos() {
         <div className="p-5 grid grid-cols-1 lg:grid-cols-2 gap-5">
           <Chips>
             {EXPEDIENTE_CONTENIDO.map((c) => (
-              <span key={c} className="px-2.5 py-1 text-xs rounded-full bg-slate-100 text-aion-ink font-medium">
+              <span key={c} className="px-2.5 py-1 text-etiqueta rounded-full bg-slate-100 text-aion-ink font-medium">
                 {c}
               </span>
             ))}
           </Chips>
           <ul className="space-y-1.5">
             {SISTEMAS.map((s) => (
-              <li key={s.id} className="flex items-start gap-2 text-xs">
+              <li key={s.id} className="flex items-start gap-2 text-etiqueta">
                 <Bot className="w-3.5 h-3.5 text-aion-muted shrink-0 mt-0.5" />
                 <span className="text-aion-ink font-medium">{s.nombre}</span>
                 <PBadge p={s.p} />
@@ -1541,11 +1541,11 @@ export default function Ontologia() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-[1440px] mx-auto px-6 pb-12 pt-6 space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-aion-ink">Ontología del dominio</h1>
-        <p className="text-sm text-aion-muted mt-1 max-w-4xl">
+        <h1 className="text-titulo font-bold text-aion-ink">Ontología del dominio</h1>
+        <p className="text-etiqueta-fuerte text-aion-muted mt-1 max-w-4xl">
           Modelo formal de la coordinación logística con agentes de IA: entidades, relaciones (novedad × categoría × agente × decisor), taxonomías, máquina de estados, reglas, glosario y supuestos. Cada elemento indica si sale del insumo, es un supuesto de diseño o pertenece a la operación simulada.
         </p>
-        <div className="flex items-center gap-2 flex-wrap mt-3 text-[11px] text-aion-muted">
+        <div className="flex items-center gap-2 flex-wrap mt-3 text-etiqueta text-aion-muted">
           <span className="badge-compact bg-slate-100">{ENTIDADES.length} entidades</span>
           <span className="badge-compact bg-slate-100">{FLUJO_ETAPAS.length} etapas</span>
           <span className="badge-compact bg-slate-100">{TIPOS_EXCEPCION.length} tipos de excepción</span>
@@ -1559,7 +1559,7 @@ export default function Ontologia() {
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={cn('flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg transition-all', activeTab === tab.key ? 'bg-white text-aion-ink shadow-sm' : 'text-aion-muted hover:text-aion-ink')}
+            className={cn('flex items-center gap-1.5 px-4 py-2 text-etiqueta-fuerte font-medium rounded-lg transition-all', activeTab === tab.key ? 'bg-white text-aion-ink shadow-sm' : 'text-aion-muted hover:text-aion-ink')}
           >
             <tab.icon className="w-4 h-4" />
             {tab.label}

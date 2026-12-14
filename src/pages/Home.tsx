@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { motion } from 'framer-motion'
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts'
+import { TOOLTIP_GRAFICO } from '@/ux-base/graficos'
 import {
   Activity,
   AlertTriangle,
@@ -90,7 +91,7 @@ function prioridadEtapa(o: Operacion): number {
 }
 
 function Vacio({ children }: { children: React.ReactNode }) {
-  return <p className="text-[11px] text-aion-muted text-center py-4">{children}</p>
+  return <p className="text-etiqueta text-aion-muted text-center py-4">{children}</p>
 }
 
 export default function Home() {
@@ -181,9 +182,9 @@ export default function Home() {
       <motion.section variants={containerVariants} initial="hidden" animate="visible">
         <motion.div variants={itemVariants} className="glass-panel rounded-xl p-5 flex items-start justify-between gap-4 flex-wrap">
           <div className="min-w-0 flex-1">
-            <p className="text-[10.5px] font-bold uppercase tracking-widest text-captura mb-1">{DOC_KICKER}</p>
-            <h1 className="text-lg font-bold text-aion-ink leading-snug">{DOC_TITULO}</h1>
-            <p className="text-[12.5px] text-aion-muted mt-1.5 truncate" title={OBJETIVO_TEXTO}>
+            <p className="text-etiqueta font-bold uppercase tracking-widest text-captura mb-1">{DOC_KICKER}</p>
+            <h1 className="text-subtitulo font-bold text-aion-ink leading-snug">{DOC_TITULO}</h1>
+            <p className="text-etiqueta text-aion-muted mt-1.5 truncate" title={OBJETIVO_TEXTO}>
               Agentes de IA que llaman, confirman información, gestionan compromisos, detectan novedades y mantienen sincronizados a todos los participantes.
             </p>
           </div>
@@ -212,24 +213,24 @@ export default function Home() {
               title={def.descripcion}
             >
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-[13px] font-bold text-aion-ink truncate">{def.nombre}</span>
+                <span className="text-etiqueta font-bold text-aion-ink truncate">{def.nombre}</span>
                 <CanalBadge canal={def.id} className="shrink-0" />
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <p className="text-[9.5px] text-aion-muted uppercase tracking-wide">Total</p>
-                  <p className="text-xl font-bold text-aion-ink leading-tight">{m.total}</p>
+                  <p className="text-etiqueta text-aion-muted uppercase tracking-wide">Total</p>
+                  <p className="text-subtitulo font-bold text-aion-ink leading-tight">{m.total}</p>
                 </div>
                 <div>
-                  <p className="text-[9.5px] text-aion-muted uppercase tracking-wide">Activas</p>
-                  <p className="text-xl font-bold leading-tight" style={{ color: def.color }}>{m.activas}</p>
+                  <p className="text-etiqueta text-aion-muted uppercase tracking-wide">Activas</p>
+                  <p className="text-subtitulo font-bold leading-tight" style={{ color: def.color }}>{m.activas}</p>
                 </div>
                 <div>
-                  <p className="text-[9.5px] text-aion-muted uppercase tracking-wide">Escaladas</p>
-                  <p className={cn('text-xl font-bold leading-tight', m.escaladas > 0 ? 'text-catC-dark' : 'text-slate-300')}>{m.escaladas}</p>
+                  <p className="text-etiqueta text-aion-muted uppercase tracking-wide">Escaladas</p>
+                  <p className={cn('text-subtitulo font-bold leading-tight', m.escaladas > 0 ? 'text-catC-dark' : 'text-slate-300')}>{m.escaladas}</p>
                 </div>
               </div>
-              <div className="mt-3 pt-2 border-t border-aion-line flex items-center justify-between text-[10px] text-aion-muted font-mono">
+              <div className="mt-3 pt-2 border-t border-aion-line flex items-center justify-between text-etiqueta text-aion-muted font-mono">
                 <span>{Math.round(m.pctAutomatico)}% automático</span>
                 <span>{m.contactosPorOperacion.toFixed(1).replace(".", ",")} contactos/op.</span>
               </div>
@@ -256,15 +257,15 @@ export default function Home() {
                   <item.icon className={cn('w-4 h-4', item.color)} />
                 </div>
                 {def && (
-                  <span className="flex items-center gap-0.5 text-[9.5px] text-aion-muted font-mono" title={`Mejor cuando es ${def.mejor}`}>
+                  <span className="flex items-center gap-0.5 text-etiqueta text-aion-muted font-mono" title={`Mejor cuando es ${def.mejor}`}>
                     {def.mejor === 'alto' ? <ArrowUp className="w-3 h-3 text-success" /> : <ArrowDown className="w-3 h-3 text-success" />}
                     mejor
                   </span>
                 )}
               </div>
-              <p className="text-[10.5px] text-aion-muted uppercase tracking-wide mb-1 leading-tight min-h-[26px]">{def?.nombre ?? item.id}</p>
-              <p className="text-xl font-bold text-aion-ink">{item.valor}</p>
-              <p className="text-[10px] text-aion-muted mt-0.5 truncate">{item.sub}</p>
+              <p className="text-etiqueta text-aion-muted uppercase tracking-wide mb-1 leading-tight min-h-[26px]">{def?.nombre ?? item.id}</p>
+              <p className="text-subtitulo font-bold text-aion-ink">{item.valor}</p>
+              <p className="text-etiqueta text-aion-muted mt-0.5 truncate">{item.sub}</p>
             </motion.div>
           )
         })}
@@ -284,7 +285,7 @@ export default function Home() {
               {BLOQUES.map((b) => (
                 <span key={b.id} className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full" style={{ backgroundColor: b.color }} />
-                  <span className="text-[10px] text-aion-muted">{b.nombre}</span>
+                  <span className="text-etiqueta text-aion-muted">{b.nombre}</span>
                 </span>
               ))}
             </div>
@@ -295,8 +296,8 @@ export default function Home() {
               const color = BLOQUE_COLOR[ETAPA_BLOQUE[e]].color
               return (
                 <div key={e} className="flex items-center gap-3">
-                  <span className="w-7 text-[10.5px] font-mono text-aion-muted text-right shrink-0">[{ETAPA_NUMERO[e]}]</span>
-                  <span className="w-28 text-[11px] text-aion-muted text-right shrink-0 truncate" title={ETAPA_LABEL[e]}>
+                  <span className="w-7 text-etiqueta font-mono text-aion-muted text-right shrink-0">[{ETAPA_NUMERO[e]}]</span>
+                  <span className="w-28 text-etiqueta text-aion-muted text-right shrink-0 truncate" title={ETAPA_LABEL[e]}>
                     {ETAPA_LABEL_CORTO[e]}
                   </span>
                   <div className="flex-1 h-5 bg-slate-100 rounded-md overflow-hidden relative">
@@ -307,7 +308,7 @@ export default function Home() {
                       animate={{ width: `${(n / maxEtapa) * 100}%` }}
                       transition={{ duration: 0.5, ease: 'easeOut' }}
                     />
-                    <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-aion-ink">{n}</span>
+                    <span className="absolute inset-0 flex items-center justify-center text-etiqueta font-bold text-aion-ink">{n}</span>
                   </div>
                 </div>
               )
@@ -318,8 +319,8 @@ export default function Home() {
               const c = BLOQUE_COLOR[ETAPA_BLOQUE[etapa]]
               return (
                 <div key={etapa} className="rounded-lg border px-3 py-2 text-center" style={{ borderColor: `${c.color}40`, backgroundColor: c.bg }}>
-                  <p className="text-lg font-bold" style={{ color: c.color }}>{conteo.get(etapa) ?? 0}</p>
-                  <p className="text-[10px] text-aion-muted">{nombre}</p>
+                  <p className="text-subtitulo font-bold" style={{ color: c.color }}>{conteo.get(etapa) ?? 0}</p>
+                  <p className="text-etiqueta text-aion-muted">{nombre}</p>
                 </div>
               )
             })}
@@ -328,9 +329,9 @@ export default function Home() {
 
         <motion.div variants={itemVariants} className="space-y-5">
           <div className="glass-panel rounded-xl p-4">
-            <h4 className="text-xs font-semibold text-aion-ink mb-2 uppercase tracking-wide flex items-center justify-between">
+            <h4 className="text-etiqueta font-semibold text-aion-ink mb-2 uppercase tracking-wide flex items-center justify-between">
               <span>Carga por bloque</span>
-              <span className="text-[10px] font-normal normal-case text-aion-muted">{totalActivas} activas</span>
+              <span className="text-etiqueta font-normal normal-case text-aion-muted">{totalActivas} activas</span>
             </h4>
             {porBloque.length > 0 ? (
               <ResponsiveContainer width="100%" height={132}>
@@ -340,26 +341,26 @@ export default function Home() {
                       <Cell key={entry.id} fill={entry.color} />
                     ))}
                   </Pie>
-                  <Tooltip contentStyle={{ borderRadius: 8, border: '1px solid #e4e7ec', fontSize: 12 }} formatter={(value) => [formatNumber(Number(value)), 'Operaciones']} />
+                  <Tooltip {...TOOLTIP_GRAFICO} formatter={(value) => [formatNumber(Number(value)), 'Operaciones']} />
                 </PieChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-[132px] flex items-center justify-center text-xs text-aion-muted">Sin operaciones activas</div>
+              <div className="h-[132px] flex items-center justify-center text-etiqueta text-aion-muted">Sin operaciones activas</div>
             )}
             <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 mt-1">
               {porBloque.map((f) => (
                 <span key={f.id} className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full" style={{ backgroundColor: f.color }} />
-                  <span className="text-[10px] text-aion-muted">{f.name} · {f.value}</span>
+                  <span className="text-etiqueta text-aion-muted">{f.name} · {f.value}</span>
                 </span>
               ))}
             </div>
           </div>
 
           <div className="glass-panel rounded-xl p-4">
-            <h4 className="text-xs font-semibold text-aion-ink mb-3 uppercase tracking-wide flex items-center justify-between">
+            <h4 className="text-etiqueta font-semibold text-aion-ink mb-3 uppercase tracking-wide flex items-center justify-between">
               <span>Excepciones y novedades</span>
-              <span className="text-[10px] font-normal normal-case text-aion-muted">{kpis.conNovedad} activas con novedad</span>
+              <span className="text-etiqueta font-normal normal-case text-aion-muted">{kpis.conNovedad} activas con novedad</span>
             </h4>
             {excepcionesTop.length === 0 ? (
               <Vacio>Sin novedades registradas aún</Vacio>
@@ -368,9 +369,9 @@ export default function Home() {
                 {excepcionesTop.map((d) => (
                   <div key={d.tipo} title={`${d.plantilla.regla} · ${d.plantilla.politica}`}>
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-[11px] text-slate-700 flex-1 truncate">{d.plantilla.nombre}</span>
-                      <CategoriaBadge categoria={d.plantilla.categoriaBase} className="!text-[9.5px] !px-1.5 !py-0" />
-                      <span className="text-[11px] font-mono font-semibold text-aion-ink w-5 text-right">{d.value}</span>
+                      <span className="text-etiqueta text-slate-700 flex-1 truncate">{d.plantilla.nombre}</span>
+                      <CategoriaBadge categoria={d.plantilla.categoriaBase} className="!text-etiqueta !px-1.5 !py-0" />
+                      <span className="text-etiqueta font-mono font-semibold text-aion-ink w-5 text-right">{d.value}</span>
                     </div>
                     <div className="h-1 bg-slate-100 rounded-full overflow-hidden">
                       <div className="h-full rounded-full bg-excepcion/70" style={{ width: `${(d.value / maxExc) * 100}%` }} />
@@ -382,7 +383,7 @@ export default function Home() {
           </div>
 
           <div className="glass-panel rounded-xl p-4">
-            <h4 className="text-xs font-semibold text-aion-ink mb-3 uppercase tracking-wide">Bitácora de eventos</h4>
+            <h4 className="text-etiqueta font-semibold text-aion-ink mb-3 uppercase tracking-wide">Bitácora de eventos</h4>
             <div className="space-y-2 max-h-[240px] overflow-y-auto pr-1">
               {ultimosLogs.length === 0 ? (
                 <Vacio>Inicia la simulación para ver los eventos en marcha</Vacio>
@@ -391,8 +392,8 @@ export default function Home() {
                   <div key={log.id} className="flex items-start gap-2">
                     <span className={cn('w-1.5 h-1.5 rounded-full mt-1.5 shrink-0', colorLog(log))} />
                     <div className="min-w-0">
-                      <p className="text-[11px] text-slate-600 leading-snug line-clamp-2">{log.texto}</p>
-                      <p className="text-[10px] text-aion-muted font-mono">
+                      <p className="text-etiqueta text-slate-600 leading-snug line-clamp-2">{log.texto}</p>
+                      <p className="text-etiqueta text-aion-muted font-mono">
                         {log.evento !== 'Sistema' ? `${log.evento} · ` : ''}
                         {new Date(log.ts).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' })}
                         {log.operacionId && (
@@ -437,7 +438,7 @@ export default function Home() {
                     key={f.id}
                     onClick={() => setFiltro(f.id)}
                     className={cn(
-                      'px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors',
+                      'px-2.5 py-1 rounded-full text-etiqueta font-medium border transition-colors',
                       filtro === f.id ? 'bg-captura text-white border-captura' : 'bg-white text-aion-muted border-aion-line hover:text-captura hover:border-captura/40',
                     )}
                   >
@@ -452,7 +453,7 @@ export default function Home() {
                   value={busqueda}
                   onChange={(e) => setBusqueda(e.target.value)}
                   placeholder="Buscar operación, cliente, ciudad, transportador…"
-                  className="pl-8 pr-7 py-1.5 text-xs border border-aion-line rounded-lg bg-white w-72 focus:outline-none focus:ring-2 focus:ring-captura/20 focus:border-captura transition-all"
+                  className="pl-8 pr-7 py-1.5 text-etiqueta border border-aion-line rounded-lg bg-white w-72 focus:outline-none focus:ring-2 focus:ring-captura/20 focus:border-captura transition-all"
                 />
                 {busqueda && (
                   <button onClick={() => setBusqueda('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-aion-muted hover:text-aion-ink" aria-label="Limpiar búsqueda">
@@ -464,9 +465,9 @@ export default function Home() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-xs">
+            <table className="w-full text-etiqueta">
               <thead>
-                <tr className="border-b border-aion-line bg-slate-50/70 text-[10px] uppercase tracking-wider text-aion-muted">
+                <tr className="border-b border-aion-line bg-slate-50/70 text-etiqueta uppercase tracking-wider text-aion-muted">
                   <th className="text-left px-4 py-2.5 font-semibold">Operación</th>
                   <th className="text-left px-4 py-2.5 font-semibold">Canal</th>
                   <th className="text-left px-4 py-2.5 font-semibold">Cliente</th>
@@ -493,15 +494,15 @@ export default function Home() {
                     const delAgente = o.origen === 'agentes'
                     return (
                       <tr key={o.id} onClick={() => navigate(`/operacion/${o.id}`)} className="border-b border-aion-line hover:bg-captura-light/50 cursor-pointer transition-colors">
-                        <td className="px-4 py-2.5 font-mono text-[11px] text-captura font-medium whitespace-nowrap">{o.id}</td>
+                        <td className="px-4 py-2.5 font-mono text-etiqueta text-captura font-medium whitespace-nowrap">{o.id}</td>
                         <td className="px-4 py-2.5"><CanalBadge canal={o.canal} /></td>
                         <td className="px-4 py-2.5 text-slate-700 max-w-[220px]">
                           <span className="block truncate font-medium">{o.cliente.nombre}</span>
-                          <span className="block truncate text-[10.5px] text-aion-muted font-mono">{o.mercancia.tipo} · {o.mercancia.unidades} und</span>
+                          <span className="block truncate text-etiqueta text-aion-muted font-mono">{o.mercancia.tipo} · {o.mercancia.unidades} und</span>
                         </td>
                         <td className="px-4 py-2.5 text-slate-700 whitespace-nowrap">
                           {o.nodoOrigen.ciudad} <span className="text-aion-muted">→</span> {o.nodoDestino.ciudad}
-                          <span className="block text-[10.5px] text-aion-muted font-mono">{o.distanciaKm} km · {o.vehiculoRequerido}</span>
+                          <span className="block text-etiqueta text-aion-muted font-mono">{o.distanciaKm} km · {o.vehiculoRequerido}</span>
                         </td>
                         <td className="px-4 py-2.5"><EtapaBadge etapa={o.etapa} /></td>
                         <td className="px-4 py-2.5 max-w-[220px]">
@@ -517,29 +518,29 @@ export default function Home() {
                         <td className="px-4 py-2.5 text-slate-700 max-w-[170px]">
                           {o.transportador ? <span className="block truncate">{o.transportador.nombre}</span> : <span className="text-slate-300">sin asignar</span>}
                         </td>
-                        <td className="px-4 py-2.5 font-mono text-[11px] text-aion-muted whitespace-nowrap">{formatDuracion(edadMin)}</td>
+                        <td className="px-4 py-2.5 font-mono text-etiqueta text-aion-muted whitespace-nowrap">{formatDuracion(edadMin)}</td>
                         <td className="px-4 py-2.5">
                           <div className="flex items-center gap-2">
                             <div className="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
                               <div className="h-full rounded-full transition-[width] duration-500" style={{ backgroundColor: color, width: `${o.progreso}%` }} />
                             </div>
-                            <span className="text-[10px] text-aion-muted font-mono">{o.progreso}%</span>
+                            <span className="text-etiqueta text-aion-muted font-mono">{o.progreso}%</span>
                           </div>
                         </td>
                         <td className="px-4 py-2.5" onClick={(e) => e.stopPropagation()}>
                           {confirmando === o.id ? (
                             <div className="flex items-center justify-center gap-1 whitespace-nowrap">
-                              <span className="text-[10.5px] text-error font-medium">¿Cancelar?</span>
+                              <span className="text-etiqueta text-error font-medium">¿Cancelar?</span>
                               <button
                                 onClick={() => {
                                   cancelarOperacion(o.id)
                                   setConfirmando(null)
                                 }}
-                                className="px-2 py-1 rounded-md bg-error text-white text-[10.5px] font-medium hover:opacity-90"
+                                className="px-2 py-1 rounded-md bg-error text-white text-etiqueta font-medium hover:opacity-90"
                               >
                                 Sí
                               </button>
-                              <button onClick={() => setConfirmando(null)} className="px-2 py-1 rounded-md bg-slate-100 text-slate-600 text-[10.5px] font-medium hover:bg-slate-200">
+                              <button onClick={() => setConfirmando(null)} className="px-2 py-1 rounded-md bg-slate-100 text-slate-600 text-etiqueta font-medium hover:bg-slate-200">
                                 No
                               </button>
                             </div>
@@ -551,7 +552,7 @@ export default function Home() {
                               {o.etapa === 'Escalada' ? (
                                 <button
                                   onClick={() => navigate('/coordinador')}
-                                  className="flex items-center gap-1 px-2 py-1 rounded-md bg-catC text-white hover:bg-catC-dark transition-colors text-[10.5px] font-medium"
+                                  className="flex items-center gap-1 px-2 py-1 rounded-md bg-catC text-white hover:bg-catC-dark transition-colors text-etiqueta font-medium"
                                   title="Decidir en la Mesa del coordinador"
                                 >
                                   <UserCheck className="w-3 h-3" />
@@ -586,7 +587,7 @@ export default function Home() {
             </table>
           </div>
           {activas.length > 40 && (
-            <p className="px-4 py-2 text-[10.5px] text-aion-muted border-t border-aion-line flex items-center gap-1.5">
+            <p className="px-4 py-2 text-etiqueta text-aion-muted border-t border-aion-line flex items-center gap-1.5">
               <Timer className="w-3 h-3" />
               Se muestran 40 de {activas.length} operaciones; el Pipeline lista el resto.
             </p>

@@ -54,10 +54,10 @@ import {
   esEtapaFlujo,
   esTerminal,
 } from '@/data/mockData'
+import { EJE_GRAFICO, GRILLA_GRAFICO, LEYENDA_GRAFICO, TOOLTIP_GRAFICO } from '@/ux-base/graficos'
 import { KPIS_INSUMO, KPIS_P, PREGUNTAS_NEGOCIO } from '@/data/procesoData'
 import type { CategoriaDecision, EtapaFlujo, EtapaOperacion, MetricaKPI, Operacion, TipoExcepcion } from '@/types'
 
-const TOOLTIP_STYLE = { borderRadius: 8, border: '1px solid #e4e7ec', fontSize: 12 }
 const CAT_HEX: Record<CategoriaDecision, string> = { automatico: '#64748b', asistido: '#d97706', humano: '#be123c' }
 
 const IDX_SELECCION = ETAPAS_FLUJO.indexOf('Seleccion')
@@ -128,7 +128,7 @@ function HeatCell({ count, max }: { count: number; max: number }) {
         : intensidad < 0.67
           ? 'bg-captura/40 text-aion-ink'
           : 'bg-captura text-white'
-  return <div className={cn('flex items-center justify-center py-1 rounded text-xs font-mono', bg)}>{count}</div>
+  return <div className={cn('flex items-center justify-center py-1 rounded text-etiqueta font-mono', bg)}>{count}</div>
 }
 
 interface ItemLista {
@@ -162,27 +162,27 @@ function PreguntaCard({
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: indice * 0.04 }} className="glass-panel rounded-xl p-4 flex flex-col min-h-[210px]">
       <div className="flex items-start gap-2 mb-2">
-        <span className="w-5 h-5 rounded-full bg-aion-ink text-white text-[10px] font-bold flex items-center justify-center shrink-0">{indice + 1}</span>
-        <p className="text-[12px] font-semibold text-aion-ink leading-snug flex-1">{texto}</p>
+        <span className="w-5 h-5 rounded-full bg-aion-ink text-white text-etiqueta font-bold flex items-center justify-center shrink-0">{indice + 1}</span>
+        <p className="text-etiqueta font-semibold text-aion-ink leading-snug flex-1">{texto}</p>
         <Icono className="w-4 h-4 shrink-0" style={{ color }} />
       </div>
       <div className="flex items-baseline gap-2 mb-2">
-        <span className="text-3xl font-bold" style={{ color }}>{total}</span>
-        <span className="text-[11px] text-aion-muted">{etiquetaTotal}</span>
+        <span className="text-titulo font-bold" style={{ color }}>{total}</span>
+        <span className="text-etiqueta text-aion-muted">{etiquetaTotal}</span>
       </div>
       <div className="space-y-1 flex-1">
         {items.map((it) => (
-          <div key={it.key} className="flex items-center gap-2 text-[11.5px]">
+          <div key={it.key} className="flex items-center gap-2 text-etiqueta">
             {it.id ? (
               <Link to={`/operacion/${it.id}`} className="font-mono text-captura hover:underline shrink-0">{it.id}</Link>
             ) : null}
             <span className="text-aion-ink flex-1 truncate">{it.izq}</span>
-            {it.der && <span className="font-mono text-[10.5px] text-aion-muted shrink-0">{it.der}</span>}
+            {it.der && <span className="font-mono text-etiqueta text-aion-muted shrink-0">{it.der}</span>}
           </div>
         ))}
-        {items.length === 0 && <p className="text-[11px] text-aion-muted">{vacio}</p>}
+        {items.length === 0 && <p className="text-etiqueta text-aion-muted">{vacio}</p>}
       </div>
-      {pie && <div className="pt-2 mt-auto text-[10.5px] text-aion-muted">{pie}</div>}
+      {pie && <div className="pt-2 mt-auto text-etiqueta text-aion-muted">{pie}</div>}
     </motion.div>
   )
 }
@@ -313,11 +313,11 @@ export default function ControlTower() {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-[1440px] mx-auto px-6 pb-12 space-y-6">
       {/* Encabezado */}
       <div>
-        <h1 className="text-2xl font-bold text-aion-ink flex items-center gap-2">
+        <h1 className="text-titulo font-bold text-aion-ink flex items-center gap-2">
           <Radar className="w-6 h-6 text-aion-ink" />
           Control Tower
         </h1>
-        <p className="text-sm text-aion-muted mt-0.5 max-w-4xl">
+        <p className="text-etiqueta-fuerte text-aion-muted mt-0.5 max-w-4xl">
           Visión centralizada de las operaciones y las comunicaciones: responde las preguntas de negocio del insumo (P45–P46) y mide con los nueve indicadores que el documento pide para evaluar la efectividad de la IA (P{KPIS_P}). Todo se calcula en vivo sobre la operación simulada.
         </p>
       </div>
@@ -335,8 +335,8 @@ export default function ControlTower() {
           { l: 'En riesgo de SLA', v: enRiesgo.length },
         ].map((c, i) => (
           <motion.div key={c.l} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }} className="kpi-card !p-3">
-            <p className="text-[10.5px] text-aion-muted leading-tight">{c.l}</p>
-            <p className={cn('text-xl font-bold font-mono mt-0.5', c.l === 'En riesgo de SLA' && c.v > 0 ? 'text-error' : 'text-aion-ink')}>{formatNumber(c.v)}</p>
+            <p className="text-etiqueta text-aion-muted leading-tight">{c.l}</p>
+            <p className={cn('text-subtitulo font-bold font-mono mt-0.5', c.l === 'En riesgo de SLA' && c.v > 0 ? 'text-error' : 'text-aion-ink')}>{formatNumber(c.v)}</p>
           </motion.div>
         ))}
       </div>
@@ -346,7 +346,7 @@ export default function ControlTower() {
         <h2 className="section-title mb-3">
           <TrendingUp className="w-4 h-4 text-captura" />
           Los nueve indicadores del insumo
-          <span className="text-[11px] font-normal text-aion-muted">P{KPIS_P} · calculados en vivo</span>
+          <span className="text-etiqueta font-normal text-aion-muted">P{KPIS_P} · calculados en vivo</span>
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {KPIS_INSUMO.map((k, i) => {
@@ -360,17 +360,17 @@ export default function ControlTower() {
                     <span className="w-7 h-7 rounded-lg bg-captura-light flex items-center justify-center shrink-0">
                       <Icono className="w-4 h-4 text-captura" />
                     </span>
-                    <p className="text-[12.5px] font-semibold text-aion-ink leading-tight">{k.nombre}</p>
+                    <p className="text-etiqueta font-semibold text-aion-ink leading-tight">{k.nombre}</p>
                   </div>
                   <span className={cn('badge-compact gap-0.5 shrink-0', k.mejor === 'alto' ? 'bg-success-light text-success' : 'bg-info-light text-info')} title={`Es mejor cuando el valor es ${k.mejor}`}>
                     <MejorIcono className="w-3 h-3" />
                     mejor {k.mejor}
                   </span>
                 </div>
-                <p className="text-3xl font-bold font-mono text-aion-ink mt-3">{v.texto}</p>
-                {v.detalle && <p className="text-[10.5px] text-aion-muted">{v.detalle}</p>}
-                <p className="text-[11.5px] text-aion-muted leading-snug mt-2">{k.definicion}</p>
-                <p className="text-[10px] font-mono text-slate-400 mt-auto pt-2">unidad: {k.unidad}</p>
+                <p className="text-titulo font-bold font-mono text-aion-ink mt-3">{v.texto}</p>
+                {v.detalle && <p className="text-etiqueta text-aion-muted">{v.detalle}</p>}
+                <p className="text-etiqueta text-aion-muted leading-snug mt-2">{k.definicion}</p>
+                <p className="text-etiqueta font-mono text-slate-400 mt-auto pt-2">unidad: {k.unidad}</p>
               </motion.div>
             )
           })}
@@ -382,7 +382,7 @@ export default function ControlTower() {
         <h2 className="section-title mb-3">
           <Layers className="w-4 h-4 text-captura" />
           Preguntas de negocio de la visión centralizada
-          <span className="text-[11px] font-normal text-aion-muted">P45–P46 · respondidas en vivo</span>
+          <span className="text-etiqueta font-normal text-aion-muted">P45–P46 · respondidas en vivo</span>
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
           <PreguntaCard
@@ -474,27 +474,27 @@ export default function ControlTower() {
           />
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 8 * 0.04 }} className="glass-panel rounded-xl p-4 flex flex-col min-h-[210px]">
             <div className="flex items-start gap-2 mb-2">
-              <span className="w-5 h-5 rounded-full bg-aion-ink text-white text-[10px] font-bold flex items-center justify-center shrink-0">9</span>
-              <p className="text-[12px] font-semibold text-aion-ink leading-snug flex-1">{PREGUNTAS_NEGOCIO[8].texto}</p>
+              <span className="w-5 h-5 rounded-full bg-aion-ink text-white text-etiqueta font-bold flex items-center justify-center shrink-0">9</span>
+              <p className="text-etiqueta font-semibold text-aion-ink leading-snug flex-1">{PREGUNTAS_NEGOCIO[8].texto}</p>
               <UserCheck className="w-4 h-4 shrink-0 text-liberacion" />
             </div>
             <div className="grid grid-cols-2 gap-2 mb-2">
               <div className="rounded-lg bg-validacion-light px-3 py-2">
-                <p className="text-[10px] text-validacion-dark">Lo ejecuta el sistema</p>
-                <p className="text-2xl font-bold text-validacion">{q.enManosSistema}</p>
-                <p className="text-[10px] text-validacion-dark">operaciones activas con los agentes</p>
+                <p className="text-etiqueta text-validacion-dark">Lo ejecuta el sistema</p>
+                <p className="text-titulo font-bold text-validacion">{q.enManosSistema}</p>
+                <p className="text-etiqueta text-validacion-dark">operaciones activas con los agentes</p>
               </div>
               <div className="rounded-lg bg-catC-light px-3 py-2">
-                <p className="text-[10px] text-catC-dark">Requiere al coordinador</p>
-                <p className="text-2xl font-bold text-catC-dark">{q.escaladas.length}</p>
-                <p className="text-[10px] text-catC-dark">en la Mesa del coordinador</p>
+                <p className="text-etiqueta text-catC-dark">Requiere al coordinador</p>
+                <p className="text-titulo font-bold text-catC-dark">{q.escaladas.length}</p>
+                <p className="text-etiqueta text-catC-dark">en la Mesa del coordinador</p>
               </div>
             </div>
-            <div className="space-y-1 text-[11.5px]">
+            <div className="space-y-1 text-etiqueta">
               <div className="flex justify-between"><span className="text-aion-muted">Novedades resueltas por el agente</span><span className="font-mono font-semibold">{q.porAgente}</span></div>
               <div className="flex justify-between"><span className="text-aion-muted">Novedades decididas por el coordinador</span><span className="font-mono font-semibold">{q.porCoordinador}</span></div>
             </div>
-            <p className="pt-2 mt-auto text-[10.5px] text-aion-muted">Informar y confirmar se automatiza; tarifas, sobrecostos y cancelaciones requieren al responsable (R28).</p>
+            <p className="pt-2 mt-auto text-etiqueta text-aion-muted">Informar y confirmar se automatiza; tarifas, sobrecostos y cancelaciones requieren al responsable (R28).</p>
           </motion.div>
         </div>
       </section>
@@ -506,15 +506,15 @@ export default function ControlTower() {
             <Activity className="w-5 h-5 text-captura" />
             <h3 className="font-semibold text-aion-ink">Flujo del proceso · embudo por etapa</h3>
           </div>
-          <p className="text-[11px] text-aion-muted mb-3">Cuántas operaciones alcanzaron cada etapa y cuántas están ahora en ella. Color por bloque del flujo.</p>
+          <p className="text-etiqueta text-aion-muted mb-3">Cuántas operaciones alcanzaron cada etapa y cuántas están ahora en ella. Color por bloque del flujo.</p>
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={embudo} margin={{ top: 5, right: 10, left: 0, bottom: 30 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-                <XAxis dataKey="etapa" tick={{ fontSize: 10, fill: '#5b6472' }} interval={0} angle={-35} textAnchor="end" height={60} />
-                <YAxis tick={{ fontSize: 11, fill: '#5b6472' }} allowDecimals={false} />
-                <Tooltip contentStyle={TOOLTIP_STYLE} />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
+                <CartesianGrid strokeDasharray="3 3" stroke={GRILLA_GRAFICO} />
+                <XAxis dataKey="etapa" tick={EJE_GRAFICO} interval={0} angle={-35} textAnchor="end" height={60} />
+                <YAxis tick={EJE_GRAFICO} allowDecimals={false} />
+                <Tooltip {...TOOLTIP_GRAFICO} />
+                <Legend wrapperStyle={LEYENDA_GRAFICO} />
                 <Bar dataKey="Alcanzaron" radius={[4, 4, 0, 0]} barSize={16}>
                   {embudo.map((d) => (
                     <Cell key={d.etapa} fill={d.color} fillOpacity={0.35} />
@@ -535,7 +535,7 @@ export default function ControlTower() {
             <BarChart3 className="w-5 h-5 text-excepcion" />
             <h3 className="font-semibold text-aion-ink">Novedades por tipo</h3>
           </div>
-          <p className="text-[11px] text-aion-muted mb-3 flex items-center gap-2 flex-wrap">
+          <p className="text-etiqueta text-aion-muted mb-3 flex items-center gap-2 flex-wrap">
             Color por categoría de decisión:
             {(['automatico', 'asistido', 'humano'] as CategoriaDecision[]).map((c) => (
               <CategoriaBadge key={c} categoria={c} />
@@ -543,14 +543,14 @@ export default function ControlTower() {
           </p>
           <div className="h-80">
             {porTipo.length === 0 ? (
-              <div className="h-full flex items-center justify-center text-xs text-aion-muted">Sin novedades registradas</div>
+              <div className="h-full flex items-center justify-center text-etiqueta text-aion-muted">Sin novedades registradas</div>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={porTipo} layout="vertical" margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" horizontal={false} />
-                  <XAxis type="number" tick={{ fontSize: 11, fill: '#5b6472' }} allowDecimals={false} />
-                  <YAxis type="category" dataKey="name" tick={{ fontSize: 9.5, fill: '#5b6472' }} width={210} interval={0} />
-                  <Tooltip contentStyle={TOOLTIP_STYLE} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={GRILLA_GRAFICO} horizontal={false} />
+                  <XAxis type="number" tick={EJE_GRAFICO} allowDecimals={false} />
+                  <YAxis type="category" dataKey="name" tick={EJE_GRAFICO} width={210} interval={0} />
+                  <Tooltip {...TOOLTIP_GRAFICO} />
                   <Bar dataKey="cantidad" name="Novedades" radius={[0, 4, 4, 0]} barSize={12}>
                     {porTipo.map((d) => (
                       <Cell key={d.name} fill={d.color} />
@@ -567,15 +567,15 @@ export default function ControlTower() {
             <TrendingUp className="w-5 h-5 text-success" />
             <h3 className="font-semibold text-aion-ink">Operaciones por canal de entrada</h3>
           </div>
-          <p className="text-[11px] text-aion-muted mb-3">Estado actual de las operaciones que entraron por cada canal.</p>
+          <p className="text-etiqueta text-aion-muted mb-3">Estado actual de las operaciones que entraron por cada canal.</p>
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={porCanal} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-                <XAxis dataKey="canal" tick={{ fontSize: 11, fill: '#5b6472' }} />
-                <YAxis tick={{ fontSize: 11, fill: '#5b6472' }} allowDecimals={false} />
-                <Tooltip contentStyle={TOOLTIP_STYLE} />
-                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <CartesianGrid strokeDasharray="3 3" stroke={GRILLA_GRAFICO} />
+                <XAxis dataKey="canal" tick={EJE_GRAFICO} />
+                <YAxis tick={EJE_GRAFICO} allowDecimals={false} />
+                <Tooltip {...TOOLTIP_GRAFICO} />
+                <Legend wrapperStyle={LEYENDA_GRAFICO} />
                 <Bar dataKey="Activas" radius={[6, 6, 0, 0]} barSize={18} fill="#2563eb" />
                 <Bar dataKey="Cerradas" radius={[6, 6, 0, 0]} barSize={18} fill="#059669" />
                 <Bar dataKey="En el coordinador" radius={[6, 6, 0, 0]} barSize={18} fill="#d97706" />
@@ -589,14 +589,14 @@ export default function ControlTower() {
             <PhoneCall className="w-5 h-5 text-liberacion" />
             <h3 className="font-semibold text-aion-ink">Contactos por operación</h3>
           </div>
-          <p className="text-[11px] text-aion-muted mb-3">Llamadas de las últimas 40 operaciones; la línea punteada es el promedio ({kpis.contactosPorOperacion.toFixed(1)}).</p>
+          <p className="text-etiqueta text-aion-muted mb-3">Llamadas de las últimas 40 operaciones; la línea punteada es el promedio ({kpis.contactosPorOperacion.toFixed(1)}).</p>
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={contactos} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#eef0f4" />
-                <XAxis dataKey="op" tick={{ fontSize: 10, fill: '#5b6472' }} interval="preserveStartEnd" />
-                <YAxis tick={{ fontSize: 11, fill: '#5b6472' }} allowDecimals={false} />
-                <Tooltip contentStyle={TOOLTIP_STYLE} labelFormatter={(l) => `OP-${String(l)}`} />
+                <CartesianGrid strokeDasharray="3 3" stroke={GRILLA_GRAFICO} />
+                <XAxis dataKey="op" tick={EJE_GRAFICO} interval="preserveStartEnd" />
+                <YAxis tick={EJE_GRAFICO} allowDecimals={false} />
+                <Tooltip {...TOOLTIP_GRAFICO} labelFormatter={(l) => `OP-${String(l)}`} />
                 <ReferenceLine y={kpis.contactosPorOperacion} stroke="#7c3aed" strokeDasharray="4 4" />
                 <Line type="monotone" dataKey="Llamadas" stroke="#7c3aed" strokeWidth={2} dot={{ r: 2 }} isAnimationActive={false} />
               </LineChart>
@@ -612,12 +612,12 @@ export default function ControlTower() {
             <Clock className="w-5 h-5 text-error" />
             <h3 className="font-semibold text-aion-ink">Operaciones en riesgo de SLA</h3>
             <span className="badge-compact bg-error-light text-error ml-1">{enRiesgo.length}</span>
-            <span className="text-[10.5px] text-aion-muted ml-auto">retraso ≥ 2 h o novedad con impacto alto · <SupuestoTag /></span>
+            <span className="text-etiqueta text-aion-muted ml-auto">retraso ≥ 2 h o novedad con impacto alto · <SupuestoTag /></span>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full text-etiqueta-fuerte">
               <thead>
-                <tr className="bg-slate-50 text-left text-[10.5px] text-aion-muted uppercase tracking-wider">
+                <tr className="bg-slate-50 text-left text-etiqueta text-aion-muted uppercase tracking-wider">
                   <th className="px-4 py-2.5 font-medium">Operación</th>
                   <th className="px-4 py-2.5 font-medium">Canal</th>
                   <th className="px-4 py-2.5 font-medium">Cliente</th>
@@ -629,27 +629,27 @@ export default function ControlTower() {
               <tbody className="divide-y divide-slate-50">
                 {enRiesgo.slice(0, 12).map(({ o, motivo }) => (
                   <tr key={o.id} className="hover:bg-slate-50/60 transition-colors cursor-pointer" onClick={() => navigate(`/operacion/${o.id}`)}>
-                    <td className="px-4 py-2.5 font-mono text-[11px]">
+                    <td className="px-4 py-2.5 font-mono text-etiqueta">
                       <Link to={`/operacion/${o.id}`} onClick={(e) => e.stopPropagation()} className="text-captura hover:underline">
                         {o.id}
                       </Link>
                     </td>
                     <td className="px-4 py-2.5"><CanalBadge canal={o.canal} /></td>
-                    <td className="px-4 py-2.5 text-xs text-slate-700 max-w-[170px] truncate">{o.cliente.nombre}</td>
+                    <td className="px-4 py-2.5 text-etiqueta text-slate-700 max-w-[170px] truncate">{o.cliente.nombre}</td>
                     <td className="px-4 py-2.5"><EtapaBadge etapa={o.etapa} /></td>
-                    <td className="px-4 py-2.5 text-[11px] text-error font-medium">{motivo}</td>
+                    <td className="px-4 py-2.5 text-etiqueta text-error font-medium">{motivo}</td>
                     <td className="px-4 py-2.5 text-center">{o.excepcion ? <CategoriaBadge categoria={o.excepcion.categoria} /> : <span className="text-slate-300">—</span>}</td>
                   </tr>
                 ))}
                 {enRiesgo.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-4 py-10 text-center text-aion-muted text-xs">Ninguna operación activa está en riesgo de SLA</td>
+                    <td colSpan={6} className="px-4 py-10 text-center text-aion-muted text-etiqueta">Ninguna operación activa está en riesgo de SLA</td>
                   </tr>
                 )}
               </tbody>
             </table>
           </div>
-          {enRiesgo.length > 12 && <p className="px-4 py-2 text-[11px] text-aion-muted border-t border-aion-line">Mostrando 12 de {enRiesgo.length} operaciones en riesgo.</p>}
+          {enRiesgo.length > 12 && <p className="px-4 py-2 text-etiqueta text-aion-muted border-t border-aion-line">Mostrando 12 de {enRiesgo.length} operaciones en riesgo.</p>}
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.58 }} className="glass-panel rounded-xl overflow-hidden">
@@ -661,7 +661,7 @@ export default function ControlTower() {
             <div className="grid grid-cols-[120px_repeat(4,1fr)] gap-1 items-center">
               <span />
               {CANALES.map((c) => (
-                <span key={c} className="text-center text-[10px] font-semibold font-mono" style={{ color: CANAL_INFO[c].color }}>
+                <span key={c} className="text-center text-etiqueta font-semibold font-mono" style={{ color: CANAL_INFO[c].color }}>
                   {CANAL_INFO[c].corto}
                 </span>
               ))}
@@ -679,7 +679,7 @@ export default function ControlTower() {
 function HeatRow({ etapa, conteo, max }: { etapa: EtapaOperacion; conteo: Record<string, number>; max: number }) {
   return (
     <>
-      <span className="text-[11px] text-aion-muted whitespace-nowrap truncate">{ETAPA_LABEL_CORTO[etapa]}</span>
+      <span className="text-etiqueta text-aion-muted whitespace-nowrap truncate">{ETAPA_LABEL_CORTO[etapa]}</span>
       {CANALES.map((c) => (
         <HeatCell key={c} count={conteo[c] ?? 0} max={max} />
       ))}
