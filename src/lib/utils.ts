@@ -1,5 +1,9 @@
 import { type ClassValue, clsx } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { extendTailwindMerge } from "tailwind-merge"
+import { UX_TW_MERGE } from "@/ux-base/twMerge"
+
+// C4 · twMerge reconoce la escala de ux-base (text-etiqueta, text-heroe…) como tamaño de letra, no como color.
+const twMerge = extendTailwindMerge(UX_TW_MERGE)
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))

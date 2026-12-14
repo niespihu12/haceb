@@ -1,0 +1,66 @@
+/* Tokens de marca de esta simulación (C5). Valores tomados tal cual de tailwind.config y del modo Visión.
+   Canales RGB sin coma para que Tailwind aplique opacidad: rgb(var(--c-…) / 0.5). */
+:root {
+  --c-aion-ink: 20 27 45; /* #141B2D */
+  --c-aion-ink-light: 232 234 240; /* #E8EAF0 */
+  --c-aion-ink-dark: 11 16 32; /* #0B1020 */
+  --c-aion-muted: 91 100 114; /* #5B6472 */
+  --c-aion-line: 228 231 236; /* #E4E7EC */
+  --c-aion-panel: 255 255 255; /* #FFFFFF */
+  --c-aion-bg: 247 248 250; /* #F7F8FA */
+  --c-aion-accent: 138 180 255; /* #8AB4FF */
+  --c-captura: 37 99 235; /* #2563EB */
+  --c-captura-light: 234 241 255; /* #EAF1FF */
+  --c-captura-dark: 29 78 216; /* #1D4ED8 */
+  --c-validacion: 13 148 136; /* #0D9488 */
+  --c-validacion-light: 229 246 243; /* #E5F6F3 */
+  --c-validacion-dark: 15 118 110; /* #0F766E */
+  --c-promesa: 217 119 6; /* #D97706 */
+  --c-promesa-light: 253 241 224; /* #FDF1E0 */
+  --c-promesa-dark: 180 83 9; /* #B45309 */
+  --c-excepcion: 225 29 72; /* #E11D48 */
+  --c-excepcion-light: 253 234 240; /* #FDEAF0 */
+  --c-excepcion-dark: 190 18 60; /* #BE123C */
+  --c-liberacion: 124 58 237; /* #7C3AED */
+  --c-liberacion-light: 242 236 253; /* #F2ECFD */
+  --c-liberacion-dark: 109 40 217; /* #6D28D9 */
+  --c-comunicacion: 8 145 178; /* #0891B2 */
+  --c-comunicacion-light: 224 244 249; /* #E0F4F9 */
+  --c-comunicacion-dark: 14 116 144; /* #0E7490 */
+  --c-cata: 100 116 139; /* #64748B */
+  --c-cata-light: 241 245 249; /* #F1F5F9 */
+  --c-cata-dark: 71 85 105; /* #475569 */
+  --c-catb: 79 70 229; /* #4F46E5 */
+  --c-catb-light: 238 242 255; /* #EEF2FF */
+  --c-catb-dark: 67 56 202; /* #4338CA */
+  --c-catc: 217 119 6; /* #D97706 */
+  --c-catc-light: 253 241 224; /* #FDF1E0 */
+  --c-catc-dark: 180 83 9; /* #B45309 */
+  --c-catd: 190 18 60; /* #BE123C */
+  --c-catd-light: 253 234 240; /* #FDEAF0 */
+  --c-catd-dark: 159 18 57; /* #9F1239 */
+  --c-success: 5 150 105; /* #059669 */
+  --c-success-light: 209 250 229; /* #D1FAE5 */
+  --c-warning: 217 119 6; /* #D97706 */
+  --c-warning-light: 254 243 199; /* #FEF3C7 */
+  --c-error: 220 38 38; /* #DC2626 */
+  --c-error-light: 254 226 226; /* #FEE2E2 */
+  --c-info: 37 99 235; /* #2563EB */
+  --c-info-light: 219 234 254; /* #DBEAFE */
+
+  /* Papeles semánticos que usa ux-base/tokens.css */
+  --marca-font-texto: 'Inter', system-ui, sans-serif;
+  --marca-humano: var(--c-captura);
+  --marca-asistido: var(--c-promesa);
+  --marca-asistido-texto: var(--c-promesa-dark);
+  --marca-automatico: var(--c-success);
+  --marca-escena: var(--c-aion-ink-dark);
+  --marca-foco: var(--c-promesa);
+  --marca-foco-suave: var(--c-promesa-light);
+  --marca-alerta: var(--c-excepcion);
+  --marca-fondo: var(--c-aion-bg);
+  --marca-tinta: var(--c-aion-ink);
+  --marca-tinta-suave: var(--c-aion-muted);
+  --marca-linea: var(--c-aion-line);
+  --marca-linea-suave: var(--c-cata-light);
+}

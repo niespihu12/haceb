@@ -1,0 +1,84 @@
+/*
+ * ux-base · tokens de diseño (C4 · C5). Archivo idéntico en todas las simulaciones.
+ *
+ * Cada simulación pone sus valores de marca en `src/tokens-marca.css` (canales RGB `--c-…` y `--marca-…`)
+ * y aquí solo se nombran por su papel. Cambiar un token cambia toda la app.
+ *
+ * Color semántico (el color cuenta quién gana):
+ *   --color-humano      trabajo humano (azul de la marca)
+ *   --color-asistido    foco y trabajo asistido (amarillo de la marca)
+ *   --color-automatico  trabajo automático (verde)
+ *   --color-escena      fondo de escena (azul noche del modo Visión)
+ */
+:root {
+  /* --- Familias: una de texto (la de la marca) y una para cifras y códigos --- */
+  --font-texto: var(--marca-font-texto, 'Inter', system-ui, sans-serif);
+  --font-cifra: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* --- Escala tipográfica: cuatro estilos y dos intermedios, nada por debajo de 13 px --- */
+  --fs-heroe: clamp(48px, 3.4vw, 72px);
+  --fs-titulo: clamp(24px, 2vw, 32px);
+  --fs-subtitulo: 20px;
+  --fs-texto: 16px;
+  --fs-etiqueta-fuerte: 14px;
+  --fs-etiqueta: 13px;
+
+  /* --- Color semántico --- */
+  --color-humano: rgb(var(--marca-humano));
+  --color-asistido: rgb(var(--marca-asistido));
+  --color-asistido-texto: rgb(var(--marca-asistido-texto));
+  --color-automatico: rgb(var(--marca-automatico));
+  --color-escena: rgb(var(--marca-escena));
+  --color-foco: rgb(var(--marca-foco));
+  --color-foco-suave: rgb(var(--marca-foco-suave));
+  --color-alerta: rgb(var(--marca-alerta));
+
+  /* --- Superficies y tinta (tema claro) --- */
+  --color-fondo: rgb(var(--marca-fondo));
+  --color-superficie: rgb(255 255 255);
+  --color-tinta: rgb(var(--marca-tinta));
+  --color-tinta-suave: rgb(var(--marca-tinta-suave));
+  --color-linea: rgb(var(--marca-linea));
+  --color-linea-suave: rgb(var(--marca-linea-suave));
+
+  /* --- Espacio (múltiplos de 4 px) --- */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 20px;
+  --esp-6: 24px;
+  --esp-8: 32px;
+
+  /* --- Radio --- */
+  --radio-sm: 6px;
+  --radio-md: 10px;
+  --radio-lg: 14px;
+
+  /* --- Sombra --- */
+  --sombra-tarjeta: 0 1px 3px 0 rgb(16 24 40 / 0.06), 0 8px 24px -12px rgb(16 24 40 / 0.1);
+  --sombra-panel: 0 20px 40px -12px rgb(16 24 40 / 0.18);
+
+  /* --- Movimiento --- */
+  --mov-vista: 200ms;
+  --mov-cifra: 250ms;
+  --mov-resaltado: 1000ms;
+  --curva-salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tema noche: el del modo Visión y la futura escena (C11). */
+[data-tema='noche'] {
+  --color-fondo: var(--color-escena);
+  --color-superficie: rgb(255 255 255 / 0.06);
+  --color-tinta: rgb(255 255 255);
+  --color-tinta-suave: rgb(255 255 255 / 0.7);
+  --color-linea: rgb(255 255 255 / 0.14);
+  --color-linea-suave: rgb(255 255 255 / 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mov-vista: 0ms;
+    --mov-cifra: 0ms;
+  }
+}

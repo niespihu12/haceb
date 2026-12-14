@@ -1,0 +1,73 @@
+/*
+ * ux-base · reglas globales (C2 · C7 · C8 · C9). Archivo idéntico en todas las simulaciones.
+ */
+
+/* C2 · una cifra nunca se parte en dos líneas */
+.cifra {
+  white-space: nowrap;
+  font-family: var(--font-cifra);
+  font-variant-numeric: tabular-nums;
+}
+
+/* C7 · modo presentación: sin insignias ni referencias. Modo analista: como siempre.
+   El atributo data-modo va en la raíz del Layout de la simulación (no en <html>), así no toca
+   otras partes de la app. El panel de detalle (.ux-detalle) conserva sus referencias en los dos modos. */
+[data-modo='presentacion'] .ux-ref:not(.ux-detalle .ux-ref),
+[data-modo='presentacion'] .chip-supuesto:not(.ux-detalle .chip-supuesto),
+[data-modo='presentacion'] .ux-solo-analista {
+  display: none !important;
+}
+[data-modo='analista'] .ux-solo-presentacion {
+  display: none !important;
+}
+
+/* C8 · la cifra que cambió queda resaltada en amarillo un segundo, con su delta */
+.ux-cifra-resaltada {
+  background-color: var(--color-foco-suave);
+  box-shadow: 0 0 0 2px var(--color-foco);
+}
+.ux-cifra-base {
+  transition:
+    background-color 300ms ease-out,
+    box-shadow 300ms ease-out;
+}
+.ux-delta {
+  position: absolute;
+  top: -0.9em;
+  right: -0.6em;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--color-foco);
+  color: var(--color-escena);
+  font-family: var(--font-cifra);
+  font-size: var(--fs-etiqueta);
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* C9 · foco visible en todo lo que se opera con teclado (anillo doble: se ve en fondo claro y oscuro) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-humano);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--color-foco);
+}
+/* El título que recibe el foco al cambiar de vista (C1) no lleva anillo: no es un control. */
+:where(h1, h2, h3)[tabindex='-1']:focus,
+:where(h1, h2, h3)[tabindex='-1']:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* C8 · movimiento reducido: los cambios son instantáneos, el resaltado se conserva */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

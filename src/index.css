@@ -1,3 +1,7 @@
+@import './tokens-marca.css';
+@import './ux-base/tokens.css';
+@import './ux-base/ux-base.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -29,7 +33,7 @@
   }
 
   body {
-    @apply bg-[#F7F8FA] text-aion-ink font-sans antialiased;
+    @apply bg-aion-bg text-aion-ink font-sans antialiased;
   }
 }
 
@@ -43,7 +47,7 @@
   }
 
   .badge-compact {
-    @apply inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium;
+    @apply inline-flex items-center rounded-full px-2 py-0.5 text-etiqueta font-medium;
   }
 
   .hover-glow {
@@ -51,7 +55,7 @@
   }
 
   .nav-tab {
-    @apply flex items-center gap-1.5 px-2.5 py-2 text-[13px] font-medium rounded-lg transition-all duration-200 cursor-pointer whitespace-nowrap;
+    @apply flex items-center gap-1.5 px-2.5 py-2 text-etiqueta font-medium rounded-lg transition-all duration-200 cursor-pointer whitespace-nowrap;
     @apply text-aion-muted hover:text-captura hover:bg-captura-light;
   }
 
@@ -65,19 +69,19 @@
 
   /* Bloques de texto monoespaciado: diagramas del documento y paquetes de decision */
   .doc-block {
-    @apply font-mono text-[11.5px] leading-relaxed bg-aion-ink text-slate-100 rounded-lg p-4 overflow-x-auto whitespace-pre;
+    @apply font-mono text-etiqueta leading-relaxed bg-aion-ink text-slate-100 rounded-lg p-4 overflow-x-auto whitespace-pre;
   }
 
   .doc-block-light {
-    @apply font-mono text-[11.5px] leading-relaxed bg-slate-50 text-aion-ink border border-aion-line rounded-lg p-4 overflow-x-auto whitespace-pre;
+    @apply font-mono text-etiqueta leading-relaxed bg-slate-50 text-aion-ink border border-aion-line rounded-lg p-4 overflow-x-auto whitespace-pre;
   }
 
   .kbd {
-    @apply font-mono text-[11px] px-1.5 py-0.5 rounded border border-aion-line bg-slate-50 text-aion-muted;
+    @apply font-mono text-etiqueta px-1.5 py-0.5 rounded border border-aion-line bg-slate-50 text-aion-muted;
   }
 
   .section-title {
-    @apply text-sm font-bold text-aion-ink flex items-center gap-2;
+    @apply text-etiqueta-fuerte font-bold text-aion-ink flex items-center gap-2;
   }
 }
 
