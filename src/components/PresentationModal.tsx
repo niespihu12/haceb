@@ -589,7 +589,7 @@ function Deck({ onClose }: { onClose: () => void }) {
   const isLast = current === totalSlides - 1
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }} role="dialog" aria-modal="true" aria-label="Presentación ejecutiva" className="fixed inset-0 z-50 bg-aion-ink flex flex-col select-none">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }} role="dialog" aria-modal="true" data-ux-pantalla-completa aria-label="Presentación ejecutiva" className="fixed inset-0 z-50 bg-aion-ink flex flex-col select-none">
       {/* Barra superior */}
       <div className="flex items-center justify-between px-8 py-4 border-b border-white/10">
         <div className="flex items-center gap-3">
